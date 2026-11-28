@@ -3,6 +3,7 @@ const User = require('../models/User');
 const Role = require('../models/Role');
 const bcrypt = require('bcryptjs');
 const Teacher = require('../models/Teacher');
+const Admin = require('../models/Admin');
 
 // GET /api/admin/users
 const getUsers = async (req, res) => {
@@ -546,11 +547,475 @@ const deleteTeacher = async (req, res) => {
   }
 };
 
+// GET /api/admin/administrators
+const getAdministrators = async (req, res) => {
+  try {
+    const administrators = await sequelize.query(`
+      SELECT
+        a.id AS admin_id,
+        a.user_id,
+        a.created_at AS admin_created_at,
+        u.name,
+        u.surname,
+        u.email,
+        u.username,
+        u.country,
+        u.address,
+        u.telephone
+      FROM admins a
+      INNER JOIN users u ON u.id = a.user_id
+      ORDER BY a.created_at DESC
+    `, {
+      type: sequelize.QueryTypes.SELECT
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: administrators
+    });
+
+  } catch (error) {
+    console.error('Error al obtener administradores:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Error interno del servidor'
+    });
+  }
+};
+
+// POST /api/admin/administrators
+const createAdministrator = async (req, res) => {
+  const {
+    name,
+    surname,
+    email,
+    username,
+    password,
+    country,
+    address,
+    telephone
+  } = req.body;
+
+  // Validar campos obligatorios
+  if (!name || !surname || !email || !username || !password || !country) {
+    return res.status(400).json({
+      success: false,
+      message: 'Los campos name, surname, email, username, password y country son obligatorios'
+    });
+  }
+
+  // Normalizar datos
+  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedUsername = username.trim();
+
+  if (!normalizedEmail || !normalizedUsername) {
+    return res.status(400).json({
+      success: false,
+      message: 'El email y el username no pueden estar vacíos'
+    });
+  }
+
+  const transaction = await sequelize.transaction();
+
+  try {
+    // Buscar el rol Administrator
+    const administratorRole = await Role.findOne({
+      where: { name: 'Administrator' },
+      transaction
+    });
+
+    if (!administratorRole) {
+      await transaction.rollback();
+
+      return res.status(500).json({
+        success: false,
+        message: 'No se encontró el rol Administrator en la base de datos'
+      });
+    }
+
+    // Verificar email y username duplicados
+    const existingUser = await User.findOne({
+      where: {
+        [sequelize.Sequelize.Op.or]: [
+          { email: normalizedEmail },
+          { username: normalizedUsername }
+        ]
+      },
+      transaction
+    });
+
+    if (existingUser) {
+      await transaction.rollback();
+
+      return res.status(409).json({
+        success: false,
+        message: 'El email o el username ya están registrados'
+      });
+    }
+
+    // Encriptar contraseña
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Crear usuario
+    const user = await User.create({
+      name: name.trim(),
+      surname: surname.trim(),
+      email: normalizedEmail,
+      username: normalizedUsername,
+      password: hashedPassword,
+      country: country.trim(),
+      address: address?.trim() || null,
+      telephone: telephone?.trim() || null,
+      role_id: administratorRole.id
+    }, { transaction });
+
+    // Crear perfil de administrador
+    const administrator = await Admin.create({
+      user_id: user.id
+    }, { transaction });
+
+    await transaction.commit();
+
+    return res.status(201).json({
+      success: true,
+      message: 'Administrador creado correctamente',
+      data: {
+        admin_id: administrator.id,
+        user_id: user.id,
+        name: user.name,
+        surname: user.surname,
+        email: user.email,
+        username: user.username,
+        country: user.country,
+        address: user.address,
+        telephone: user.telephone,
+        role: administratorRole.name
+      }
+    });
+
+  } catch (error) {
+    if (!transaction.finished) {
+      await transaction.rollback();
+    }
+
+    console.error('Error al crear administrador:', error);
+
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(409).json({
+        success: false,
+        message: 'El email o el username ya están registrados'
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: 'Error interno del servidor'
+    });
+  }
+};
+
+// PUT /api/admin/administrators/:id
+const updateAdministrator = async (req, res) => {
+  const { id } = req.params;
+
+  const allowedFields = [
+    'name',
+    'surname',
+    'email',
+    'username',
+    'country',
+    'address',
+    'telephone'
+  ];
+
+  if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+    return res.status(400).json({
+      success: false,
+      message: 'El ID del administrador no es válido'
+    });
+  }
+
+  const fields = Object.keys(req.body);
+
+  if (
+    fields.length === 0 ||
+    fields.some(field => !allowedFields.includes(field))
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: 'Debe enviar al menos un campo válido para actualizar'
+    });
+  }
+
+  const transaction = await sequelize.transaction();
+
+  try {
+    const administrator = await Admin.findByPk(id, { transaction });
+
+    if (!administrator) {
+      await transaction.rollback();
+
+      return res.status(404).json({
+        success: false,
+        message: 'No se encontró el administrador'
+      });
+    }
+
+    const user = await User.findByPk(administrator.user_id, { transaction });
+
+    if (!user) {
+      await transaction.rollback();
+
+      return res.status(404).json({
+        success: false,
+        message: 'No se encontró el usuario asociado al administrador'
+      });
+    }
+
+    const updates = {};
+
+    for (const field of fields) {
+      const value = req.body[field];
+
+      if (['address', 'telephone'].includes(field)) {
+        if (value !== null && typeof value !== 'string') {
+          await transaction.rollback();
+
+          return res.status(400).json({
+            success: false,
+            message: `El campo ${field} debe ser un texto o null`
+          });
+        }
+
+        updates[field] = typeof value === 'string'
+          ? value.trim() || null
+          : null;
+
+        continue;
+      }
+
+      if (typeof value !== 'string' || !value.trim()) {
+        await transaction.rollback();
+
+        return res.status(400).json({
+          success: false,
+          message: `El campo ${field} no puede estar vacío`
+        });
+      }
+
+      updates[field] = value.trim();
+    }
+
+    if (updates.email) {
+      updates.email = updates.email.toLowerCase();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updates.email)) {
+        await transaction.rollback();
+
+        return res.status(400).json({
+          success: false,
+          message: 'El email no tiene un formato válido'
+        });
+      }
+    }
+
+    const conditions = [];
+
+    if (updates.email) {
+      conditions.push({ email: updates.email });
+    }
+
+    if (updates.username) {
+      conditions.push({ username: updates.username });
+    }
+
+    if (conditions.length > 0) {
+      const existingUser = await User.findOne({
+        where: {
+          [sequelize.Sequelize.Op.or]: conditions,
+          id: {
+            [sequelize.Sequelize.Op.ne]: user.id
+          }
+        },
+        transaction
+      });
+
+      if (existingUser) {
+        await transaction.rollback();
+
+        return res.status(409).json({
+          success: false,
+          message: 'El email o el username ya están registrados'
+        });
+      }
+    }
+
+    await user.update(updates, { transaction });
+
+    await transaction.commit();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Administrador actualizado correctamente',
+      data: {
+        admin_id: administrator.id,
+        user_id: user.id,
+        name: user.name,
+        surname: user.surname,
+        email: user.email,
+        username: user.username,
+        country: user.country,
+        address: user.address,
+        telephone: user.telephone,
+        role: 'Administrator'
+      }
+    });
+
+  } catch (error) {
+    if (!transaction.finished) {
+      await transaction.rollback();
+    }
+
+    console.error('Error al actualizar administrador:', error);
+
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(409).json({
+        success: false,
+        message: 'El email o el username ya están registrados'
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: 'Error interno del servidor'
+    });
+  }
+};
+
+// DELETE /api/admin/administrators/:id
+const deleteAdministrator = async (req, res) => {
+  const { id } = req.params;
+  let transaction;
+
+  // Validar ID
+  if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+    return res.status(400).json({
+      success: false,
+      message: 'El ID del administrador no es válido'
+    });
+  }
+
+  try {
+    transaction = await sequelize.transaction();
+
+    // Buscar administrador
+    const administrator = await Admin.findByPk(id, {
+      transaction,
+      lock: transaction.LOCK.UPDATE
+    });
+
+    if (!administrator) {
+      await transaction.rollback();
+
+      return res.status(404).json({
+        success: false,
+        message: 'No se encontró el administrador'
+      });
+    }
+
+    // Evitar que un administrador se elimine a sí mismo
+    if (String(administrator.user_id) === String(req.user.id)) {
+      await transaction.rollback();
+
+      return res.status(409).json({
+        success: false,
+        message: 'No puedes eliminar tu propio usuario administrador'
+      });
+    }
+
+    // Contar administradores existentes
+    const totalAdministrators = await Admin.count({ transaction });
+
+    if (totalAdministrators <= 1) {
+      await transaction.rollback();
+
+      return res.status(409).json({
+        success: false,
+        message: 'No se puede eliminar al último administrador del sistema'
+      });
+    }
+
+    // Buscar usuario asociado
+    const user = await User.findByPk(administrator.user_id, {
+      transaction
+    });
+
+    if (!user) {
+      await transaction.rollback();
+
+      return res.status(404).json({
+        success: false,
+        message: 'No se encontró el usuario asociado al administrador'
+      });
+    }
+
+    // Eliminar tokens de recuperación
+    await sequelize.query(`
+      DELETE FROM password_reset_tokens
+      WHERE user_id = :userId
+    `, {
+      replacements: { userId: user.id },
+      transaction
+    });
+
+    // Eliminar perfil del administrador
+    await administrator.destroy({ transaction });
+
+    // Eliminar usuario asociado
+    await user.destroy({ transaction });
+
+    await transaction.commit();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Administrador y usuario asociado eliminados correctamente',
+      data: {
+        admin_id: administrator.id,
+        user_id: user.id
+      }
+    });
+
+  } catch (error) {
+    if (transaction && !transaction.finished) {
+      await transaction.rollback();
+    }
+
+    console.error('Error al eliminar administrador:', error);
+
+    if (error.name === 'SequelizeForeignKeyConstraintError') {
+      return res.status(409).json({
+        success: false,
+        message: 'No se puede eliminar el administrador porque tiene otros registros relacionados'
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: 'Error interno del servidor'
+    });
+  }
+};
+
 module.exports = {
   getUsers,
   getStudents,
   getTeachers,
   createTeacher,
   updateTeacher,
-  deleteTeacher
+  deleteTeacher,
+  getAdministrators,
+  createAdministrator,
+  updateAdministrator,
+  deleteAdministrator
 };

@@ -808,6 +808,172 @@ Antes de eliminar, verifica si el profesor está asignado a cursos en `course_te
 
 **Pruebas de DELETE confirmadas:** eliminación exitosa (`200`) y bloqueo por asignación a cursos (`409`). Los demás errores son respuestas contempladas por el contrato, pero no se registran aquí como pruebas ejecutadas.
 
+### GET /api/admin/administrators
+
+Lista los perfiles de administradores junto con los datos de sus usuarios.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetros/body:** ninguno.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "admin_id": 1,
+      "user_id": "6",
+      "admin_created_at": "2026-11-20T02:00:00.000Z",
+      "name": "Administrador",
+      "surname": "Prueba",
+      "email": "admin.prueba@skillup.com",
+      "username": "admin.prueba",
+      "country": "Argentina",
+      "address": null,
+      "telephone": null
+    }
+  ]
+}
+```
+
+`admin_id` identifica el perfil y `user_id` al usuario asociado. No se devuelve la contraseña.
+
+**Errores:** `401` JWT ausente o inválido; `403` rol distinto de Administrator; `500` error interno.
+
+### POST /api/admin/administrators
+
+Crea un usuario con rol `Administrator` y su perfil en la tabla `admins`. La operación utiliza una transacción y almacena la contraseña con bcrypt.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`.
+
+**Body — JSON**
+
+```json
+{
+  "name": "Lucía",
+  "surname": "Fernández",
+  "email": "lucia.fernandez@ejemplo.com",
+  "username": "luciafernandez",
+  "password": "ClaveSegura123",
+  "country": "Argentina",
+  "address": "Dirección opcional",
+  "telephone": "3704000000"
+}
+```
+
+**Obligatorios:** `name`, `surname`, `email`, `username`, `password`, `country`.
+
+**Opcionales:** `address`, `telephone`.
+
+El rol `Administrator` se asigna automáticamente. El email y el username deben ser únicos.
+
+**Respuesta — 201 Created** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "message": "Administrador creado correctamente",
+  "data": {
+    "admin_id": 2,
+    "user_id": "11",
+    "name": "Lucía",
+    "surname": "Fernández",
+    "email": "lucia.fernandez@ejemplo.com",
+    "username": "luciafernandez",
+    "country": "Argentina",
+    "address": "Dirección opcional",
+    "telephone": "3704000000",
+    "role": "Administrator"
+  }
+}
+```
+
+**Errores:** `400` campos obligatorios faltantes o datos inválidos; `401` JWT ausente o inválido; `403` rol no autorizado; `409` email o username duplicado; `500` error interno.
+
+### PUT /api/admin/administrators/:id
+
+Actualiza parcialmente los datos de un administrador. Los campos omitidos conservan su valor.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`.
+
+**Parámetro:** `id` numérico positivo correspondiente a `admin_id` (ID del perfil, no `user_id`).
+
+**Body — JSON de ejemplo**
+
+```json
+{
+  "name": "Lucía María",
+  "address": "Nueva dirección 123",
+  "telephone": "3704111111"
+}
+```
+
+**Campos editables:** `name`, `surname`, `email`, `username`, `country`, `address`, `telephone`.
+
+No permite cambiar la contraseña ni el rol. `address` y `telephone` admiten `null` o cadena vacía para limpiar el dato.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "message": "Administrador actualizado correctamente",
+  "data": {
+    "admin_id": 2,
+    "user_id": "11",
+    "name": "Lucía María",
+    "surname": "Fernández",
+    "email": "lucia.fernandez@ejemplo.com",
+    "username": "luciafernandez",
+    "country": "Argentina",
+    "address": "Nueva dirección 123",
+    "telephone": "3704111111",
+    "role": "Administrator"
+  }
+}
+```
+
+**Errores:** `400` ID, body o campos inválidos; `401` JWT ausente o inválido; `403` rol no autorizado; `404` administrador inexistente; `409` email o username utilizado por otro usuario; `500` error interno.
+
+### DELETE /api/admin/administrators/:id
+
+Elimina el perfil del administrador y su usuario asociado.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`.
+
+**Parámetro:** `id` numérico positivo correspondiente a `admin_id`. **Body:** no requerido.
+
+Antes de eliminar, verifica que el administrador exista y aplica dos protecciones:
+
+- No permite que un administrador elimine su propio usuario.
+- No permite eliminar al último administrador registrado en la tabla `admins`.
+
+Si la operación está permitida, elimina dentro de una transacción los tokens de recuperación asociados, el perfil y el usuario.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Administrador y usuario asociado eliminados correctamente",
+  "data": {
+    "admin_id": 2,
+    "user_id": "11"
+  }
+}
+```
+
+**Errores posibles:**
+
+- `400 Bad Request`: ID inválido.
+- `401 Unauthorized`: JWT ausente o inválido.
+- `403 Forbidden`: rol no autorizado.
+- `404 Not Found`: administrador inexistente.
+- `409 Conflict`: intento de autoeliminación, intento de eliminar al último administrador u otra restricción de integridad referencial.
+- `500 Internal Server Error`: error interno.
+
+**Pruebas de DELETE confirmadas:** eliminación de otro administrador cuando existían dos registros (`200 OK`), bloqueo de autoeliminación y acceso denegado para un usuario con rol `Student` (`403 Forbidden`). La protección específica del último administrador está implementada, pero no se realizó una prueba independiente.
+
 ---
 
 ## 9. Integración con frontend
@@ -837,6 +1003,10 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST | `/api/admin/teachers` | Administrator | Crear profesor |
 | PUT | `/api/admin/teachers/:id` | Administrator | Editar profesor |
 | DELETE | `/api/admin/teachers/:id` | Administrator | Eliminar profesor si no tiene cursos asignados |
+| GET | `/api/admin/administrators` | Administrator | Listado de administradores |
+| POST | `/api/admin/administrators` | Administrator | Crear administrador |
+| PUT | `/api/admin/administrators/:id` | Administrator | Editar administrador |
+| DELETE | `/api/admin/administrators/:id` | Administrator | Eliminar administrador con protecciones |
 
 ### Consideraciones de integración
 
@@ -851,6 +1021,11 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - El alta de profesores requiere `name`, `surname`, `email`, `username`, `password` y `country`; `address` y `telephone` son opcionales.
 - La edición de profesores es parcial y no cambia la contraseña. Para limpiar `address` o `telephone`, enviar `null` o una cadena vacía.
 - No se puede eliminar un profesor que esté asignado a cursos: la API responde `409 Conflict`.
+- Las rutas de administración de administradores requieren un JWT con rol `Administrator`.
+- En `PUT` y `DELETE /api/admin/administrators/:id`, `:id` es `admin_id`, no `user_id`.
+- El alta de administradores requiere `name`, `surname`, `email`, `username`, `password` y `country`; `address` y `telephone` son opcionales.
+- La edición de administradores es parcial y no permite cambiar la contraseña ni el rol.
+- No se permite eliminar el propio usuario administrador ni eliminar al último administrador registrado.
 
 
 ---
@@ -878,6 +1053,10 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST `/api/admin/teachers` | Implementado y probado |
 | PUT `/api/admin/teachers/:id` | Implementado y probado |
 | DELETE `/api/admin/teachers/:id` | Implementado y probado |
+| GET `/api/admin/administrators` | Implementado y probado |
+| POST `/api/admin/administrators` | Implementado y probado |
+| PUT `/api/admin/administrators/:id` | Implementado y probado |
+| DELETE `/api/admin/administrators/:id` | Implementado y probado |
 
 ### Pruebas realizadas con Postman
 
@@ -917,6 +1096,21 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Actualización con JWT de un rol distinto de Administrator: `403 Forbidden`.
 - Eliminación de profesor sin asignaciones a cursos: `200 OK`.
 - Intento de eliminar un profesor asignado a un curso: `409 Conflict`.
+- Listado administrativo de administradores: `200 OK`.
+- Alta de administrador: `201 Created`.
+- Alta de administrador con campos obligatorios faltantes: `400 Bad Request`.
+- Alta de administrador con email o username duplicado: `409 Conflict`.
+- Alta de administrador sin JWT o con JWT inválido: `401 Unauthorized`.
+- Alta de administrador con JWT de un rol distinto de Administrator: `403 Forbidden`.
+- Actualización parcial de administrador: `200 OK`.
+- Actualización con ID inexistente: `404 Not Found`.
+- Actualización con ID inválido, body vacío, campo no permitido o campo obligatorio vacío: `400 Bad Request`.
+- Actualización con email o username utilizado por otro usuario: `409 Conflict`.
+- Actualización sin JWT o con JWT inválido: `401 Unauthorized`.
+- Actualización con JWT de un rol distinto de Administrator: `403 Forbidden`.
+- Eliminación de otro administrador cuando existían dos registros: `200 OK`.
+- Intento de autoeliminación: bloqueado.
+- Eliminación con JWT de Student: `403 Forbidden`.
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.
 
@@ -928,7 +1122,6 @@ Node.js, Express, PostgreSQL, Sequelize, bcryptjs, jsonwebtoken, dotenv y Postma
 
 Esta sección separa el avance actual del resto del alcance del proyecto. Los siguientes puntos no deben considerarse endpoints disponibles hasta que se desarrollen y se prueben:
 
-- **Administración de administradores:** listado y CRUD de usuarios con rol `Administrator`, con controles para evitar eliminar el último administrador.
 - **Gestión de módulos y lecciones:** creación, consulta, actualización y eliminación de módulos y lecciones de cursos.
 - **Panel del profesor:** consulta de cursos asignados, estudiantes inscriptos y estadísticas de sus cursos.
 - **Panel administrativo y estadísticas globales:** resumen de estudiantes, profesores, cursos e inscripciones.

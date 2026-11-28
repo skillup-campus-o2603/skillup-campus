@@ -10,7 +10,11 @@ const {
   getTeachers,
   createTeacher,
   updateTeacher,
-  deleteTeacher
+  deleteTeacher,
+  getAdministrators,
+  createAdministrator,
+  updateAdministrator,
+  deleteAdministrator
 } = require('../controllers/adminController');
 
 router.use(authMiddleware);
@@ -22,5 +26,9 @@ router.get('/teachers', getTeachers);
 router.post('/teachers', createTeacher);
 router.put('/teachers/:id', updateTeacher);
 router.delete('/teachers/:id', deleteTeacher);
+router.get('/administrators', getAdministrators);
+router.post('/administrators', createAdministrator);
+router.put('/administrators/:id', updateAdministrator);
+router.delete('/administrators/:id', deleteAdministrator);
 
 module.exports = router;
