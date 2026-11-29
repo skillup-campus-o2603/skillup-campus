@@ -112,7 +112,7 @@ Los textos aprobados por Marketing se encuentran en `src/content/marketingCopy.j
 - El detalle de curso permite inscribirse a usuarios con rol `Student`, verifica previamente si ya existe una inscripción y muestra estados de carga, éxito y error. Los visitantes pueden iniciar sesión y volver al detalle del curso; docentes y administradores reciben un aviso de que la inscripción es exclusiva para estudiantes.
 - `src/api/dashboard.js` consume `GET /api/dashboard` para recuperar las métricas y el progreso académico.
 - `/dashboard` usa `GET /api/enrollments/me` como fuente de las tarjetas de cursos y combina esos datos con el progreso devuelto por `GET /api/dashboard`.
-- El Empty State del Dashboard se muestra cuando el estudiante todavía no tiene cursos inscriptos y ofrece un acceso al catálogo.
+- El Empty State del Dashboard utiliza la ilustración `src/assets/illustrations/ilustracion_de_Estado_Vacio.svg`, el microcopy aprobado por Marketing y un acceso al catálogo.
 - Si el servidor responde `401` a una petición autenticada, `api/client.js` notifica a `AuthContext`, se elimina la sesión rechazada y `ProtectedRoute` redirige a Login. La sesión también se cierra al alcanzar la expiración almacenada.
 - El Dashboard está protegido exclusivamente para `Student`, de acuerdo con los permisos del endpoint.
 - Las respuestas de cursos, inscripciones y dashboard normalizan `level` para que el resto del frontend reciba texto y no intente renderizar objetos React.

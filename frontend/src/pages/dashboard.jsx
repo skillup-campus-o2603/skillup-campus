@@ -6,8 +6,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
-import myCoursesIcon from '../assets/icons/navigation/icono_mis_cursos.svg';
-import { getCourseDescription, getCourseDurationLabel, getCourseLevelLabel, getCourseTitle } from '../content/marketingCopy.js';
+import { dashboardEmptyStateCopy, getCourseDescription, getCourseDurationLabel, getCourseLevelLabel, getCourseTitle } from '../content/marketingCopy.js';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
 
 function formatDuration(minutes) {
@@ -126,15 +125,13 @@ export default function Dashboard() {
 
             {!isLoading && !error && courses.length === 0 && (
                 <div className="student-empty-state">
-                    <div className="student-empty-state-art" aria-hidden="true">
-                        <img src={myCoursesIcon} alt="" />
-                        <span className="student-empty-spark student-empty-spark-one" />
-                        <span className="student-empty-spark student-empty-spark-two" />
-                    </div>
-                    <span className="eyebrow">TU PRÓXIMO PASO</span>
-                    <h2>Tu recorrido empieza con un curso.</h2>
-                    <p>Todavía no estás inscripto en ningún curso. Explorá el catálogo y encontrá el próximo tema que quieras aprender.</p>
-                    <Link className="button button-primary" to="/courses">Explorar cursos</Link>
+                    <img src="../src/assets/illustrations/ilustracion_de_Estado_Vacio.svg" alt="" />
+                    <span className="eyebrow">{dashboardEmptyStateCopy.eyebrow}</span>
+                    <h2>{dashboardEmptyStateCopy.title}</h2>
+                    <p>{dashboardEmptyStateCopy.description}</p>
+                    <Link className="button button-primary" to="/courses">
+                        {dashboardEmptyStateCopy.action} <span aria-hidden="true">→</span>
+                    </Link>
                 </div>
             )}
 

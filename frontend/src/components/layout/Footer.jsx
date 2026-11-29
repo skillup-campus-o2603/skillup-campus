@@ -7,7 +7,6 @@ export default function Footer() {
                 <div className="footer-about">
                     <Link className="footer-brand" to="/" aria-label="SkillUp Campus, ir al inicio">
                         <img className="footer-brand-logo" src="../src/assets/brand/skillup-logo-footer.svg" alt="SkillUp" />
-                        <span style={{ transform: 'translateY(18%)' }} className="footer-brand-campus">Campus</span>
                     </Link>
                     <p>Aprendé hoy. Construí lo que sigue.</p>
                     <span className="footer-about-note">
@@ -55,7 +54,7 @@ export default function Footer() {
 
             <div className="footer-bottom">
                 <div className="container footer-bottom-inner">
-                    <span>© {new Date().getFullYear()} SkillUp Campus. Todos los derechos reservados.</span>
+                    <span>© {new Date().getFullYear()} SkillUp. Todos los derechos reservados.</span>
                     <span>Políticas y Condiciones · Preguntas Frecuentes</span>
                     <span className="footer-project-status">Términos y uso · Privacidad</span>
                 </div>

@@ -7,7 +7,6 @@ import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
 import { benefitCopy, getCourseDescription, getCourseDurationLabel, getCourseLevelLabel, getCourseTitle, landingCopy } from '../content/marketingCopy.js';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
 
-import circularEmblem from '../assets/testimonials/circular-emblem.svg';
 import studentLucas from '../assets/testimonials/student-lucas.svg';
 import studentMartin from '../assets/testimonials/student-martin.svg';
 import studentKyoco from '../assets/testimonials/student-kyoco.svg';

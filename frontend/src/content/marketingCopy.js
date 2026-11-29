@@ -118,6 +118,14 @@ export function getCourseDurationLabel(course, fallbackFormatter) {
     return getMarketingCourseCopy(course)?.duration || fallbackFormatter?.(course?.durationMinutes) || 'Duración no definida';
 }
 
+export const dashboardEmptyStateCopy = {
+    eyebrow: 'TU PRÓXIMO PASO',
+    title: '¡Tu próximo desafío te está esperando!',
+    description:
+        'Todavía no tenés cursos activos. ¡Este es el momento perfecto para empezar! Explorá nuestro catálogo, descubrí nuevas habilidades y elegí el curso que te acerque a tus objetivos. Aprendé a tu ritmo, con acompañamiento en cada paso.',
+    action: 'Explorar cursos',
+};
+
 export const welcomeEmail = {
     subject: '¡Bienvenido/a! Tu camino en tecnología comienza hoy 🚀',
     greeting: '¡Hola, [Nombre]!',
