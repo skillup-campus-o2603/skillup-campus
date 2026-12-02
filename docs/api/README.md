@@ -60,7 +60,7 @@ Los cursos se almacenan en la tabla `courses`. Cada curso pertenece a una catego
 }
 ```
 
-**Observaciones:** `category` incluye identificador y nombre; `level` es actualmente una cadena con el nombre del nivel; `durationMinutes` expresa minutos; `imageUrl` puede ser `null`; `price` es numérico y puede valer `0`. Los módulos y lecciones se gestionarán posteriormente.
+**Observaciones:** `category` incluye identificador y nombre; `level` es actualmente una cadena con el nombre del nivel; `durationMinutes` expresa minutos; `imageUrl` puede ser `null`; `price` es numérico y puede valer `0`. El contenido de cada curso se organiza en módulos y lecciones. El acceso a este contenido requiere autenticación y depende del rol del usuario, de la asignación del profesor o de la inscripción del estudiante.
 
 ### GET /api/courses
 
@@ -974,6 +974,284 @@ Si la operación está permitida, elimina dentro de una transacción los tokens 
 
 **Pruebas de DELETE confirmadas:** eliminación de otro administrador cuando existían dos registros (`200 OK`), bloqueo de autoeliminación y acceso denegado para un usuario con rol `Student` (`403 Forbidden`). La protección específica del último administrador está implementada, pero no se realizó una prueba independiente.
 
+
+## 9. Gestión de módulos y lecciones
+
+El contenido de los cursos se organiza en módulos y lecciones. Los módulos pertenecen a un curso y las lecciones pertenecen a un módulo.
+
+Los endpoints requieren autenticación JWT. El acceso se controla según el rol y la relación del usuario con el curso:
+
+- **Administrator:** puede consultar, crear, actualizar y eliminar módulos y lecciones de cualquier curso.
+- **Teacher:** puede consultar y gestionar módulos y lecciones únicamente de los cursos a los que está asignado.
+- **Student:** puede consultar los módulos y las lecciones únicamente de los cursos en los que está inscripto. No puede crear, actualizar ni eliminar contenido.
+- **Profesor no asignado:** no puede acceder ni modificar el contenido de un curso al que no está asignado.
+- **Estudiante no inscripto:** no puede consultar el contenido de un curso en el que no está inscripto.
+- **Usuario sin autenticación:** no puede acceder a estos endpoints.
+
+### 9.1. Módulos
+
+#### GET /api/courses/:courseId/modules
+
+Obtiene los módulos de un curso, ordenados por posición.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`, `Student`.
+
+**Parámetro:** `courseId`, identificador numérico positivo del curso.
+
+**Permisos:** el administrador puede consultar cualquier curso; el profesor debe estar asignado y el estudiante debe estar inscripto.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 3,
+      "course_id": 1,
+      "title": "Fundamentos de Python",
+      "description": "Módulo de introducción al lenguaje Python.",
+      "position": 1
+    }
+  ]
+}
+```
+
+Si el curso no tiene módulos, `data` es `[]`.
+
+**Errores posibles:** `400` identificador inválido; `401` JWT ausente o inválido; `403` usuario sin permisos para acceder al curso; `404` curso inexistente; `500` error interno.
+
+#### POST /api/courses/:courseId/modules
+
+Crea un módulo dentro de un curso.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Permisos:** el administrador puede crear módulos en cualquier curso; el profesor solamente en cursos a los que está asignado.
+
+**Body — JSON**
+
+```json
+{
+  "title": "Fundamentos de Python",
+  "description": "Módulo de introducción al lenguaje Python.",
+  "position": 1
+}
+```
+
+**Campos obligatorios:** `title` (texto no vacío) y `position` (entero positivo).
+
+**Campo opcional:** `description` (texto o `null`).
+
+**Respuesta — 201 Created**
+
+```json
+{
+  "success": true,
+  "message": "Módulo creado correctamente.",
+  "data": {
+    "id": 3,
+    "course_id": 1,
+    "title": "Fundamentos de Python",
+    "description": "Módulo de introducción al lenguaje Python.",
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` datos inválidos; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` curso inexistente; `409` posición de módulo ya utilizada en el curso; `500` error interno.
+
+#### PUT /api/modules/:id
+
+Actualiza un módulo existente. Permite enviar solamente los campos que se desean modificar.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo del módulo.
+
+**Campos editables:** `title`, `description`, `position`.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Módulo actualizado correctamente.",
+  "data": {
+    "id": 3,
+    "course_id": 1,
+    "title": "Introducción a Python",
+    "description": "Contenido inicial del curso.",
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` ID o datos inválidos, o body vacío; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` posición duplicada; `500` error interno.
+
+#### DELETE /api/modules/:id
+
+Elimina un módulo que no tenga lecciones asociadas.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo del módulo.  
+**Body:** no requerido.
+
+Antes de eliminar, el backend verifica que el módulo no tenga lecciones asociadas.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Módulo eliminado correctamente."
+}
+```
+
+**Errores posibles:** `400` ID inválido; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` el módulo tiene lecciones asociadas; `500` error interno.
+
+### 9.2. Lecciones
+
+#### GET /api/modules/:moduleId/lessons
+
+Obtiene las lecciones de un módulo, ordenadas por posición.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`, `Student`.
+
+**Parámetro:** `moduleId`, identificador numérico positivo del módulo.
+
+**Permisos:** el administrador puede consultar cualquier módulo; el profesor debe estar asignado al curso del módulo y el estudiante debe estar inscripto en ese curso.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "module_id": 3,
+      "title": "¿Qué es Python?",
+      "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+      "media_url": null,
+      "duration_minutes": 15,
+      "position": 1
+    }
+  ]
+}
+```
+
+Si el módulo no tiene lecciones, `data` es `[]`.
+
+**Errores posibles:** `400` identificador inválido; `401` JWT ausente o inválido; `403` usuario sin permisos para acceder al módulo; `404` módulo inexistente; `500` error interno.
+
+#### POST /api/modules/:moduleId/lessons
+
+Crea una lección dentro de un módulo.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Permisos:** el administrador puede crear lecciones en cualquier módulo; el profesor solamente en módulos de cursos a los que está asignado.
+
+**Body — JSON**
+
+```json
+{
+  "title": "¿Qué es Python?",
+  "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+  "media_url": null,
+  "duration_minutes": 15,
+  "position": 1
+}
+```
+
+**Campos obligatorios:** `title` (texto no vacío), `content` (texto no vacío) y `position` (entero positivo).
+
+**Campos opcionales:** `media_url` (URL o `null`) y `duration_minutes` (entero positivo o `null`).
+
+**Respuesta — 201 Created**
+
+```json
+{
+  "success": true,
+  "message": "Lección creada correctamente.",
+  "data": {
+    "id": 1,
+    "module_id": 3,
+    "title": "¿Qué es Python?",
+    "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+    "media_url": null,
+    "duration_minutes": 15,
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` datos inválidos; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` posición de lección ya utilizada en el módulo; `500` error interno.
+
+#### PUT /api/lessons/:id
+
+Actualiza una lección existente. Permite enviar solamente los campos que se desean modificar.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo de la lección.
+
+**Campos editables:** `title`, `content`, `media_url`, `duration_minutes`, `position`.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Lección actualizada correctamente.",
+  "data": {
+    "id": 1,
+    "module_id": 3,
+    "title": "Concepto: ¿Qué es Python?",
+    "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+    "media_url": null,
+    "duration_minutes": 15,
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` ID o datos inválidos, o body vacío; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` lección inexistente; `409` posición duplicada; `500` error interno.
+
+#### DELETE /api/lessons/:id
+
+Elimina una lección.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo de la lección.  
+**Body:** no requerido.
+
+El backend verifica si existen registros de progreso asociados a la lección antes de eliminarla.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Lección eliminada correctamente."
+}
+```
+
+**Errores posibles:** `400` ID inválido; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` lección inexistente; `409` existen registros de progreso asociados; `500` error interno.
+
+**Nota sobre las restricciones de eliminación:** las protecciones para módulos con lecciones y lecciones con registros de progreso están implementadas. Sus pruebas específicas quedan pendientes.
+
 ---
 
 ## 9. Integración con frontend
@@ -1007,6 +1285,15 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST | `/api/admin/administrators` | Administrator | Crear administrador |
 | PUT | `/api/admin/administrators/:id` | Administrator | Editar administrador |
 | DELETE | `/api/admin/administrators/:id` | Administrator | Eliminar administrador con protecciones |
+| GET | `/api/courses/:courseId/modules` | Administrator, Teacher asignado, Student inscripto | Listar módulos de un curso |
+| POST | `/api/courses/:courseId/modules` | Administrator, Teacher asignado | Crear módulo |
+| PUT | `/api/modules/:id` | Administrator, Teacher asignado | Editar módulo |
+| DELETE | `/api/modules/:id` | Administrator, Teacher asignado | Eliminar módulo |
+| GET | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado, Student inscripto | Listar lecciones de un módulo |
+| POST | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado | Crear lección |
+| PUT | `/api/lessons/:id` | Administrator, Teacher asignado | Editar lección |
+| DELETE | `/api/lessons/:id` | Administrator, Teacher asignado | Eliminar lección |
+
 
 ### Consideraciones de integración
 
@@ -1026,6 +1313,11 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - El alta de administradores requiere `name`, `surname`, `email`, `username`, `password` y `country`; `address` y `telephone` son opcionales.
 - La edición de administradores es parcial y no permite cambiar la contraseña ni el rol.
 - No se permite eliminar el propio usuario administrador ni eliminar al último administrador registrado.
+- Para consultar módulos y lecciones, el estudiante debe estar inscripto en el curso correspondiente.
+- Los profesores solamente pueden gestionar el contenido de los cursos que tienen asignados.
+- Los administradores pueden gestionar el contenido de cualquier curso.
+- Los estudiantes tienen acceso de solo lectura a los módulos y las lecciones.
+- Los endpoints de módulos y lecciones requieren JWT; el catálogo y el detalle general de cursos continúan siendo públicos.
 
 
 ---
@@ -1057,6 +1349,14 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST `/api/admin/administrators` | Implementado y probado |
 | PUT `/api/admin/administrators/:id` | Implementado y probado |
 | DELETE `/api/admin/administrators/:id` | Implementado y probado |
+| GET `/api/courses/:courseId/modules` | Implementado y probado |
+| POST `/api/courses/:courseId/modules` | Implementado y probado |
+| PUT `/api/modules/:id` | Implementado y probado |
+| DELETE `/api/modules/:id` | Implementado y probado |
+| GET `/api/modules/:moduleId/lessons` | Implementado y probado |
+| POST `/api/modules/:moduleId/lessons` | Implementado y probado |
+| PUT `/api/lessons/:id` | Implementado y probado |
+| DELETE `/api/lessons/:id` | Implementado y probado |
 
 ### Pruebas realizadas con Postman
 
@@ -1111,6 +1411,14 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Eliminación de otro administrador cuando existían dos registros: `200 OK`.
 - Intento de autoeliminación: bloqueado.
 - Eliminación con JWT de Student: `403 Forbidden`.
+- Consulta de módulos por administrador, profesor asignado y estudiante inscripto: `200 OK`.
+- Creación de módulos por administrador y profesor asignado; creación denegada para estudiante: `403 Forbidden`.
+- Actualización y eliminación de módulos por administrador y profesor asignado; operaciones denegadas para estudiante: `403 Forbidden`.
+- Acceso a módulos denegado para profesor no asignado y estudiante no inscripto: `403 Forbidden`.
+- Consulta de lecciones por administrador, profesor asignado y estudiante inscripto: `200 OK`.
+- Creación de lecciones por administrador y profesor asignado; creación denegada para estudiante: `403 Forbidden`.
+- Actualización y eliminación de lecciones por administrador y profesor asignado; operaciones denegadas para estudiante: `403 Forbidden`.
+- Acceso a lecciones denegado para profesor no asignado y estudiante no inscripto: `403 Forbidden`.
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.
 
@@ -1120,13 +1428,12 @@ Node.js, Express, PostgreSQL, Sequelize, bcryptjs, jsonwebtoken, dotenv y Postma
 
 ## 11. Funcionalidades pendientes de implementación
 
-Esta sección separa el avance actual del resto del alcance del proyecto. Los siguientes puntos no deben considerarse endpoints disponibles hasta que se desarrollen y se prueben:
+Esta sección separa las funcionalidades que todavía no se implementaron de los endpoints disponibles y probados.
 
-- **Gestión de módulos y lecciones:** creación, consulta, actualización y eliminación de módulos y lecciones de cursos.
 - **Panel del profesor:** consulta de cursos asignados, estudiantes inscriptos y estadísticas de sus cursos.
 - **Panel administrativo y estadísticas globales:** resumen de estudiantes, profesores, cursos e inscripciones.
 - **Ofertas laborales:** listado y detalle de ofertas, y operaciones administrativas para gestionarlas. Se dejó esta funcionalidad para una etapa posterior.
 - **Progreso académico:** registro y consulta del avance de estudiantes en módulos y lecciones.
-- **Perfil y avatar:** consulta y actualización del perfil propio y gestión de imagen/avatar, si se mantiene este requisito en el alcance final.
+- **Perfil:** consulta y actualización del perfil propio y gestión de imagen/avatar, si se mantiene este requisito en el alcance final.
 
 Antes de integrar estos módulos, se deben definir sus contratos, permisos, validaciones y pruebas de Postman. No se agregan rutas tentativas para evitar que el frontend consuma endpoints que todavía no existen.

@@ -2523,6 +2523,5680 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Listar usuarios como admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar usuarios como admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "users"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "899"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"383-hqZFEFTXqtaZGg/z7KnBxy1muK0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 18:25:30 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"8\",\n      \"name\": \"Ana\",\n      \"surname\": \"García\",\n      \"email\": \"ana@ejemplo.com\",\n      \"username\": \"anagarcia\",\n      \"country\": \"Argentina\",\n      \"address\": \"S/C\",\n      \"telephone\": \"3704000000\",\n      \"role_id\": 3,\n      \"created_at\": \"2026-11-24T18:16:13.487Z\",\n      \"updated_at\": \"2026-11-24T18:16:13.487Z\",\n      \"role\": {\n        \"id\": 3,\n        \"name\": \"Student\"\n      }\n    },\n    {\n      \"id\": \"7\",\n      \"name\": \"Profesor\",\n      \"surname\": \"Prueba\",\n      \"email\": \"profesor.prueba@skillup.com\",\n      \"username\": \"profesor.prueba\",\n      \"country\": \"Argentina\",\n      \"address\": null,\n      \"telephone\": null,\n      \"role_id\": 2,\n      \"created_at\": \"2026-11-24T15:12:43.422Z\",\n      \"updated_at\": \"2026-11-24T15:12:43.422Z\",\n      \"role\": {\n        \"id\": 2,\n        \"name\": \"Teacher\"\n      }\n    },\n    {\n      \"id\": \"6\",\n      \"name\": \"Administrador\",\n      \"surname\": \"Prueba\",\n      \"email\": \"admin.prueba@skillup.com\",\n      \"username\": \"admin.prueba\",\n      \"country\": \"Argentina\",\n      \"address\": null,\n      \"telephone\": null,\n      \"role_id\": 1,\n      \"created_at\": \"2026-11-24T15:12:43.240Z\",\n      \"updated_at\": \"2026-11-24T15:12:43.240Z\",\n      \"role\": {\n        \"id\": 1,\n        \"name\": \"Administrator\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar usuarios como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar usuarios como estudiante",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "users"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 18:29:11 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar estudiantes como admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "students"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar estudiantes como admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/students",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "students"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "270"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"10e-cVEi0zxxnBvpLQmanPtZAJj3qxY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 18:30:42 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"student_id\": 6,\n      \"user_id\": \"8\",\n      \"average_grade\": null,\n      \"student_created_at\": \"2026-11-24T18:16:13.514Z\",\n      \"name\": \"Ana\",\n      \"surname\": \"García\",\n      \"email\": \"ana@ejemplo.com\",\n      \"username\": \"anagarcia\",\n      \"country\": \"Argentina\",\n      \"address\": \"S/C\",\n      \"telephone\": \"3704000000\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar profesores como admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar profesores como admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "262"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"106-qG9SUYLSV/w+kPiDW+P06kJAaZ8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 18:31:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"teacher_id\": 1,\n      \"user_id\": \"7\",\n      \"teacher_created_at\": \"2026-11-24T15:12:43.427Z\",\n      \"name\": \"Profesor\",\n      \"surname\": \"Prueba\",\n      \"email\": \"profesor.prueba@skillup.com\",\n      \"username\": \"profesor.prueba\",\n      \"country\": \"Argentina\",\n      \"address\": null,\n      \"telephone\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar profesores como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar profesores como estudiante",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 19:15:21 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Profesor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Carlos\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"carlos.perez@skillup.com\",\r\n  \"username\": \"carlosperez\",\r\n  \"password\": \"Profesor123!\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Calle 123\",\r\n  \"telephone\": \"3704000000\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Profesor",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Carlos\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"carlos.perez@skillup.com\",\r\n  \"username\": \"carlosperez\",\r\n  \"password\": \"Profesor123!\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Calle 123\",\r\n  \"telephone\": \"3704000000\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "277"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"115-rjb4hG7qF+0aX7Yb0izsIvoon7I\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 01:49:25 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Profesor creado correctamente\",\n  \"data\": {\n    \"teacher_id\": 2,\n    \"user_id\": \"9\",\n    \"name\": \"Carlos\",\n    \"surname\": \"Pérez\",\n    \"email\": \"carlos.perez@skillup.com\",\n    \"username\": \"carlosperez\",\n    \"country\": \"Argentina\",\n    \"address\": \"Calle 123\",\n    \"telephone\": \"3704000000\",\n    \"role\": \"Teacher\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Profesor con email ya registrado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Juan\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"profesor.prueba@skillup.com\",\r\n  \"username\": \"juanperez\",\r\n  \"password\": \"Profesor123!\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Calle 123\",\r\n  \"telephone\": \"3701111111\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Profesor con email ya registrado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Juan\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"profesor.prueba@skillup.com\",\r\n  \"username\": \"juanperez\",\r\n  \"password\": \"Profesor123!\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Calle 123\",\r\n  \"telephone\": \"3701111111\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "74"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4a-iaytm8ZII6jd1oxpv+M474erpYk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 01:54:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"El email o el username ya están registrados\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Profesor como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Juan\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"juan@skillup.com\",\r\n  \"username\": \"juanperez\",\r\n  \"password\": \"Profesor123!\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Calle 123\",\r\n  \"telephone\": \"3702222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Profesor como estudiante",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Juan\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"juan@skillup.com\",\r\n  \"username\": \"juanperez\",\r\n  \"password\": \"Profesor123!\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Calle 123\",\r\n  \"telephone\": \"3702222222\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 01:59:14 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar un profesor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Carlos Alberto\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"carlos.perez@skillup.com\",\r\n  \"username\": \"carlosperez\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Nueva dirección 456\",\r\n  \"telephone\": \"3704111111\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar un profesor",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Carlos Alberto\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"carlos.perez@skillup.com\",\r\n  \"username\": \"carlosperez\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Nueva dirección 456\",\r\n  \"telephone\": \"3704111111\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "301"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"12d-vXW5ipITst9HWT/MX9wy2J6aW24\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 02:40:52 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Profesor actualizado correctamente\",\n  \"data\": {\n    \"teacher_id\": 2,\n    \"user_id\": \"9\",\n    \"name\": \"Carlos Alberto\",\n    \"surname\": \"Pérez\",\n    \"email\": \"carlos.perez@skillup.com\",\n    \"username\": \"carlosperez\",\n    \"country\": \"Argentina\",\n    \"address\": \"Nueva dirección 456\",\n    \"telephone\": \"3704111111\",\n    \"role\": \"Teacher\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar un profesor como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Carlos Alberto\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"carlos.perez@skillup.com\",\r\n  \"username\": \"carlosperez\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Nueva dirección 456\",\r\n  \"telephone\": \"3704111111\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar un profesor como estudiante",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Carlos Alberto\",\r\n  \"surname\": \"Pérez\",\r\n  \"email\": \"carlos.perez@skillup.com\",\r\n  \"username\": \"carlosperez\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"Nueva dirección 456\",\r\n  \"telephone\": \"3704111111\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 02:49:46 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar un solo campo de profesor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"telephone\": \"3704222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar un solo campo de profesor",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"telephone\": \"3704222222\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "301"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"12d-nJcPs7GNTJrBSCcsDUk9c9gpqXE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 02:46:35 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Profesor actualizado correctamente\",\n  \"data\": {\n    \"teacher_id\": 2,\n    \"user_id\": \"9\",\n    \"name\": \"Carlos Alberto\",\n    \"surname\": \"Pérez\",\n    \"email\": \"carlos.perez@skillup.com\",\n    \"username\": \"carlosperez\",\n    \"country\": \"Argentina\",\n    \"address\": \"Nueva dirección 456\",\n    \"telephone\": \"3704222222\",\n    \"role\": \"Teacher\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar profesor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar profesor",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "119"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"77-KkKdHRfooTt3vIlsiwqsOT65rq8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 14:59:43 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Profesor y usuario asociado eliminados correctamente\",\n  \"data\": {\n    \"teacher_id\": 2,\n    \"user_id\": \"9\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar profesor que esta asignado a un curso",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar profesor que esta asignado a un curso",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers/3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers",
+                    "3"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "149"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"95-+d9a6Bl5X964aseUeO7OKWcm1u0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 15:19:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No se puede eliminar el profesor porque está asignado a uno o más cursos\",\n  \"data\": {\n    \"teacher_id\": 3,\n    \"assigned_courses\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar profesor como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teachers/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teachers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar profesor como estudiante",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teachers/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teachers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 15:06:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar Administradores",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar Administradores",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "257"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"101-b8/wrb+sWdSv5p9S285JnA4h0Zo\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 16:27:01 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"admin_id\": 1,\n      \"user_id\": \"6\",\n      \"admin_created_at\": \"2026-11-24T15:12:43.255Z\",\n      \"name\": \"Administrador\",\n      \"surname\": \"Prueba\",\n      \"email\": \"admin.prueba@skillup.com\",\n      \"username\": \"admin.prueba\",\n      \"country\": \"Argentina\",\n      \"address\": null,\n      \"telephone\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Lucía\",\r\n  \"surname\": \"Fernández\",\r\n  \"email\": \"lucia.fernandez.admin@skillup.com\",\r\n  \"username\": \"luciafernandez.admin\",\r\n  \"password\": \"Lucia2026Test\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"calle 123\",\r\n  \"telephone\": \"3704222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Lucía\",\r\n  \"surname\": \"Fernández\",\r\n  \"email\": \"lucia.fernandez.admin@skillup.com\",\r\n  \"username\": \"luciafernandez.admin\",\r\n  \"password\": \"Lucia2026Test\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"calle 123\",\r\n  \"telephone\": \"3704222222\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "309"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"135-P69M4HQ4foq7E9eAV9woIfBpMxU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 16:50:31 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Administrador creado correctamente\",\n  \"data\": {\n    \"admin_id\": 2,\n    \"user_id\": \"11\",\n    \"name\": \"Lucía\",\n    \"surname\": \"Fernández\",\n    \"email\": \"lucia.fernandez.admin@skillup.com\",\n    \"username\": \"luciafernandez.admin\",\n    \"country\": \"Argentina\",\n    \"address\": \"calle 123\",\n    \"telephone\": \"3704222222\",\n    \"role\": \"Administrator\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Admin con email existente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Lucía\",\r\n  \"surname\": \"Fernández\",\r\n  \"email\": \"lucia.fernandez.admin@skillup.com\",\r\n  \"username\": \"lucia.admin\",\r\n  \"password\": \"Lucia2026Test\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"calle 123\",\r\n  \"telephone\": \"3704222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Admin con email existente",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Lucía\",\r\n  \"surname\": \"Fernández\",\r\n  \"email\": \"lucia.fernandez.admin@skillup.com\",\r\n  \"username\": \"lucia.admin\",\r\n  \"password\": \"Lucia2026Test\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"calle 123\",\r\n  \"telephone\": \"3704222222\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "74"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4a-iaytm8ZII6jd1oxpv+M474erpYk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 17:27:56 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"El email o el username ya están registrados\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Admin como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Lucía\",\r\n  \"surname\": \"Fernández\",\r\n  \"email\": \"lucia.fernandez.admin@skillup.com\",\r\n  \"username\": \"luciafernandez.admin\",\r\n  \"password\": \"Lucia2026Test\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"calle 123\",\r\n  \"telephone\": \"3704222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Admin como estudiante",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Lucía\",\r\n  \"surname\": \"Fernández\",\r\n  \"email\": \"lucia.fernandez.admin@skillup.com\",\r\n  \"username\": \"luciafernandez.admin\",\r\n  \"password\": \"Lucia2026Test\",\r\n  \"country\": \"Argentina\",\r\n  \"address\": \"calle 123\",\r\n  \"telephone\": \"3704222222\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 17:14:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"address\": \"Nueva calle 123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar admin",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"address\": \"Nueva calle 123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "320"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"140-gzETtN5DgALmLJTTWv/cjkrJu+I\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 19:12:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Administrador actualizado correctamente\",\n  \"data\": {\n    \"admin_id\": 2,\n    \"user_id\": \"11\",\n    \"name\": \"Lucía\",\n    \"surname\": \"Fernández\",\n    \"email\": \"lucia.fernandez.admin@skillup.com\",\n    \"username\": \"luciafernandez.admin\",\n    \"country\": \"Argentina\",\n    \"address\": \"Nueva calle 123\",\n    \"telephone\": \"3704222222\",\n    \"role\": \"Administrator\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar admin como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"telephone\": \"3704999999\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar admin como estudiante",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"telephone\": \"3704999999\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 19:57:11 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar admin email duplicado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin.prueba@skillup.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar admin email duplicado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"admin.prueba@skillup.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "74"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4a-iaytm8ZII6jd1oxpv+M474erpYk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 19:47:57 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"El email o el username ya están registrados\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar admin - Como admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar admin - Como admin",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "123"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"7b-rLJvy6tuQLOspsiwpOayQfu4PWI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 21:53:05 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Administrador y usuario asociado eliminados correctamente\",\n  \"data\": {\n    \"admin_id\": 2,\n    \"user_id\": \"11\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Intentar eliminarse a sí mismo - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Intentar eliminarse a sí mismo - Admin",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "80"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"50-Hsfph3Ys9E3r3/gjt3sN68oLoHg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 21:47:17 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No puedes eliminar tu propio usuario administrador\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar el ultimo admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar admin como estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar admin como estudiante",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/administrators/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "administrators",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 28 Nov 2026 21:57:31 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Modules",
+      "item": [
+        {
+          "name": "Listar modulos de un curso - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar modulos de un curso - Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "289"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"121-KZmeZJgEe0RLGrkCAO9aJXaoeis\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 22:57:53 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"course_id\": 1,\n      \"title\": \"Introducción a Python\",\n      \"description\": \"Conceptos básicos del lenguaje Python.\",\n      \"position\": 1\n    },\n    {\n      \"id\": 2,\n      \"course_id\": 1,\n      \"title\": \"Estructuras de control\",\n      \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\n      \"position\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar modulos de un curso - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar modulos de un curso - Profesor asignado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "289"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"121-KZmeZJgEe0RLGrkCAO9aJXaoeis\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:00:00 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"course_id\": 1,\n      \"title\": \"Introducción a Python\",\n      \"description\": \"Conceptos básicos del lenguaje Python.\",\n      \"position\": 1\n    },\n    {\n      \"id\": 2,\n      \"course_id\": 1,\n      \"title\": \"Estructuras de control\",\n      \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\n      \"position\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar modulos de un curso - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar modulos de un curso - Profesor no asignado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "91"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5b-Qc9Bqb4FH+e2ZMpq1WA+fCBgDX0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 21:20:32 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para acceder a los módulos de este curso.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar modulos de un curso - Estudiante inscripto",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar modulos de un curso - Estudiante",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "289"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"121-KZmeZJgEe0RLGrkCAO9aJXaoeis\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:01:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"course_id\": 1,\n      \"title\": \"Introducción a Python\",\n      \"description\": \"Conceptos básicos del lenguaje Python.\",\n      \"position\": 1\n    },\n    {\n      \"id\": 2,\n      \"course_id\": 1,\n      \"title\": \"Estructuras de control\",\n      \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\n      \"position\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar modulos de un curso - Estudiante no inscripto",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar modulos de un curso - Estudiante no inscripto",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "91"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5b-Qc9Bqb4FH+e2ZMpq1WA+fCBgDX0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Dec 2026 00:02:09 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para acceder a los módulos de este curso.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear modulo - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Introducción a Python\",\r\n  \"description\": \"Conceptos básicos del lenguaje Python.\",\r\n  \"position\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear modulo - Admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Introducción a Python\",\r\n  \"description\": \"Conceptos básicos del lenguaje Python.\",\r\n  \"position\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "190"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"be-VJu9/OoLNUPWVVnuuN4is84pBkQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 22:26:46 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Módulo creado correctamente.\",\n  \"data\": {\n    \"id\": 1,\n    \"course_id\": 1,\n    \"title\": \"Introducción a Python\",\n    \"description\": \"Conceptos básicos del lenguaje Python.\",\n    \"position\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear modulo - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Secret Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Estructuras de control\",\r\n  \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear modulo - Profesor asignado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Estructuras de control\",\r\n  \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "204"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"cc-AcP78H+AV3smvvOg3LGr+AIfXxQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 22:32:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Módulo creado correctamente.\",\n  \"data\": {\n    \"id\": 2,\n    \"course_id\": 1,\n    \"title\": \"Estructuras de control\",\n    \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\n    \"position\": 2\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear modulo - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Estructuras de control\",\r\n  \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear modulo - Profesor no asignado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Estructuras de control\",\r\n  \"description\": \"Condicionales (if, elif, else) y bucles (for, while).\",\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-CqUy8RMPl04E4v+JSc81yFdXkEw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 20:51:14 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para modificar este curso.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear modulo - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Estructuras de datos\",\r\n  \"description\": \"Almacenamiento y manipulación de colecciones: listas (list), tuplas (tuple), conjuntos (set) y diccionarios (dict).\",\r\n  \"position\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "1",
+                "modules"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear modulo - Estudiante",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Estructuras de datos\",\r\n  \"description\": \"Almacenamiento y manipulación de colecciones: listas (list), tuplas (tuple), conjuntos (set) y diccionarios (dict).\",\r\n  \"position\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses/1/modules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "1",
+                    "modules"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 22:42:49 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar modulo - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Introducción a Python\",\r\n  \"description\": \"Conceptos básicos de Python.\",\r\n  \"position\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar modulo - Admin",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Introducción a Python\",\r\n  \"description\": \"Conceptos básicos de Python.\",\r\n  \"position\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "185"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"b9-pgxFup4ZlpU6811Q+JcGHel1GiY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:20:45 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Módulo actualizado correctamente.\",\n  \"data\": {\n    \"id\": 1,\n    \"course_id\": 1,\n    \"title\": \"Introducción a Python\",\n    \"description\": \"Conceptos básicos de Python.\",\n    \"position\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar modulo - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Secret Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Estructuras de control en Python\",\r\n  \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar modulo - Profesor",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Estructuras de control en Python\",\r\n  \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "223"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"df-RloxZ27dTeOB5MQAYXNgzpv0CZY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:24:40 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Módulo actualizado correctamente.\",\n  \"data\": {\n    \"id\": 2,\n    \"course_id\": 1,\n    \"title\": \"Estructuras de control en Python\",\n    \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\n    \"position\": 2\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar modulo - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Estructuras de control en Python\",\r\n  \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar modulo - Profesor no asignado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Estructuras de control en Python\",\r\n  \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "4"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "77"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4d-8K+PxQ+z0tq3GEahSsIcZlRprDM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 20:54:50 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para modificar este módulo.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar modulo - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Estructuras de control\",\r\n  \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar modulo - Estudiante",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Estructuras de control\",\r\n  \"description\": \"Uso de condicionales if, elif, else y bucles for y while.\",\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:31:53 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar modulo - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar modulo - Admin",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3d-TKn3nJ+azD+/rE2Gy56baP6Eq8A\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:40:52 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Módulo eliminado correctamente.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar modulo - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar modulo - Estudiante",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:39:01 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar modulo - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Secret Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar modulo - Profesor",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3d-TKn3nJ+azD+/rE2Gy56baP6Eq8A\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 30 Nov 2026 23:43:59 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Módulo eliminado correctamente.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar modulo - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar modulo - Profesor no asignado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "4"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "76"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4c-KKZcsIqoO6qBjCoLDHL7miv/rKI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 20:59:24 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para eliminar este módulo.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lessons",
+      "item": [
+        {
+          "name": "Crear lecciones - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"¿Qué es Python?\",\r\n  \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 15,\r\n  \"position\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear lecciones - Admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"¿Qué es Python?\",\r\n  \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 15,\r\n  \"position\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "273"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"111-Ybze/yYvWC1FsD8mj8G/F/6XgqI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 14:32:51 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección creada correctamente.\",\n  \"data\": {\n    \"id\": 1,\n    \"module_id\": 3,\n    \"title\": \"¿Qué es Python?\",\n    \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\n    \"media_url\": null,\n    \"duration_minutes\": 15,\n    \"position\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear lecciones - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Secret Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear lecciones - Profesor",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "315"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"13b-qErWCPhSMkYXegSzpvd+BUZLsBc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 14:44:07 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección creada correctamente.\",\n  \"data\": {\n    \"id\": 2,\n    \"module_id\": 3,\n    \"title\": \"Instalación y ejecución\",\n    \"content\": \"Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\n    \"media_url\": null,\n    \"duration_minutes\": 30,\n    \"position\": 2\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear lecciones - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear lecciones - Profesor no asignado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "77"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4d-8K+PxQ+z0tq3GEahSsIcZlRprDM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 21:02:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para modificar este módulo.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear lecciones - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Sangrías (identación)\",\r\n  \"content\": \"Python usa espacios o tabulaciones para definir bloques de código en lugar de llaves {}\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear lecciones - Estudiante",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Sangrías (identación)\",\r\n  \"content\": \"Python usa espacios o tabulaciones para definir bloques de código en lugar de llaves {}\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 14:51:13 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar lecciones - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar lecciones - Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "481"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e1-u+MNAD3llF5cxZ6vG3XoTXKv/XU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 15:00:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"module_id\": 3,\n      \"title\": \"¿Qué es Python?\",\n      \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\n      \"media_url\": null,\n      \"duration_minutes\": 15,\n      \"position\": 1\n    },\n    {\n      \"id\": 2,\n      \"module_id\": 3,\n      \"title\": \"Instalación y ejecución\",\n      \"content\": \"Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\n      \"media_url\": null,\n      \"duration_minutes\": 30,\n      \"position\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar lecciones - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar lecciones - Profesor",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "481"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e1-u+MNAD3llF5cxZ6vG3XoTXKv/XU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 15:02:36 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"module_id\": 3,\n      \"title\": \"¿Qué es Python?\",\n      \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\n      \"media_url\": null,\n      \"duration_minutes\": 15,\n      \"position\": 1\n    },\n    {\n      \"id\": 2,\n      \"module_id\": 3,\n      \"title\": \"Instalación y ejecución\",\n      \"content\": \"Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\n      \"media_url\": null,\n      \"duration_minutes\": 30,\n      \"position\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar lecciones - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar lecciones - Profesor no asignado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "94"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5e-KZpXzE7OJ8QpGBfPE0SiIbB2mgE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 21:03:49 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para acceder a las lecciones de este módulo.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar lecciones - Estudiante inscripto",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar lecciones - Estudiante",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "481"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e1-u+MNAD3llF5cxZ6vG3XoTXKv/XU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 15:14:45 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"module_id\": 3,\n      \"title\": \"¿Qué es Python?\",\n      \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\n      \"media_url\": null,\n      \"duration_minutes\": 15,\n      \"position\": 1\n    },\n    {\n      \"id\": 2,\n      \"module_id\": 3,\n      \"title\": \"Instalación y ejecución\",\n      \"content\": \"Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)\",\n      \"media_url\": null,\n      \"duration_minutes\": 30,\n      \"position\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar lecciones - Estudiante no inscripto",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/modules/3/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "modules",
+                "3",
+                "lessons"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar lecciones - Estudiante no inscripto",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/modules/3/lessons",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "modules",
+                    "3",
+                    "lessons"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "94"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5e-KZpXzE7OJ8QpGBfPE0SiIbB2mgE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Dec 2026 00:28:37 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para acceder a las lecciones de este módulo.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar lecciones - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Concepto: ¿Qué es Python?\",\r\n  \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 15,\r\n  \"position\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}\t/api/lessons/1",
+              "host": [
+                "{{baseUrl}}\t"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar lecciones - Admin",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Concepto: ¿Qué es Python?\",\r\n  \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 15,\r\n  \"position\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}\t/api/lessons/1",
+                  "host": [
+                    "{{baseUrl}}\t"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "288"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"120-SnX6bRwmj756pMpv3LvEeBRVVp8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 18:38:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección actualizada correctamente.\",\n  \"data\": {\n    \"id\": 1,\n    \"module_id\": 3,\n    \"title\": \"Concepto: ¿Qué es Python?\",\n    \"content\": \"Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.\",\n    \"media_url\": null,\n    \"duration_minutes\": 15,\n    \"position\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar lecciones - Profesor Asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}\t/api/lessons/2",
+              "host": [
+                "{{baseUrl}}\t"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar lecciones - Profesor Asignado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}\t/api/lessons/2",
+                  "host": [
+                    "{{baseUrl}}\t"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "301"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"12d-qSyMVUUoIVSQzUl8OLZ+e5MD0cw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 18:46:44 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección actualizada correctamente.\",\n  \"data\": {\n    \"id\": 2,\n    \"module_id\": 3,\n    \"title\": \"Instalación y ejecución\",\n    \"content\": \"Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\n    \"media_url\": null,\n    \"duration_minutes\": 30,\n    \"position\": 2\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar lecciones - Profesor no Asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}\t/api/lessons/2",
+              "host": [
+                "{{baseUrl}}\t"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar lecciones - Profesor no Asignado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Instalación y ejecución\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}\t/api/lessons/3",
+                  "host": [
+                    "{{baseUrl}}\t"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "3"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "78"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4e-qBoUzhyzhVXlalC8ijyrjc65yKw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 21:06:22 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para modificar esta lección.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar lecciones - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Instalación\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}\t/api/lessons/2",
+              "host": [
+                "{{baseUrl}}\t"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar lecciones - Estudiante",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Instalación\",\r\n  \"content\": \" Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal.\",\r\n  \"media_url\": null,\r\n  \"duration_minutes\": 30,\r\n  \"position\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}\t/api/lessons/2",
+                  "host": [
+                    "{{baseUrl}}\t"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 18:49:46 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar lecciones - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar lecciones - Admin",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/lessons/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "62"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3e-BVixRSSa4eU8LnuC+bs0ilWP21U\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 19:12:09 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección eliminada correctamente.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar lecciones - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar lecciones - Estudiante",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/lessons/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "2"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 19:23:19 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar lecciones - Profesor asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar lecciones - Profesor asignado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/lessons/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "62"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3e-BVixRSSa4eU8LnuC+bs0ilWP21U\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 19:24:25 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección eliminada correctamente.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar lecciones - Profesor no asignado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Eliminar lecciones - Profesor no asignado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/lessons/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "4"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "77"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4d-GCeqzBWvOkRZMiXGenGHlBPO77I\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 21:11:42 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para eliminar esta lección.\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [
@@ -2536,13 +8210,19 @@
     },
     {
       "key": "adminToken",
-      "value": "",
-      "type": "string"
+      "value": ""
     },
     {
       "key": "studentToken",
-      "value": "",
-      "type": "string"
+      "value": ""
+    },
+    {
+      "key": "Secret Token",
+      "value": ""
+    },
+    {
+      "key": "teacherToken",
+      "secret": true
     }
   ]
 }

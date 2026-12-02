@@ -17,6 +17,8 @@ const levelRoutes = require('./routes/levelRoutes');
 const enrollmentRoutes = require('./routes/enrollmentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const moduleRoutes = require('./routes/moduleRoutes');
+const lessonRoutes = require('./routes/lessonRoutes');
 
 app.use(cors());
 app.use(express.json());
@@ -35,6 +37,8 @@ app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 // Rutas Admin
 app.use('/api/admin', adminRoutes);
+app.use('/api', moduleRoutes);
+app.use('/api', lessonRoutes);
 
 // Ruta inicial
 app.get('/', (req, res) => {
