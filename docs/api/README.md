@@ -60,7 +60,7 @@ Los cursos se almacenan en la tabla `courses`. Cada curso pertenece a una catego
 }
 ```
 
-**Observaciones:** `category` incluye identificador y nombre; `level` es actualmente una cadena con el nombre del nivel; `durationMinutes` expresa minutos; `imageUrl` puede ser `null`; `price` es numérico y puede valer `0`. Los módulos y lecciones se gestionarán posteriormente.
+**Observaciones:** `category` incluye identificador y nombre; `level` es actualmente una cadena con el nombre del nivel; `durationMinutes` expresa minutos; `imageUrl` puede ser `null`; `price` es numérico y puede valer `0`. El contenido de cada curso se organiza en módulos y lecciones. El acceso a este contenido requiere autenticación y depende del rol del usuario, de la asignación del profesor o de la inscripción del estudiante.
 
 ### GET /api/courses
 
@@ -586,7 +586,675 @@ roleMiddleware('Student')
 
 ---
 
-## 8. Integración con frontend
+---
+
+## 8. Administración de usuarios y profesores
+
+Todos los endpoints de esta sección requieren `Authorization: Bearer <token>` y el rol `Administrator`.
+
+### GET /api/admin/users
+
+Lista los usuarios registrados, incluyendo los datos de su rol. No devuelve contraseñas.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetros/body:** ninguno.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "8",
+      "name": "Ana",
+      "surname": "García",
+      "email": "ana@ejemplo.com",
+      "username": "anagarcia",
+      "country": "Argentina",
+      "address": null,
+      "telephone": null,
+      "role": { "id": 3, "name": "Student" }
+    }
+  ]
+}
+```
+
+**Errores:** `401` JWT ausente/inválido; `403` rol distinto de Administrator; `500` error interno.
+
+### GET /api/admin/students
+
+Lista los perfiles de estudiantes junto con los datos de sus usuarios.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetros/body:** ninguno.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "student_id": 1,
+      "user_id": "8",
+      "average_grade": null,
+      "student_created_at": "2026-11-20T02:00:00.000Z",
+      "name": "Ana",
+      "surname": "García",
+      "email": "ana@ejemplo.com",
+      "username": "anagarcia",
+      "country": "Argentina",
+      "address": null,
+      "telephone": null
+    }
+  ]
+}
+```
+
+`student_id` identifica el perfil y `user_id` al usuario asociado. **Errores:** `401`, `403`, `500`.
+
+### GET /api/admin/teachers
+
+Lista los perfiles de profesores junto con los datos de sus usuarios.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetros/body:** ninguno.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "teacher_id": 1,
+      "user_id": "9",
+      "teacher_created_at": "2026-11-20T02:00:00.000Z",
+      "name": "Carlos",
+      "surname": "Pérez",
+      "email": "carlos@ejemplo.com",
+      "username": "carlosperez",
+      "country": "Argentina",
+      "address": null,
+      "telephone": null
+    }
+  ]
+}
+```
+
+`teacher_id` identifica el perfil y `user_id` al usuario asociado. **Errores:** `401`, `403`, `500`.
+
+### POST /api/admin/teachers
+
+Crea un usuario con rol `Teacher` y su perfil en `teachers`. La operación utiliza una transacción y guarda la contraseña con bcrypt.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetros:** ninguno.
+
+**Body — JSON**
+
+```json
+{
+  "name": "Carlos",
+  "surname": "Pérez",
+  "email": "carlos.perez@ejemplo.com",
+  "username": "carlosperez",
+  "password": "ClaveSegura123",
+  "country": "Argentina",
+  "address": "Dirección opcional",
+  "telephone": "3704000000"
+}
+```
+
+**Obligatorios:** `name`, `surname`, `email`, `username`, `password`, `country`. **Opcionales:** `address`, `telephone`. El rol `Teacher` se asigna automáticamente; email y username deben ser únicos.
+
+**Respuesta — 201 Created** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "message": "Profesor creado correctamente",
+  "data": {
+    "teacher_id": 1,
+    "user_id": "9",
+    "name": "Carlos",
+    "surname": "Pérez",
+    "email": "carlos.perez@ejemplo.com",
+    "username": "carlosperez",
+    "country": "Argentina",
+    "address": "Dirección opcional",
+    "telephone": "3704000000",
+    "role": "Teacher"
+  }
+}
+```
+
+**Errores:** `400` campos obligatorios/datos inválidos; `401` JWT ausente o inválido; `403` rol no autorizado; `409` email o username duplicado; `500` error interno.
+
+### PUT /api/admin/teachers/:id
+
+Actualiza parcialmente los datos de un profesor. Los campos omitidos conservan su valor.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetro:** `id` numérico positivo correspondiente a `teacher_id` (ID del perfil, no `user_id`).
+
+**Body — JSON de ejemplo**
+
+```json
+{
+  "name": "Carlos Alberto",
+  "surname": "Pérez",
+  "address": "Nueva dirección 456",
+  "telephone": "3704111111"
+}
+```
+
+**Campos editables:** `name`, `surname`, `email`, `username`, `country`, `address`, `telephone`. `address` y `telephone` admiten `null` o cadena vacía para limpiar el dato. No permite cambiar la contraseña.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "message": "Profesor actualizado correctamente",
+  "data": {
+    "teacher_id": 1,
+    "user_id": "9",
+    "name": "Carlos Alberto",
+    "surname": "Pérez",
+    "email": "carlos.perez@ejemplo.com",
+    "username": "carlosperez",
+    "country": "Argentina",
+    "address": "Nueva dirección 456",
+    "telephone": "3704111111",
+    "role": "Teacher"
+  }
+}
+```
+
+**Errores:** `400` ID/body/campos inválidos; `401` JWT ausente o inválido; `403` rol no autorizado; `404` profesor inexistente; `409` email o username utilizado por otro usuario; `500` error interno.
+
+### DELETE /api/admin/teachers/:id
+
+Elimina el perfil del profesor y su usuario asociado.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetro:** `id` numérico positivo correspondiente a `teacher_id`. **Body:** no requerido.
+
+Antes de eliminar, verifica si el profesor está asignado a cursos en `course_teachers`. Si tiene asignaciones, bloquea la operación. Si no tiene, elimina dentro de una transacción los tokens de recuperación asociados, el perfil y el usuario.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Profesor y usuario asociado eliminados correctamente",
+  "data": {
+    "teacher_id": 1,
+    "user_id": "9"
+  }
+}
+```
+
+**Respuesta — 409 Conflict**, si tiene cursos asignados:
+
+```json
+{
+  "success": false,
+  "message": "No se puede eliminar el profesor porque está asignado a uno o más cursos",
+  "data": {
+    "teacher_id": 1,
+    "assigned_courses": 1
+  }
+}
+```
+
+**Otros errores:** `400` ID inválido; `401` JWT ausente o inválido; `403` rol no autorizado; `404` profesor inexistente; `409` otras restricciones de integridad referencial; `500` error interno.
+
+**Pruebas de DELETE confirmadas:** eliminación exitosa (`200`) y bloqueo por asignación a cursos (`409`). Los demás errores son respuestas contempladas por el contrato, pero no se registran aquí como pruebas ejecutadas.
+
+### GET /api/admin/administrators
+
+Lista los perfiles de administradores junto con los datos de sus usuarios.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`. **Parámetros/body:** ninguno.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "admin_id": 1,
+      "user_id": "6",
+      "admin_created_at": "2026-11-20T02:00:00.000Z",
+      "name": "Administrador",
+      "surname": "Prueba",
+      "email": "admin.prueba@skillup.com",
+      "username": "admin.prueba",
+      "country": "Argentina",
+      "address": null,
+      "telephone": null
+    }
+  ]
+}
+```
+
+`admin_id` identifica el perfil y `user_id` al usuario asociado. No se devuelve la contraseña.
+
+**Errores:** `401` JWT ausente o inválido; `403` rol distinto de Administrator; `500` error interno.
+
+### POST /api/admin/administrators
+
+Crea un usuario con rol `Administrator` y su perfil en la tabla `admins`. La operación utiliza una transacción y almacena la contraseña con bcrypt.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`.
+
+**Body — JSON**
+
+```json
+{
+  "name": "Lucía",
+  "surname": "Fernández",
+  "email": "lucia.fernandez@ejemplo.com",
+  "username": "luciafernandez",
+  "password": "ClaveSegura123",
+  "country": "Argentina",
+  "address": "Dirección opcional",
+  "telephone": "3704000000"
+}
+```
+
+**Obligatorios:** `name`, `surname`, `email`, `username`, `password`, `country`.
+
+**Opcionales:** `address`, `telephone`.
+
+El rol `Administrator` se asigna automáticamente. El email y el username deben ser únicos.
+
+**Respuesta — 201 Created** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "message": "Administrador creado correctamente",
+  "data": {
+    "admin_id": 2,
+    "user_id": "11",
+    "name": "Lucía",
+    "surname": "Fernández",
+    "email": "lucia.fernandez@ejemplo.com",
+    "username": "luciafernandez",
+    "country": "Argentina",
+    "address": "Dirección opcional",
+    "telephone": "3704000000",
+    "role": "Administrator"
+  }
+}
+```
+
+**Errores:** `400` campos obligatorios faltantes o datos inválidos; `401` JWT ausente o inválido; `403` rol no autorizado; `409` email o username duplicado; `500` error interno.
+
+### PUT /api/admin/administrators/:id
+
+Actualiza parcialmente los datos de un administrador. Los campos omitidos conservan su valor.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`.
+
+**Parámetro:** `id` numérico positivo correspondiente a `admin_id` (ID del perfil, no `user_id`).
+
+**Body — JSON de ejemplo**
+
+```json
+{
+  "name": "Lucía María",
+  "address": "Nueva dirección 123",
+  "telephone": "3704111111"
+}
+```
+
+**Campos editables:** `name`, `surname`, `email`, `username`, `country`, `address`, `telephone`.
+
+No permite cambiar la contraseña ni el rol. `address` y `telephone` admiten `null` o cadena vacía para limpiar el dato.
+
+**Respuesta — 200 OK** (ejemplo ilustrativo)
+
+```json
+{
+  "success": true,
+  "message": "Administrador actualizado correctamente",
+  "data": {
+    "admin_id": 2,
+    "user_id": "11",
+    "name": "Lucía María",
+    "surname": "Fernández",
+    "email": "lucia.fernandez@ejemplo.com",
+    "username": "luciafernandez",
+    "country": "Argentina",
+    "address": "Nueva dirección 123",
+    "telephone": "3704111111",
+    "role": "Administrator"
+  }
+}
+```
+
+**Errores:** `400` ID, body o campos inválidos; `401` JWT ausente o inválido; `403` rol no autorizado; `404` administrador inexistente; `409` email o username utilizado por otro usuario; `500` error interno.
+
+### DELETE /api/admin/administrators/:id
+
+Elimina el perfil del administrador y su usuario asociado.
+
+**Autenticación:** JWT obligatorio. **Rol:** `Administrator`.
+
+**Parámetro:** `id` numérico positivo correspondiente a `admin_id`. **Body:** no requerido.
+
+Antes de eliminar, verifica que el administrador exista y aplica dos protecciones:
+
+- No permite que un administrador elimine su propio usuario.
+- No permite eliminar al último administrador registrado en la tabla `admins`.
+
+Si la operación está permitida, elimina dentro de una transacción los tokens de recuperación asociados, el perfil y el usuario.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Administrador y usuario asociado eliminados correctamente",
+  "data": {
+    "admin_id": 2,
+    "user_id": "11"
+  }
+}
+```
+
+**Errores posibles:**
+
+- `400 Bad Request`: ID inválido.
+- `401 Unauthorized`: JWT ausente o inválido.
+- `403 Forbidden`: rol no autorizado.
+- `404 Not Found`: administrador inexistente.
+- `409 Conflict`: intento de autoeliminación, intento de eliminar al último administrador u otra restricción de integridad referencial.
+- `500 Internal Server Error`: error interno.
+
+**Pruebas de DELETE confirmadas:** eliminación de otro administrador cuando existían dos registros (`200 OK`), bloqueo de autoeliminación y acceso denegado para un usuario con rol `Student` (`403 Forbidden`). La protección específica del último administrador está implementada, pero no se realizó una prueba independiente.
+
+
+## 9. Gestión de módulos y lecciones
+
+El contenido de los cursos se organiza en módulos y lecciones. Los módulos pertenecen a un curso y las lecciones pertenecen a un módulo.
+
+Los endpoints requieren autenticación JWT. El acceso se controla según el rol y la relación del usuario con el curso:
+
+- **Administrator:** puede consultar, crear, actualizar y eliminar módulos y lecciones de cualquier curso.
+- **Teacher:** puede consultar y gestionar módulos y lecciones únicamente de los cursos a los que está asignado.
+- **Student:** puede consultar los módulos y las lecciones únicamente de los cursos en los que está inscripto. No puede crear, actualizar ni eliminar contenido.
+- **Profesor no asignado:** no puede acceder ni modificar el contenido de un curso al que no está asignado.
+- **Estudiante no inscripto:** no puede consultar el contenido de un curso en el que no está inscripto.
+- **Usuario sin autenticación:** no puede acceder a estos endpoints.
+
+### 9.1. Módulos
+
+#### GET /api/courses/:courseId/modules
+
+Obtiene los módulos de un curso, ordenados por posición.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`, `Student`.
+
+**Parámetro:** `courseId`, identificador numérico positivo del curso.
+
+**Permisos:** el administrador puede consultar cualquier curso; el profesor debe estar asignado y el estudiante debe estar inscripto.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 3,
+      "course_id": 1,
+      "title": "Fundamentos de Python",
+      "description": "Módulo de introducción al lenguaje Python.",
+      "position": 1
+    }
+  ]
+}
+```
+
+Si el curso no tiene módulos, `data` es `[]`.
+
+**Errores posibles:** `400` identificador inválido; `401` JWT ausente o inválido; `403` usuario sin permisos para acceder al curso; `404` curso inexistente; `500` error interno.
+
+#### POST /api/courses/:courseId/modules
+
+Crea un módulo dentro de un curso.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Permisos:** el administrador puede crear módulos en cualquier curso; el profesor solamente en cursos a los que está asignado.
+
+**Body — JSON**
+
+```json
+{
+  "title": "Fundamentos de Python",
+  "description": "Módulo de introducción al lenguaje Python.",
+  "position": 1
+}
+```
+
+**Campos obligatorios:** `title` (texto no vacío) y `position` (entero positivo).
+
+**Campo opcional:** `description` (texto o `null`).
+
+**Respuesta — 201 Created**
+
+```json
+{
+  "success": true,
+  "message": "Módulo creado correctamente.",
+  "data": {
+    "id": 3,
+    "course_id": 1,
+    "title": "Fundamentos de Python",
+    "description": "Módulo de introducción al lenguaje Python.",
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` datos inválidos; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` curso inexistente; `409` posición de módulo ya utilizada en el curso; `500` error interno.
+
+#### PUT /api/modules/:id
+
+Actualiza un módulo existente. Permite enviar solamente los campos que se desean modificar.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo del módulo.
+
+**Campos editables:** `title`, `description`, `position`.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Módulo actualizado correctamente.",
+  "data": {
+    "id": 3,
+    "course_id": 1,
+    "title": "Introducción a Python",
+    "description": "Contenido inicial del curso.",
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` ID o datos inválidos, o body vacío; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` posición duplicada; `500` error interno.
+
+#### DELETE /api/modules/:id
+
+Elimina un módulo que no tenga lecciones asociadas.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo del módulo.  
+**Body:** no requerido.
+
+Antes de eliminar, el backend verifica que el módulo no tenga lecciones asociadas.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Módulo eliminado correctamente."
+}
+```
+
+**Errores posibles:** `400` ID inválido; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` el módulo tiene lecciones asociadas; `500` error interno.
+
+### 9.2. Lecciones
+
+#### GET /api/modules/:moduleId/lessons
+
+Obtiene las lecciones de un módulo, ordenadas por posición.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`, `Student`.
+
+**Parámetro:** `moduleId`, identificador numérico positivo del módulo.
+
+**Permisos:** el administrador puede consultar cualquier módulo; el profesor debe estar asignado al curso del módulo y el estudiante debe estar inscripto en ese curso.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "module_id": 3,
+      "title": "¿Qué es Python?",
+      "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+      "media_url": null,
+      "duration_minutes": 15,
+      "position": 1
+    }
+  ]
+}
+```
+
+Si el módulo no tiene lecciones, `data` es `[]`.
+
+**Errores posibles:** `400` identificador inválido; `401` JWT ausente o inválido; `403` usuario sin permisos para acceder al módulo; `404` módulo inexistente; `500` error interno.
+
+#### POST /api/modules/:moduleId/lessons
+
+Crea una lección dentro de un módulo.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Permisos:** el administrador puede crear lecciones en cualquier módulo; el profesor solamente en módulos de cursos a los que está asignado.
+
+**Body — JSON**
+
+```json
+{
+  "title": "¿Qué es Python?",
+  "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+  "media_url": null,
+  "duration_minutes": 15,
+  "position": 1
+}
+```
+
+**Campos obligatorios:** `title` (texto no vacío), `content` (texto no vacío) y `position` (entero positivo).
+
+**Campos opcionales:** `media_url` (URL o `null`) y `duration_minutes` (entero positivo o `null`).
+
+**Respuesta — 201 Created**
+
+```json
+{
+  "success": true,
+  "message": "Lección creada correctamente.",
+  "data": {
+    "id": 1,
+    "module_id": 3,
+    "title": "¿Qué es Python?",
+    "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+    "media_url": null,
+    "duration_minutes": 15,
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` datos inválidos; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` posición de lección ya utilizada en el módulo; `500` error interno.
+
+#### PUT /api/lessons/:id
+
+Actualiza una lección existente. Permite enviar solamente los campos que se desean modificar.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo de la lección.
+
+**Campos editables:** `title`, `content`, `media_url`, `duration_minutes`, `position`.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Lección actualizada correctamente.",
+  "data": {
+    "id": 1,
+    "module_id": 3,
+    "title": "Concepto: ¿Qué es Python?",
+    "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+    "media_url": null,
+    "duration_minutes": 15,
+    "position": 1
+  }
+}
+```
+
+**Errores posibles:** `400` ID o datos inválidos, o body vacío; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` lección inexistente; `409` posición duplicada; `500` error interno.
+
+#### DELETE /api/lessons/:id
+
+Elimina una lección.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`.
+
+**Parámetro:** `id`, identificador numérico positivo de la lección.  
+**Body:** no requerido.
+
+El backend verifica si existen registros de progreso asociados a la lección antes de eliminarla.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Lección eliminada correctamente."
+}
+```
+
+**Errores posibles:** `400` ID inválido; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` lección inexistente; `409` existen registros de progreso asociados; `500` error interno.
+
+**Nota sobre las restricciones de eliminación:** las protecciones para módulos con lecciones y lecciones con registros de progreso están implementadas. Sus pruebas específicas quedan pendientes.
+
+---
+
+## 9. Integración con frontend
 
 El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticiones pueden dirigirse a `http://localhost:3001` o utilizar el proxy `/api` configurado en Vite.
 
@@ -607,6 +1275,25 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST | `/api/enrollments` | Student | Inscribirse en un curso |
 | GET | `/api/enrollments/me` | Student | Consultar mis inscripciones |
 | GET | `/api/dashboard` | Student | Dashboard del estudiante |
+| GET | `/api/admin/users` | Administrator | Listado general de usuarios |
+| GET | `/api/admin/students` | Administrator | Listado de estudiantes |
+| GET | `/api/admin/teachers` | Administrator | Listado de profesores |
+| POST | `/api/admin/teachers` | Administrator | Crear profesor |
+| PUT | `/api/admin/teachers/:id` | Administrator | Editar profesor |
+| DELETE | `/api/admin/teachers/:id` | Administrator | Eliminar profesor si no tiene cursos asignados |
+| GET | `/api/admin/administrators` | Administrator | Listado de administradores |
+| POST | `/api/admin/administrators` | Administrator | Crear administrador |
+| PUT | `/api/admin/administrators/:id` | Administrator | Editar administrador |
+| DELETE | `/api/admin/administrators/:id` | Administrator | Eliminar administrador con protecciones |
+| GET | `/api/courses/:courseId/modules` | Administrator, Teacher asignado, Student inscripto | Listar módulos de un curso |
+| POST | `/api/courses/:courseId/modules` | Administrator, Teacher asignado | Crear módulo |
+| PUT | `/api/modules/:id` | Administrator, Teacher asignado | Editar módulo |
+| DELETE | `/api/modules/:id` | Administrator, Teacher asignado | Eliminar módulo |
+| GET | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado, Student inscripto | Listar lecciones de un módulo |
+| POST | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado | Crear lección |
+| PUT | `/api/lessons/:id` | Administrator, Teacher asignado | Editar lección |
+| DELETE | `/api/lessons/:id` | Administrator, Teacher asignado | Eliminar lección |
+
 
 ### Consideraciones de integración
 
@@ -616,10 +1303,26 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Los formularios de cursos deben consultar `/api/categories` y `/api/levels` y enviar los IDs seleccionados mediante `category_id` y `level_id`.
 - El frontend envía únicamente `course_id` para inscribirse; el backend determina `user_id` desde el JWT.
 - La vista «Mis cursos» puede consumir `GET /api/enrollments/me`.
+- Las rutas administrativas requieren un JWT con rol `Administrator`.
+- En `PUT` y `DELETE /api/admin/teachers/:id`, `:id` es `teacher_id`, no `user_id`.
+- El alta de profesores requiere `name`, `surname`, `email`, `username`, `password` y `country`; `address` y `telephone` son opcionales.
+- La edición de profesores es parcial y no cambia la contraseña. Para limpiar `address` o `telephone`, enviar `null` o una cadena vacía.
+- No se puede eliminar un profesor que esté asignado a cursos: la API responde `409 Conflict`.
+- Las rutas de administración de administradores requieren un JWT con rol `Administrator`.
+- En `PUT` y `DELETE /api/admin/administrators/:id`, `:id` es `admin_id`, no `user_id`.
+- El alta de administradores requiere `name`, `surname`, `email`, `username`, `password` y `country`; `address` y `telephone` son opcionales.
+- La edición de administradores es parcial y no permite cambiar la contraseña ni el rol.
+- No se permite eliminar el propio usuario administrador ni eliminar al último administrador registrado.
+- Para consultar módulos y lecciones, el estudiante debe estar inscripto en el curso correspondiente.
+- Los profesores solamente pueden gestionar el contenido de los cursos que tienen asignados.
+- Los administradores pueden gestionar el contenido de cualquier curso.
+- Los estudiantes tienen acceso de solo lectura a los módulos y las lecciones.
+- Los endpoints de módulos y lecciones requieren JWT; el catálogo y el detalle general de cursos continúan siendo públicos.
+
 
 ---
 
-## 9. Estado de implementación
+## 10. Estado de implementación
 
 | Endpoint | Estado |
 |---|---|
@@ -636,6 +1339,24 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST `/api/enrollments` | Implementado y probado |
 | GET `/api/enrollments/me` | Implementado y probado |
 | GET `/api/dashboard` | Implementado y probado |
+| GET `/api/admin/users` | Implementado y probado |
+| GET `/api/admin/students` | Implementado y probado |
+| GET `/api/admin/teachers` | Implementado y probado |
+| POST `/api/admin/teachers` | Implementado y probado |
+| PUT `/api/admin/teachers/:id` | Implementado y probado |
+| DELETE `/api/admin/teachers/:id` | Implementado y probado |
+| GET `/api/admin/administrators` | Implementado y probado |
+| POST `/api/admin/administrators` | Implementado y probado |
+| PUT `/api/admin/administrators/:id` | Implementado y probado |
+| DELETE `/api/admin/administrators/:id` | Implementado y probado |
+| GET `/api/courses/:courseId/modules` | Implementado y probado |
+| POST `/api/courses/:courseId/modules` | Implementado y probado |
+| PUT `/api/modules/:id` | Implementado y probado |
+| DELETE `/api/modules/:id` | Implementado y probado |
+| GET `/api/modules/:moduleId/lessons` | Implementado y probado |
+| POST `/api/modules/:moduleId/lessons` | Implementado y probado |
+| PUT `/api/lessons/:id` | Implementado y probado |
+| DELETE `/api/lessons/:id` | Implementado y probado |
 
 ### Pruebas realizadas con Postman
 
@@ -658,9 +1379,61 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Consulta del dashboard sin JWT: `401 Unauthorized`.
 - Acceso al dashboard con JWT de Administrator: `403 Forbidden`.
 - Acceso al dashboard con JWT de Teacher: `403 Forbidden`.
+- Listado administrativo de usuarios con JWT de Administrator: `200 OK`, sin exponer contraseñas.
+- Acceso a `GET /api/admin/users` con JWT de Student: `403 Forbidden`.
+- Listado administrativo de estudiantes: `200 OK`.
+- Listado administrativo de profesores: `200 OK`.
+- Alta de profesor: `201 Created`.
+- Alta de profesor con campos obligatorios faltantes: `400 Bad Request`.
+- Alta de profesor con email o username duplicado: `409 Conflict`.
+- Alta de profesor sin JWT o con JWT inválido: `401 Unauthorized`.
+- Alta de profesor con JWT de un rol distinto de Administrator: `403 Forbidden`.
+- Actualización completa y parcial de profesor: `200 OK`.
+- Actualización con ID inexistente: `404 Not Found`.
+- Actualización con ID inválido, body vacío, campo no permitido o campo obligatorio vacío: `400 Bad Request`.
+- Actualización con email o username utilizado por otro usuario: `409 Conflict`.
+- Actualización sin JWT o con JWT inválido: `401 Unauthorized`.
+- Actualización con JWT de un rol distinto de Administrator: `403 Forbidden`.
+- Eliminación de profesor sin asignaciones a cursos: `200 OK`.
+- Intento de eliminar un profesor asignado a un curso: `409 Conflict`.
+- Listado administrativo de administradores: `200 OK`.
+- Alta de administrador: `201 Created`.
+- Alta de administrador con campos obligatorios faltantes: `400 Bad Request`.
+- Alta de administrador con email o username duplicado: `409 Conflict`.
+- Alta de administrador sin JWT o con JWT inválido: `401 Unauthorized`.
+- Alta de administrador con JWT de un rol distinto de Administrator: `403 Forbidden`.
+- Actualización parcial de administrador: `200 OK`.
+- Actualización con ID inexistente: `404 Not Found`.
+- Actualización con ID inválido, body vacío, campo no permitido o campo obligatorio vacío: `400 Bad Request`.
+- Actualización con email o username utilizado por otro usuario: `409 Conflict`.
+- Actualización sin JWT o con JWT inválido: `401 Unauthorized`.
+- Actualización con JWT de un rol distinto de Administrator: `403 Forbidden`.
+- Eliminación de otro administrador cuando existían dos registros: `200 OK`.
+- Intento de autoeliminación: bloqueado.
+- Eliminación con JWT de Student: `403 Forbidden`.
+- Consulta de módulos por administrador, profesor asignado y estudiante inscripto: `200 OK`.
+- Creación de módulos por administrador y profesor asignado; creación denegada para estudiante: `403 Forbidden`.
+- Actualización y eliminación de módulos por administrador y profesor asignado; operaciones denegadas para estudiante: `403 Forbidden`.
+- Acceso a módulos denegado para profesor no asignado y estudiante no inscripto: `403 Forbidden`.
+- Consulta de lecciones por administrador, profesor asignado y estudiante inscripto: `200 OK`.
+- Creación de lecciones por administrador y profesor asignado; creación denegada para estudiante: `403 Forbidden`.
+- Actualización y eliminación de lecciones por administrador y profesor asignado; operaciones denegadas para estudiante: `403 Forbidden`.
+- Acceso a lecciones denegado para profesor no asignado y estudiante no inscripto: `403 Forbidden`.
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.
 
 ### Tecnologías utilizadas
 
 Node.js, Express, PostgreSQL, Sequelize, bcryptjs, jsonwebtoken, dotenv y Postman.
+
+## 11. Funcionalidades pendientes de implementación
+
+Esta sección separa las funcionalidades que todavía no se implementaron de los endpoints disponibles y probados.
+
+- **Panel del profesor:** consulta de cursos asignados, estudiantes inscriptos y estadísticas de sus cursos.
+- **Panel administrativo y estadísticas globales:** resumen de estudiantes, profesores, cursos e inscripciones.
+- **Ofertas laborales:** listado y detalle de ofertas, y operaciones administrativas para gestionarlas. Se dejó esta funcionalidad para una etapa posterior.
+- **Progreso académico:** registro y consulta del avance de estudiantes en módulos y lecciones.
+- **Perfil:** consulta y actualización del perfil propio y gestión de imagen/avatar, si se mantiene este requisito en el alcance final.
+
+Antes de integrar estos módulos, se deben definir sus contratos, permisos, validaciones y pruebas de Postman. No se agregan rutas tentativas para evitar que el frontend consuma endpoints que todavía no existen.
