@@ -59,12 +59,6 @@ export default function Login() {
                     <br /><br />
                     <h1>{landingCopy.loginTitle}</h1>
                     <p>{landingCopy.loginSubtitle}</p>
-                    {/* <div className="auth-aside-decoration" aria-hidden="true">
-                        <span className="auth-orbit orbit-a" />
-                        <span className="auth-orbit orbit-b" />
-                        <span className="auth-star">✦</span>
-                        <span className="auth-aside-badge">Aprender · Crecer · Avanzar</span>
-                    </div> */}
                 </aside>
 
                 <div className="auth-card">

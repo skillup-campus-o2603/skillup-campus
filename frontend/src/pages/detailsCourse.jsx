@@ -175,11 +175,22 @@ export default function DetailsCourse() {
                                 <FeedbackMessage type="success" title="¡Inscripción confirmada!">
                                     {enrollmentFeedback?.type === 'success' ? enrollmentFeedback.message : 'Ya estás inscripto en este curso.'}
                                 </FeedbackMessage>
-                                <Link className="button button-primary" to="/dashboard">Ver en mi aprendizaje</Link>
+                                <div className="course-enrolled-actions">
+                                    <Link className="button button-outline" to="/dashboard">Mi aprendizaje</Link>
+                                    <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link>
+                                </div>
                             </div>
                         )}
 
-                        {isAuthenticated && !isStudent && (
+                        {isAuthenticated && user?.role === 'Teacher' && (
+                            <Link className="button button-outline" to={`/courses/${course.id}/content`}>Consultar contenido del curso</Link>
+                        )}
+
+                        {isAuthenticated && user?.role === 'Administrator' && (
+                            <Link className="button button-outline" to={`/courses/${course.id}/content`}>Gestionar contenido del curso</Link>
+                        )}
+
+                        {isAuthenticated && !isStudent && user?.role !== 'Teacher' && user?.role !== 'Administrator' && (
                             <FeedbackMessage type="info">La inscripción está disponible únicamente para cuentas de estudiante.</FeedbackMessage>
                         )}
                     </div>

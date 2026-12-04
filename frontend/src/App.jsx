@@ -38,6 +38,8 @@ import Students from './pages/students.jsx';
 
 // Administrators management
 import Admins from './pages/admins.jsx';
+import Users from './pages/users.jsx';
+import CourseContent from './pages/courseContent.jsx';
 import CreateAdmin from './pages/createAdmin.jsx';
 import EditAdmin from './pages/editAdmin.jsx';
 
@@ -63,7 +65,9 @@ export default function App() {
                 <Route path="dashboard" element={<ProtectedRoute roles={STUDENT}><Dashboard /></ProtectedRoute>} />
                 <Route path="courses" element={<Courses />} />
                 <Route path="courses/:id" element={<DetailsCourse />} />
-				{/*<Route path="detailsCourse" element={<DetailsCourse />} /> */}
+                {/* Modules and lessons management */}
+                <Route path="courses/:courseId/content" element={<ProtectedRoute roles={[ADMIN, TEACHER, STUDENT]}><CourseContent /></ProtectedRoute>} />
+				
                 <Route path="jobBoard" element={<ProtectedRoute roles={[ADMIN, STUDENT]}><JobBoard /></ProtectedRoute>} />
                 <Route path="detailsJob" element={<ProtectedRoute roles={[ADMIN, STUDENT]}><DetailsJob /></ProtectedRoute>} />
 				
@@ -75,21 +79,21 @@ export default function App() {
 				
 				{/* Courses management */}
                 <Route path="createCourse" element={<ProtectedRoute roles={ADMIN}><CreateCourse /></ProtectedRoute>} />
-                <Route path="editCourse/:id" element={<ProtectedRoute roles={[ADMIN, TEACHER]}><EditCourse /></ProtectedRoute>} />
-				{/*<Route path="editCourse" element={<EditCourse />} /> */}
+                <Route path="editCourse/:id" element={<ProtectedRoute roles={ADMIN}><EditCourse /></ProtectedRoute>} />
 				
 				{/* Teachers management */}
                 <Route path="teachers" element={<ProtectedRoute roles={ADMIN}><Teachers /></ProtectedRoute>} />
                 <Route path="createTeacher" element={<ProtectedRoute roles={ADMIN}><CreateTeacher /></ProtectedRoute>} />
-                <Route path="editTeacher" element={<ProtectedRoute roles={ADMIN}><EditTeacher /></ProtectedRoute>} />
+                <Route path="editTeacher/:id" element={<ProtectedRoute roles={ADMIN}><EditTeacher /></ProtectedRoute>} />
 				
 				{/* Students management */}
                 <Route path="students" element={<ProtectedRoute roles={ADMIN}><Students /></ProtectedRoute>} />
 				
 				{/* Administrators management */}
+				<Route path="users" element={<ProtectedRoute roles={ADMIN}><Users /></ProtectedRoute>} />
 				<Route path="admins" element={<ProtectedRoute roles={ADMIN}><Admins /></ProtectedRoute>} />
                 <Route path="createAdmin" element={<ProtectedRoute roles={ADMIN}><CreateAdmin /></ProtectedRoute>} />
-                <Route path="editAdmin" element={<ProtectedRoute roles={ADMIN}><EditAdmin /></ProtectedRoute>} />
+                <Route path="editAdmin/:id" element={<ProtectedRoute roles={ADMIN}><EditAdmin /></ProtectedRoute>} />
             </Route>
         </Routes>
     );

@@ -217,9 +217,10 @@ export default function Dashboard() {
                                             )}
                                         </div>
 
-                                        <Link className="button button-outline button-full" to={`/courses/${course.id}`}>
-                                            Ver curso
-                                        </Link>
+                                        <div className="student-course-actions">
+                                            <Link className="button button-outline" to={`/courses/${course.id}`}>Ver curso</Link>
+                                            <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link>
+                                        </div>
                                     </div>
                                 </article>
                             );

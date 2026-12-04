@@ -1,6 +1,6 @@
 # Frontend — SkillUp Campus
 
-Aplicación web de SkillUp Campus construida con **React, Vite y React Router**. El frontend consume los endpoints REST de Express y aplica los lineamientos de Marketing, Diseño Gráfico y UX/UI entregados en el material de las semanas 1 a 5.
+Aplicación web de SkillUp Campus construida con **React, Vite y React Router**. El frontend consume los endpoints REST de Express y aplica los lineamientos de Marketing, Diseño Gráfico y UX/UI entregados en el material de las semanas 1 a 6.
 
 ## Requisitos
 
@@ -136,3 +136,46 @@ Los textos aprobados por Marketing se encuentran en `src/content/marketingCopy.j
 ## Landing y contenido visual
 
 El hero usa la ilustración SVG local entregada por Diseño. Los beneficios usan íconos SVG dibujados en el componente porque el ZIP contiene la referencia visual, pero no archivos SVG individuales de esos tres íconos. Los cursos usan `imageUrl` de la API cuando existe; si no, se muestra el arte geométrico local entregado por Diseño o un fallback gráfico. El anuncio superior reproduce el texto promocional del prototipo; los precios y descuentos de las tarjetas no se inventan y los importes siguen viniendo de la API.
+
+## Administración, profesores y contenido (Semana 6)
+
+La administración consume los endpoints protegidos de `/api/admin` y todas las peticiones envían el JWT del administrador:
+
+- `GET /api/admin/users`: listado general de usuarios y rol asignado (solo consulta).
+- `GET /api/admin/students`: listado de perfiles de estudiantes (solo consulta; el backend no ofrece CRUD de estudiantes).
+- `GET /api/admin/teachers`, `POST /api/admin/teachers`, `PUT /api/admin/teachers/:id` y `DELETE /api/admin/teachers/:id`: gestión de profesores. El identificador de la ruta es `teacher_id`, no `user_id`.
+- `GET /api/admin/administrators`, `POST /api/admin/administrators`, `PUT /api/admin/administrators/:id` y `DELETE /api/admin/administrators/:id`: gestión de administradores. El identificador de la ruta es `admin_id`, no `user_id`.
+- La edición de perfiles no cambia contraseñas ni roles. La creación asigna automáticamente el rol correspondiente desde el backend.
+- La interfaz confirma las eliminaciones y explica los conflictos: profesores asignados a cursos, autoeliminación de administradores y protección del último administrador.
+
+La sección `src/components/admin/AdminSectionNav.jsx` unifica la navegación administrativa. Las vistas de `users`, `students`, `teachers` y `admins` se protegen para `Administrator`.
+
+### Módulos y lecciones
+
+`src/api/modules.js` y `src/api/lessons.js` integran el contenido de cursos:
+
+- `GET` y `POST /api/courses/:courseId/modules`.
+- `PUT` y `DELETE /api/modules/:id`.
+- `GET` y `POST /api/modules/:moduleId/lessons`.
+- `PUT` y `DELETE /api/lessons/:id`.
+
+La ruta `/courses/:courseId/content` muestra módulos y lecciones a estudiantes inscriptos, docentes asignados y administradores. Administradores y docentes asignados pueden crear, editar y eliminar módulos y lecciones; los estudiantes disponen de consulta de solo lectura. Las eliminaciones se confirman antes de llamar a la API y los conflictos `409` se explican sin eliminar elementos de la interfaz.
+
+El panel docente utiliza el catálogo público como punto de entrada porque la API actual no incluye un endpoint para listar exclusivamente los cursos asignados al profesor. El servidor comprueba la asignación al intentar abrir el contenido y devuelve `403` para cursos no asignados.
+
+### Rutas agregadas o ampliadas
+
+| Ruta | Acceso |
+| --- | --- |
+| `/users` | Administrator |
+| `/students` | Administrator |
+| `/teachers` | Administrator |
+| `/createTeacher` | Administrator |
+| `/editTeacher/:id` | Administrator |
+| `/admins` | Administrator |
+| `/createAdmin` | Administrator |
+| `/editAdmin/:id` | Administrator |
+| `/courses/:courseId/content` | Administrator, Teacher asignado, Student inscripto |
+| `/controlPanel` | Teacher |
+
+Los estilos de estas vistas se agregaron exclusivamente a `src/styles/skillup-styles.css`; no se incorporó otra hoja de estilos activa.

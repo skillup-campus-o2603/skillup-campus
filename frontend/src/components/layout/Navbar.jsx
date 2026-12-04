@@ -20,15 +20,13 @@ export default function Navbar() {
 
     return (
         <header className="site-header">
-            <div className="announcement-bar">
-                <div className="container announcement-content">
-                    <p>{landingCopy.announcement}</p>
-                    {/* <p><span className="announcement-icon" aria-hidden="true">✦</span>{landingCopy.announcement}</p>
-                    <Link to="/courses">
-                        Explorar cursos <span aria-hidden="true">→</span>
-                    </Link> */}
+            {user?.role !== 'Administrator' && (
+                <div className="announcement-bar">
+                    <div className="container announcement-content">
+                        <p>{landingCopy.announcement}</p>
+                    </div>
                 </div>
-            </div>
+            )}
 
             <div className="container navbar landing-navbar">
                 <Link className="brand" to="/" aria-label="SkillUp Campus, ir al inicio">
@@ -36,11 +34,14 @@ export default function Navbar() {
                 </Link>
 
                 <nav className="main-nav" aria-label="Navegación principal">
-                    <NavLink to="/" end className={navLinkClass}>Inicio</NavLink>
+                    {/* <NavLink to="/" end className={navLinkClass}>Inicio</NavLink> */}
                     <Link className="nav-link" to="/#cursos">Cursos</Link>
-                    <Link className="nav-link" to="/#beneficios">Nosotros</Link>
+                    {/* <Link className="nav-link" to="/#beneficios">Nosotros</Link> */}
                     {user?.role === 'Student' && (
                         <NavLink to="/dashboard" className={navLinkClass}>Mi aprendizaje</NavLink>
+                    )}
+                    {user?.role === 'Teacher' && (
+                        <NavLink to="/controlPanel" className={navLinkClass}>Panel docente</NavLink>
                     )}
                     <Link className="nav-link" to="/#contacto">Contacto</Link>
                     {/* <Link className="nav-link" to="/#testimonios">Testimonios</Link> */}
