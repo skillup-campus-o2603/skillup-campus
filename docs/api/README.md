@@ -592,6 +592,68 @@ roleMiddleware('Student')
 
 Todos los endpoints de esta sección requieren `Authorization: Bearer <token>` y el rol `Administrator`.
 
+### GET /api/admin/statistics
+
+Obtiene estadísticas generales de la plataforma para el panel de control del administrador.
+
+**Autenticación:** JWT obligatorio.
+
+**Rol requerido:** `Administrator`.
+
+**Body:** no requiere.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "data": {
+    "courses": {
+      "total": 2
+    },
+    "teachers": {
+      "total": 2,
+      "assigned": 1,
+      "unassigned": 1
+    },
+    "students": {
+      "total": 3,
+      "enrolled": 2,
+      "withoutEnrollments": 1
+    },
+    "enrollments": {
+      "total": 2
+    },
+    "coursesRanking": [
+      {
+        "id": 1,
+        "title": "Python: Fundamentos de Programación",
+        "enrollments": 1,
+        "teachers": 1
+      }
+    ]
+  }
+}
+```
+
+**Información devuelta:**
+
+- `courses.total`: cantidad total de cursos.
+- `teachers.total`: cantidad total de profesores.
+- `teachers.assigned`: profesores asignados al menos a un curso.
+- `teachers.unassigned`: profesores sin asignaciones.
+- `students.total`: cantidad total de estudiantes.
+- `students.enrolled`: estudiantes con al menos una inscripción.
+- `students.withoutEnrollments`: estudiantes sin inscripciones.
+- `enrollments.total`: cantidad total de inscripciones.
+- `coursesRanking`: listado de cursos con sus cantidades de inscripciones y profesores asignados.
+
+**Errores posibles:**
+
+- `401 Unauthorized`: token ausente o inválido.
+- `403 Forbidden`: el usuario no tiene rol `Administrator`.
+- `500 Internal Server Error`: error al consultar las estadísticas.
+
 ### GET /api/admin/users
 
 Lista los usuarios registrados, incluyendo los datos de su rol. No devuelve contraseñas.
@@ -1293,6 +1355,7 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado | Crear lección |
 | PUT | `/api/lessons/:id` | Administrator, Teacher asignado | Editar lección |
 | DELETE | `/api/lessons/:id` | Administrator, Teacher asignado | Eliminar lección |
+| GET | `api/admin/statistics` | Administrator |  Obtener estadísticas generales |
 
 
 ### Consideraciones de integración
@@ -1357,6 +1420,7 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST `/api/modules/:moduleId/lessons` | Implementado y probado |
 | PUT `/api/lessons/:id` | Implementado y probado |
 | DELETE `/api/lessons/:id` | Implementado y probado |
+| GET `api/admin/statistics` | Implementado y probado |
 
 ### Pruebas realizadas con Postman
 
@@ -1431,7 +1495,6 @@ Node.js, Express, PostgreSQL, Sequelize, bcryptjs, jsonwebtoken, dotenv y Postma
 Esta sección separa las funcionalidades que todavía no se implementaron de los endpoints disponibles y probados.
 
 - **Panel del profesor:** consulta de cursos asignados, estudiantes inscriptos y estadísticas de sus cursos.
-- **Panel administrativo y estadísticas globales:** resumen de estudiantes, profesores, cursos e inscripciones.
 - **Ofertas laborales:** listado y detalle de ofertas, y operaciones administrativas para gestionarlas. Se dejó esta funcionalidad para una etapa posterior.
 - **Progreso académico:** registro y consulta del avance de estudiantes en módulos y lecciones.
 - **Perfil:** consulta y actualización del perfil propio y gestión de imagen/avatar, si se mantiene este requisito en el alcance final.
