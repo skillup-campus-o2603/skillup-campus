@@ -7,6 +7,7 @@ const sequelize = require('./config/database');
 const app = express();
 
 const PORT = process.env.PORT || 3001;
+const path = require('path');
 
 const courseRoutes = require('./routes/courseRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -19,6 +20,7 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const moduleRoutes = require('./routes/moduleRoutes');
 const lessonRoutes = require('./routes/lessonRoutes');
+const profileRoutes = require('./routes/profileRoutes');
 
 app.use(cors());
 app.use(express.json());
@@ -39,6 +41,13 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api', moduleRoutes);
 app.use('/api', lessonRoutes);
+// Rutas del perfil del usuario
+app.use('/api/profile', profileRoutes);
+
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, '../uploads'))
+);
 
 // Ruta inicial
 app.get('/', (req, res) => {

@@ -23,3 +23,6 @@ build/
 coverage/
 
 backend/database/seedUsers.js
+
+# Imágenes de perfil almacenadas localmente
+uploads/

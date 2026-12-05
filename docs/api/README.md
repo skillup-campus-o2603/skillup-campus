@@ -586,9 +586,154 @@ roleMiddleware('Student')
 
 ---
 
+## 8. Gestión del perfil
+
+Los endpoints permiten que el usuario autenticado consulte y actualice sus propios datos personales y su imagen de perfil.
+
+Las rutas requieren autenticación mediante JWT. El usuario solamente puede consultar y modificar su propio perfil. El rol no puede modificarse desde estos endpoints.
+
+### GET /api/profile
+
+Obtiene los datos del perfil del usuario autenticado.
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`, `Student`.  
+**Body:** no requerido.
+**Encabezado:**
+
+```http
+Authorization: Bearer <token>
+```
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Perfil obtenido correctamente",
+  "data": {
+    "id": "8",
+    "name": "Ana",
+    "surname": "García",
+    "username": "anagarcia",
+    "email": "ana@ejemplo.com",
+    "country": "Argentina",
+    "address": null,
+    "telephone": null,
+    "profile_image_url": null,
+    "role": {
+      "id": 3,
+      "name": "Student"
+    }
+  }
+}
+```
+
+La respuesta no incluye la contraseña. `profile_image_url` puede ser `null` cuando el usuario todavía no tiene una imagen cargada.
+
+### PUT /api/profile
+
+Actualiza los datos personales y, opcionalmente, la imagen de perfil del usuario autenticado.
+
+**Autenticación:** JWT obligatorio.  
+**Roles:** `Administrator`, `Teacher`, `Student`.
+**Body:** `multipart/form-data`.
+
+**Campos de texto editables:**
+
+- `name`
+- `surname`
+- `email`
+- `username`
+- `country`
+- `address`
+- `telephone`
+
+Los campos son opcionales para permitir actualizaciones parciales. Se validan los datos enviados y se controlan los valores únicos de email y username.
+
+**Subida de imagen:**
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `profile_image` | File | Imagen de perfil. |
+| `remove_profile_image` | Text | Enviar `true` para eliminar la imagen actual. |
+
+**Restricciones de imagen:**
+
+- Formatos permitidos: JPG, JPEG, PNG y WEBP.
+- Tamaño máximo: 2 MB.
+- No se puede enviar una imagen y solicitar su eliminación en la misma petición.
+
+**Ejemplo de actualización de datos:**
+
+```text
+name = Ana María
+telephone = 3704111111
+```
+
+**Ejemplo de subida:** seleccionar un archivo en el campo `profile_image`.
+
+**Ejemplo de eliminación:**
+
+```text
+remove_profile_image = true
+```
+
+**Respuesta — 200 OK**
+
+Devuelve el perfil actualizado, incluyendo el campo `profile_image_url`.
+
+```json
+{
+  "success": true,
+  "message": "Perfil actualizado correctamente",
+  "data": {
+    "id": "8",
+    "name": "Ana María",
+    "surname": "García",
+    "username": "anagarcia",
+    "email": "ana@ejemplo.com",
+    "country": "Argentina",
+    "address": null,
+    "telephone": "3704111111",
+    "profile_image_url": "/uploads/profile-images/imagen-generada.jpg",
+    "role": {
+      "id": 3,
+      "name": "Student"
+    }
+  }
+}
+```
+
+**Errores posibles:**
+
+- `400 Bad Request`: datos inválidos, formato de imagen no permitido, archivo superior al límite o combinación de campos no permitida.
+- `401 Unauthorized`: JWT ausente, inválido o expirado.
+- `409 Conflict`: email o username utilizado por otro usuario.
+- `500 Internal Server Error`: error interno.
+
+### Acceso a las imágenes
+
+Las imágenes se almacenan localmente en `backend/uploads/profile-images/` y se sirven mediante la ruta estática:
+
+```http
+GET /uploads/profile-images/:filename
+```
+
+Esta ruta no requiere autenticación.
+
+El valor de `profile_image_url` almacenado en PostgreSQL es una ruta relativa. Para visualizar la imagen, el frontend debe combinarla con la URL base del backend.
+
+Por ejemplo:
+
+```text
+http://localhost:3001/uploads/profile-images/imagen-generada.jpg
+```
+
+Cuando `profile_image_url` es `null`, el frontend debe mostrar una imagen predeterminada.
+
 ---
 
-## 8. Administración de usuarios y profesores
+## 9. Administración de usuarios y profesores
 
 Todos los endpoints de esta sección requieren `Authorization: Bearer <token>` y el rol `Administrator`.
 
@@ -1037,7 +1182,7 @@ Si la operación está permitida, elimina dentro de una transacción los tokens 
 **Pruebas de DELETE confirmadas:** eliminación de otro administrador cuando existían dos registros (`200 OK`), bloqueo de autoeliminación y acceso denegado para un usuario con rol `Student` (`403 Forbidden`). La protección específica del último administrador está implementada, pero no se realizó una prueba independiente.
 
 
-## 9. Gestión de módulos y lecciones
+## 10. Gestión de módulos y lecciones
 
 El contenido de los cursos se organiza en módulos y lecciones. Los módulos pertenecen a un curso y las lecciones pertenecen a un módulo.
 
@@ -1050,7 +1195,7 @@ Los endpoints requieren autenticación JWT. El acceso se controla según el rol 
 - **Estudiante no inscripto:** no puede consultar el contenido de un curso en el que no está inscripto.
 - **Usuario sin autenticación:** no puede acceder a estos endpoints.
 
-### 9.1. Módulos
+### 10.1. Módulos
 
 #### GET /api/courses/:courseId/modules
 
@@ -1177,7 +1322,7 @@ Antes de eliminar, el backend verifica que el módulo no tenga lecciones asociad
 
 **Errores posibles:** `400` ID inválido; `401` JWT ausente o inválido; `403` rol sin permisos o profesor no asignado; `404` módulo inexistente; `409` el módulo tiene lecciones asociadas; `500` error interno.
 
-### 9.2. Lecciones
+### 10.2. Lecciones
 
 #### GET /api/modules/:moduleId/lessons
 
@@ -1316,7 +1461,7 @@ El backend verifica si existen registros de progreso asociados a la lección ant
 
 ---
 
-## 9. Integración con frontend
+## 11. Integración con frontend
 
 El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticiones pueden dirigirse a `http://localhost:3001` o utilizar el proxy `/api` configurado en Vite.
 
@@ -1355,7 +1500,10 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado | Crear lección |
 | PUT | `/api/lessons/:id` | Administrator, Teacher asignado | Editar lección |
 | DELETE | `/api/lessons/:id` | Administrator, Teacher asignado | Eliminar lección |
-| GET | `api/admin/statistics` | Administrator |  Obtener estadísticas generales |
+| GET | `/api/admin/statistics` | Administrator |  Obtener estadísticas generales |
+|GET	| `/api/profile` |	Administrator,  Teacher, Student |	Consultar mi perfil |
+|PUT	| `/api/profile` |	Administrator, Teacher, Student |	Actualizar mis datos y mi imagen |
+|GET	| `/uploads/profile-images/:filename` |	Público	Visualizar una imagen de perfil |
 
 
 ### Consideraciones de integración
@@ -1381,11 +1529,18 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Los administradores pueden gestionar el contenido de cualquier curso.
 - Los estudiantes tienen acceso de solo lectura a los módulos y las lecciones.
 - Los endpoints de módulos y lecciones requieren JWT; el catálogo y el detalle general de cursos continúan siendo públicos.
+- El perfil se consulta mediante GET /api/profile, utilizando el JWT del usuario autenticado.
+- La actualización se realiza mediante PUT /api/profile con multipart/form-data.
+- El campo profile_image permite subir una imagen JPG, JPEG, PNG o WEBP de hasta 2 MB.
+- Para eliminar la imagen actual, enviar remove_profile_image=true.
+- El backend devuelve profile_image_url como ruta relativa. El frontend debe combinarla con la URL base del backend para mostrar la imagen.
+- Si profile_image_url es null, el frontend debe mostrar una imagen predeterminada.
+- El usuario no puede modificar su rol ni acceder al perfil de otro usuario mediante estos endpoints.
 
 
 ---
 
-## 10. Estado de implementación
+## 12. Estado de implementación
 
 | Endpoint | Estado |
 |---|---|
@@ -1420,7 +1575,11 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | POST `/api/modules/:moduleId/lessons` | Implementado y probado |
 | PUT `/api/lessons/:id` | Implementado y probado |
 | DELETE `/api/lessons/:id` | Implementado y probado |
-| GET `api/admin/statistics` | Implementado y probado |
+| GET `/api/admin/statistics` | Implementado y probado |
+| GET  `/api/profile` |	Implementado y probado |
+| PUT `/api/profile` |	Implementado y probado |
+|GET `/uploads/profile-images/:filename` |	Implementado y probado |
+
 
 ### Pruebas realizadas con Postman
 
@@ -1483,6 +1642,15 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Creación de lecciones por administrador y profesor asignado; creación denegada para estudiante: `403 Forbidden`.
 - Actualización y eliminación de lecciones por administrador y profesor asignado; operaciones denegadas para estudiante: `403 Forbidden`.
 - Acceso a lecciones denegado para profesor no asignado y estudiante no inscripto: `403 Forbidden`.
+- Consulta del perfil con JWT válido.
+- Consulta del perfil sin JWT.
+- Actualización de datos personales.
+- Actualización con email duplicado: 409 Conflict.
+- Intento de modificar el rol: rechazado.
+- Subida de imagen de perfil.
+- Reemplazo de imagen existente y eliminación de la anterior.
+- Eliminación de imagen mediante remove_profile_image=true.
+- Acceso a la imagen mediante su URL pública.
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.
 
@@ -1490,13 +1658,12 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 
 Node.js, Express, PostgreSQL, Sequelize, bcryptjs, jsonwebtoken, dotenv y Postman.
 
-## 11. Funcionalidades pendientes de implementación
+## 13. Funcionalidades pendientes de implementación
 
 Esta sección separa las funcionalidades que todavía no se implementaron de los endpoints disponibles y probados.
 
 - **Panel del profesor:** consulta de cursos asignados, estudiantes inscriptos y estadísticas de sus cursos.
 - **Ofertas laborales:** listado y detalle de ofertas, y operaciones administrativas para gestionarlas. Se dejó esta funcionalidad para una etapa posterior.
 - **Progreso académico:** registro y consulta del avance de estudiantes en módulos y lecciones.
-- **Perfil:** consulta y actualización del perfil propio y gestión de imagen/avatar, si se mantiene este requisito en el alcance final.
 
 Antes de integrar estos módulos, se deben definir sus contratos, permisos, validaciones y pruebas de Postman. No se agregan rutas tentativas para evitar que el frontend consuma endpoints que todavía no existen.
