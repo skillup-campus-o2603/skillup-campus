@@ -547,6 +547,88 @@ const deleteTeacher = async (req, res) => {
   }
 };
 
+// GET /api/admin/statistics
+const getStatistics = async (req, res) => {
+  try {
+    // Obtener estadísticas generales
+    const [statistics] = await sequelize.query(`
+      SELECT
+        (SELECT COUNT(*)::int FROM courses) AS total_courses,
+
+        (SELECT COUNT(*)::int FROM teachers) AS total_teachers,
+
+        (
+          SELECT COUNT(DISTINCT teacher_id)::int
+          FROM course_teachers
+        ) AS assigned_teachers,
+
+        (SELECT COUNT(*)::int FROM students) AS total_students,
+
+        (
+          SELECT COUNT(DISTINCT e.user_id)::int
+          FROM enrollments e
+          INNER JOIN students s ON s.user_id = e.user_id
+        ) AS enrolled_students,
+
+        (SELECT COUNT(*)::int FROM enrollments) AS total_enrollments
+    `, {
+      type: sequelize.QueryTypes.SELECT
+    });
+
+    // Obtener estadísticas por curso
+    const coursesRanking = await sequelize.query(`
+      SELECT
+        c.id,
+        c.title,
+        COUNT(DISTINCT e.user_id)::int AS enrollments,
+        COUNT(DISTINCT ct.teacher_id)::int AS teachers
+      FROM courses c
+      LEFT JOIN enrollments e ON e.course_id = c.id
+      LEFT JOIN course_teachers ct ON ct.course_id = c.id
+      GROUP BY c.id, c.title
+      ORDER BY enrollments DESC, teachers DESC, c.id ASC
+    `, {
+      type: sequelize.QueryTypes.SELECT
+    });
+
+    const totalTeachers = statistics.total_teachers;
+    const assignedTeachers = statistics.assigned_teachers;
+    const totalStudents = statistics.total_students;
+    const enrolledStudents = statistics.enrolled_students;
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        courses: {
+          total: statistics.total_courses
+        },
+        teachers: {
+          total: totalTeachers,
+          assigned: assignedTeachers,
+          unassigned: totalTeachers - assignedTeachers
+        },
+        students: {
+          total: totalStudents,
+          enrolled: enrolledStudents,
+          withoutEnrollments: totalStudents - enrolledStudents
+        },
+        enrollments: {
+          total: statistics.total_enrollments
+        },
+        coursesRanking
+      }
+    });
+
+  } catch (error) {
+    console.error('Error al obtener estadísticas generales:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Error interno del servidor'
+    });
+  }
+};
+
 // GET /api/admin/administrators
 const getAdministrators = async (req, res) => {
   try {
@@ -1008,6 +1090,7 @@ const deleteAdministrator = async (req, res) => {
 };
 
 module.exports = {
+  getStatistics,
   getUsers,
   getStudents,
   getTeachers,
