@@ -181,7 +181,7 @@ export default function Dashboard() {
                                     <CourseThumbnail course={course} className="student-course-art" />
                                     <div className="student-course-body">
                                         <div className="student-course-meta">
-                                            <span>{course.category?.name || 'SkillUp Campus'}</span>
+                                            <span style={{color: 'white'}}>{course.category?.name || 'SkillUp Campus'}</span>
                                             <span>{getCourseLevelLabel(course)}</span>
                                         </div>
                                         <h3>{getCourseTitle(course)}</h3>

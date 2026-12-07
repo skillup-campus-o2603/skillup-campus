@@ -22,6 +22,7 @@ WITH nuevo_usuario AS (
     country,
     address,
     telephone,
+    profile_image_url,
     role_id
   ) VALUES
   (
@@ -33,6 +34,7 @@ WITH nuevo_usuario AS (
     'Argentina',
     'Av. Corrientes 450',
     '+54 11 4567890',
+    NULL,
     1 -- Verifica que el ID 1 corresponda al rol 'administrator'
   )
   RETURNING id
@@ -52,6 +54,7 @@ WITH nuevo_usuario AS (
     country,
     address,
     telephone,
+    profile_image_url,
     role_id
   ) VALUES
   (
@@ -63,6 +66,7 @@ WITH nuevo_usuario AS (
     'Argentina',
     'San Martín 890',
     '+54 351 7654321',
+    NULL,
     2 -- Verifica que el ID 2 corresponda al rol 'teacher'
   )
   RETURNING id
@@ -82,6 +86,7 @@ WITH nuevo_usuario AS (
     country,
     address,
     telephone,
+    profile_image_url,
     role_id
   ) VALUES
   (
@@ -93,6 +98,7 @@ WITH nuevo_usuario AS (
     'Argentina',
     'Libertad 123',
     '+54 11 9876543',
+    NULL,
     3 -- Verifica que el ID 3 corresponda al rol 'student'
   )
   RETURNING id

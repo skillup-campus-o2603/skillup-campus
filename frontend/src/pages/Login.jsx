@@ -55,10 +55,11 @@ export default function Login() {
         <section className="auth-page">
             <div className="auth-layout">
                 <aside className="auth-aside">
-                    <img className="auth-aside-kicker" src="../src/assets/brand/skillup-logo-footer.svg" alt="Logo SkillUp"></img>
-                    <br /><br />
                     <h1>{landingCopy.loginTitle}</h1>
+                    <br /> <br /> <br />
                     <p>{landingCopy.loginSubtitle}</p>
+                    <br /> <br /> <br />
+                    <img className="auth-aside-kicker" src="../src/assets/brand/engranaje_blanco.svg" alt="Logo SkillUp"></img>
                 </aside>
 
                 <div className="auth-card">
@@ -109,7 +110,10 @@ export default function Login() {
                         {error && <FeedbackMessage type="error">{error}</FeedbackMessage>}
 
                         <button className="button button-primary button-full" type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? <><LoadingSpinner label="Ingresando" /> Ingresando…</> : 'Ingresar y seguir aprendiendo'}
+                            {isSubmitting ? <>
+                                <LoadingSpinner
+                                    label="Ingresando"
+                                /> Ingresando…</> : 'Ingresar y seguir aprendiendo'}
                         </button>
                     </form>
 

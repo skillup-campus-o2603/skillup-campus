@@ -546,7 +546,6 @@ html {
     display: block;
     width: clamp(132px, 12vw, 168px);
     height: auto;
-    max-height: 52px;
     object-fit: contain;
 }
 
@@ -796,7 +795,7 @@ textarea:focus-visible {
     position: relative;
     border-bottom: 1px solid var(--color-border);
     border-bottom-color: rgb(9 14 149 / 10%);
-    background: var(--secondary-100);
+    background: var(--secondary-50);
 }
 
 .auth-form input,
@@ -1620,6 +1619,8 @@ textarea:focus-visible {
     overflow: hidden;
     /* box-shadow: 0 28px 70px rgb(9 14 149 / 15%); */
     background: transparent;
+    width: 95%;
+    height: 95%;
 }
 
 .landing-hero-photo-wrap::after {
@@ -2173,14 +2174,15 @@ textarea:focus-visible {
     width: 100%;
     height: 188px;
     overflow: hidden;
-    background: var(--info-200);
+    background: var(--color-primary);
 }
 
 .course-thumbnail img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: right center;
 }
 
 .course-thumbnail-image img {
@@ -2394,7 +2396,7 @@ textarea:focus-visible {
     width: 100%;
     height: 100%;
     min-height: 174px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .student-course-body {
@@ -2521,6 +2523,10 @@ textarea:focus-visible {
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.15em;
+    margin-top: auto;
+    align-self: flex-start;
+    width: 5.625rem; /* Ajustá este tamaño al que necesites */
+    height: 12.5rem;
 }
 
 .auth-aside h1 {
@@ -2716,7 +2722,9 @@ textarea:focus-visible {
     min-height: 540px;
     padding: 2.4rem;
     color: #fff;
-    background: linear-gradient(145deg, var(--primary-900), var(--primary-500));
+    background: var(--color-primary);
+    display: flex;
+    flex-direction: column;
 }
 
 .auth-heading h2 {
@@ -3113,30 +3121,31 @@ textarea:focus-visible {
     flex: 0 0 auto;
     place-items: center;
     vertical-align: middle;
-    color: currentColor;
+    /* color: currentColor; */
 }
 
 .loading-spinner-ring {
     display: block;
-    width: 18px;
-    height: 18px;
-    border: 2px solid currentColor;
+    width: 24px;
+    height: 24px;
+    /* border: 2px solid currentColor;
     border-right-color: transparent;
     border-radius: 50%;
     animation: skillup-spin 700ms linear infinite;
-    animation-duration: 1.2s !important;
+    animation-duration: 1.2s !important; */
+    object-fit: contain;
 }
 
 .loading-spinner-medium .loading-spinner-ring {
-    width: 30px;
-    height: 30px;
-    border-width: 3px;
+    width: 48px;
+    height: 48px;
+    /* border-width: 3px; */
 }
 
 .loading-spinner-large .loading-spinner-ring {
-    width: 42px;
-    height: 42px;
-    border-width: 4px;
+    width: 64px;
+    height: 64px;
+    /* border-width: 4px; */
 }
 
 .loading-state {
@@ -3193,7 +3202,7 @@ textarea:focus-visible {
 }
 
 .footer-brand {
-    display: inline-flex;
+    display: contents;
     align-items: center;
     gap: 0.55rem;
     color: var(--color-primary);
@@ -3350,8 +3359,9 @@ textarea:focus-visible {
 .footer-brand-logo {
     width: auto;
     height: auto;
-    max-height: 42px;
+    max-height: 4rem;
     object-fit: contain;
+    transform: translateX(-10px);
 }
 
 .footer-brand-campus {

@@ -11,7 +11,7 @@ import studentLucas from '../assets/testimonials/student-lucas.svg';
 import studentMartin from '../assets/testimonials/student-martin.svg';
 import studentKyoco from '../assets/testimonials/student-kyoco.svg';
 import studentCarlos from '../assets/testimonials/student-carlos.svg';
-import cardLogo from '../assets/testimonials/card-logo.svg';
+import cardLogo from '../assets/testimonials/card-logo-20off.svg';
 import studentValeria from '../assets/testimonials/student-valeria.svg';
 
 const TESTIMONIALS = [
@@ -106,7 +106,7 @@ export default function Home() {
                         <div className="landing-hero-photo-wrap">
                             <img
                                 className="landing-hero-photo"
-                                src="../src/assets/landing/hero-landing.svg"
+                                src="../src/assets/banners/Imagen_banner_SVG.svg"
                                 alt="Estudiantes usando una computadora portátil"
                                 fetchPriority="high"
                             />
@@ -175,7 +175,7 @@ export default function Home() {
                         </Link> */}
                     </div>
 
-                    {coursesLoading && <div className="loading-state"><LoadingSpinner label="Cargando cursos" /> Cargando cursos…</div>}
+                    {coursesLoading && <div className="loading-state"><LoadingSpinner label="Cargando cursos" size="large" /> Cargando cursos…</div>}
                     {coursesError && <FeedbackMessage type="error" title="No pudimos cargar los cursos">{coursesError}</FeedbackMessage>}
                     {!coursesLoading && !coursesError && featuredCourses.length === 0 && (
                         <div className="landing-courses-empty">

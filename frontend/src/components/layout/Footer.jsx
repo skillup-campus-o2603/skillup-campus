@@ -6,7 +6,7 @@ export default function Footer() {
             <div className="container footer-main">
                 <div className="footer-about">
                     <Link className="footer-brand" to="/" aria-label="SkillUp Campus, ir al inicio">
-                        <img className="footer-brand-logo" src="../src/assets/brand/skillup-logo-footer.svg" alt="SkillUp" />
+                        <img className="footer-brand-logo" src="../src/assets/brand/Logo_blanco-horiz_WEB_FOOTER.svg" alt="SkillUp" />
                     </Link>
                     <p>Aprendé hoy. Construí lo que sigue.</p>
                     <span className="footer-about-note">

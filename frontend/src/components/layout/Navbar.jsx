@@ -30,7 +30,7 @@ export default function Navbar() {
 
             <div className="container navbar landing-navbar">
                 <Link className="brand" to="/" aria-label="SkillUp Campus, ir al inicio">
-                    <img className="brand-logo" src="../src/assets/brand/skillup-logo.svg" alt="SkillUp" />
+                    <img className="brand-logo" src="../src/assets/brand/Logo_principal_az_y_nar-horiz_WEB_HEADER.svg" alt="SkillUp" />
                 </Link>
 
                 <nav className="main-nav" aria-label="Navegación principal">
