@@ -63,6 +63,38 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Manejo de rutas inexistentes
+app.use((req, res, next) => {
+  const error = new Error(`Ruta no encontrada: ${req.method} ${req.originalUrl}`);
+  error.status = 404;
+  next(error);
+});
+
+// Middleware global de manejo de errores
+app.use((err, req, res, next) => {
+  console.error('Error no controlado:', err);
+
+  // Si ya se enviaron encabezados, delegar el error a Express.
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const statusCode = err.status || err.statusCode || 500;
+
+  const message = statusCode >= 500
+    ? 'Error interno del servidor'
+    : err.message || 'Ocurrió un error en la solicitud';
+
+  res.status(statusCode).json({
+    success: false,
+    message,
+    error: message,
+    ...(process.env.NODE_ENV === 'development' && {
+      detalles: err.message
+    })
+  });
+});
+
 // Verificar conexión con PostgreSQL
 async function iniciarServidor() {
   try {
