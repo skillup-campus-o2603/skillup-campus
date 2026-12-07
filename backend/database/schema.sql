@@ -34,6 +34,7 @@ BEGIN;
 		country character varying(50) COLLATE pg_catalog."default" NOT NULL,
 		address character varying(100) COLLATE pg_catalog."default",
 		telephone character varying(25) COLLATE pg_catalog."default",
+		profile_image_url character varying(500) COLLATE pg_catalog."default",
 		role_id smallint NOT NULL,
 		created_at timestamp with time zone NOT NULL DEFAULT NOW(),
 		updated_at timestamp with time zone,
