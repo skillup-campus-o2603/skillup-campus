@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
 import { getFriendlyApiMessage, marketingMessages } from '../utils/apiMessages.js';
+import AdminSectionNav from '../components/admin/AdminSectionNav.jsx';
 
 function formatDuration(minutes) {
     const hours = Number(minutes) / 60;
@@ -70,6 +71,8 @@ export default function ControlPanelAdmin() {
                 <p>Hola, {user?.name || 'administrador'}. Desde acá podés crear, editar y eliminar cursos.</p>
             </div>
 
+            <AdminSectionNav />
+
             <div className="admin-toolbar">
                 <div>
                     <strong>{courses.length} {courses.length === 1 ? 'curso' : 'cursos'}</strong>
@@ -104,6 +107,7 @@ export default function ControlPanelAdmin() {
                                 <th>Nivel</th>
                                 <th>Duración</th>
                                 <th>Precio</th>
+                                <th>Contenido</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -115,6 +119,9 @@ export default function ControlPanelAdmin() {
                                     <td data-label="Nivel">{course.level || '—'}</td>
                                     <td data-label="Duración">{formatDuration(course.durationMinutes)}</td>
                                     <td data-label="Precio">{formatPrice(course.price)}</td>
+                                    <td data-label="Contenido">
+                                        <Link className="button button-outline button-small" to={`/courses/${course.id}/content`}>Módulos y lecciones</Link>
+                                    </td>
                                     <td data-label="Acciones">
                                         <div className="admin-table-actions">
                                             <Link className="button button-outline button-small" to={`/editCourse/${course.id}`}>Editar</Link>

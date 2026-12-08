@@ -81,17 +81,11 @@ export default function Register() {
         <section className="auth-page auth-register-page">
             <div className="auth-layout auth-register-layout">
                 <aside className="auth-aside auth-register-aside">
-                    <img className="auth-aside-kicker" src="../src/assets/brand/skillup-logo-footer.svg" alt="Logo SkillUp"></img>
-                    <br /><br />
                     <h1>{landingCopy.registerTitle}</h1>
-                    <br />
+                    <br /> <br /> <br /> <br /> <br />
                     <p>{landingCopy.registerSubtitle}</p>
-                    {/* <div className="auth-aside-decoration" aria-hidden="true">
-                        <span className="auth-orbit orbit-a" />
-                        <span className="auth-orbit orbit-b" />
-                        <span className="auth-star">✦</span>
-                        <span className="auth-aside-badge">Aprender · Crecer · Avanzar</span>
-                    </div> */}
+                    <br /> <br /> <br />
+                    <img className="auth-aside-kicker" src="../src/assets/brand/engranaje_blanco.svg" alt="Logo SkillUp"></img>
                 </aside>
 
                 <div className="auth-card auth-register-card">

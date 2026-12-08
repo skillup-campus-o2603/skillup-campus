@@ -181,7 +181,7 @@ export default function Dashboard() {
                                     <CourseThumbnail course={course} className="student-course-art" />
                                     <div className="student-course-body">
                                         <div className="student-course-meta">
-                                            <span>{course.category?.name || 'SkillUp Campus'}</span>
+                                            <span style={{color: 'white'}}>{course.category?.name || 'SkillUp Campus'}</span>
                                             <span>{getCourseLevelLabel(course)}</span>
                                         </div>
                                         <h3>{getCourseTitle(course)}</h3>
@@ -217,9 +217,10 @@ export default function Dashboard() {
                                             )}
                                         </div>
 
-                                        <Link className="button button-outline button-full" to={`/courses/${course.id}`}>
-                                            Ver curso
-                                        </Link>
+                                        <div className="student-course-actions">
+                                            <Link className="button button-outline" to={`/courses/${course.id}`}>Ver curso</Link>
+                                            <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link>
+                                        </div>
                                     </div>
                                 </article>
                             );

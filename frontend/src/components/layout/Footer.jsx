@@ -6,7 +6,7 @@ export default function Footer() {
             <div className="container footer-main">
                 <div className="footer-about">
                     <Link className="footer-brand" to="/" aria-label="SkillUp Campus, ir al inicio">
-                        <img className="footer-brand-logo" src="../src/assets/brand/skillup-logo-footer.svg" alt="SkillUp" />
+                        <img className="footer-brand-logo" src="../src/assets/brand/Logo_blanco-horiz_WEB_FOOTER.svg" alt="SkillUp" />
                     </Link>
                     <p>Aprendé hoy. Construí lo que sigue.</p>
                     <span className="footer-about-note">
@@ -16,7 +16,7 @@ export default function Footer() {
 
                 <div className="footer-column">
                     <h2>Explorá</h2>
-                    <Link to="/">Inicio</Link>
+                    {/* <Link to="/">Inicio</Link> */}
                     <Link to="/#beneficios">Beneficios</Link>
                     <Link to="/courses">Cursos</Link>
                     <Link to="/#testimonios">Testimonios</Link>
@@ -45,8 +45,9 @@ export default function Footer() {
                                 <img src="/src/assets/icons/socials/github.svg" alt="GitHub" />
                             </a>
                         </div>
-                        <div className="landing-hero-actions">
-                            <Link className="button button-big button-outline-secondary" to="/#contacto">Contactanos</Link>
+                        <div className="footer-contact-info">
+                            <p>Teléfono de ejemplo, adaptarse a lo de diseño</p>
+                            <p>Ubicación de ejemplo, adaptarse a lo de diseño</p>
                         </div>
                     </div>
                 </div>

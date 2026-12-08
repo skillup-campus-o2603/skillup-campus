@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img">
-  <circle cx="12" cy="12" r="9" fill="#EAF8FF" stroke="#1677B8" stroke-width="1.8"/>
-  <path d="M12 10.7v5M12 7.7h.01" stroke="#1677B8" stroke-width="2" stroke-linecap="round"/>
-</svg>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22"><defs><style>.cls-1{fill:none;stroke:#030768;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5px;}.cls-2{fill:#030768;}</style></defs><title>4 Información</title><ellipse class="cls-1" cx="11" cy="11" rx="10" ry="9.88"/><path class="cls-2" d="M11.86,6.22a.88.88,0,0,1-.22.59.83.83,0,0,1-.64.24.79.79,0,0,1-.87-.83A.78.78,0,0,1,11,5.4a.82.82,0,0,1,.64.23A.86.86,0,0,1,11.86,6.22ZM10.37,8.65H11.7l.1,8.16H10.27Z"/></svg>
