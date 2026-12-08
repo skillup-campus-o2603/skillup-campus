@@ -4903,6 +4903,267 @@
               "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
             }
           ]
+        },
+        {
+          "name": "Consultar Estadisticas generales - Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/statistics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "statistics"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Consultar Estadisticas generales - Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/statistics",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "statistics"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "383"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"17f-XkaSwnMS9LbeG0AkcYn5yN+ioPI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 19:28:46 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"courses\": {\n      \"total\": 2\n    },\n    \"teachers\": {\n      \"total\": 2,\n      \"assigned\": 1,\n      \"unassigned\": 1\n    },\n    \"students\": {\n      \"total\": 3,\n      \"enrolled\": 2,\n      \"withoutEnrollments\": 1\n    },\n    \"enrollments\": {\n      \"total\": 2\n    },\n    \"coursesRanking\": [\n      {\n        \"id\": 1,\n        \"title\": \"Python: Fundamentos de Programación\",\n        \"enrollments\": 1,\n        \"teachers\": 1\n      },\n      {\n        \"id\": 4,\n        \"title\": \"Python desde Cero: Fundamentos de Programación\",\n        \"enrollments\": 1,\n        \"teachers\": 0\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Consultar Estadisticas generales - Profesor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/statistics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "statistics"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Consultar Estadisticas generales - Profesor",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/statistics",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "statistics"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 23:56:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Consultar Estadisticas generales - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/statistics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "statistics"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Consultar Estadisticas generales - Estudiante",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/statistics",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "statistics"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-/IYYZrOFJMNi+TW78VAgmnetDp0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 04 Dec 2026 00:09:39 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para realizar esta acción\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -8193,6 +8454,625 @@
               ],
               "cookie": [],
               "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para eliminar esta lección.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Ver perfil usuario autenticado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Ver perfil usuario autenticado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "371"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"173-0sFcaI5cwV2P/1nN+LkLyFFlEko\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 00:55:35 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Perfil obtenido correctamente\",\n  \"data\": {\n    \"id\": \"8\",\n    \"name\": \"Ana\",\n    \"surname\": \"García\",\n    \"email\": \"ana@ejemplo.com\",\n    \"username\": \"anagarcia\",\n    \"country\": \"Argentina\",\n    \"address\": \"S/C\",\n    \"telephone\": \"3704000000\",\n    \"profile_image_url\": null,\n    \"role_id\": 3,\n    \"created_at\": \"2026-11-24T18:16:13.487Z\",\n    \"updated_at\": \"2026-11-24T18:16:13.487Z\",\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"Student\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar perfil usuario autenticado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"telephone\": \"3704212121\",\r\n  \"address\": \"Calle nueva 123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar perfil usuario autenticado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"telephone\": \"3704212121\",\r\n  \"address\": \"Calle nueva 123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "448"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c0-hia9jLl+c8xxAwFo5ajKIAYXIDA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 15:20:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Perfil actualizado correctamente\",\n  \"data\": {\n    \"id\": \"8\",\n    \"name\": \"Ana\",\n    \"surname\": \"García\",\n    \"email\": \"ana@ejemplo.com\",\n    \"username\": \"anagarcia\",\n    \"country\": \"Argentina\",\n    \"address\": \"Calle nueva 123\",\n    \"telephone\": \"3704212121\",\n    \"profile_image_url\": \"/uploads/profile-images/15658a86-9d70-49bb-b8e2-31e4ad54ecce.jpg\",\n    \"role_id\": 3,\n    \"created_at\": \"2026-11-24T18:16:13.487Z\",\n    \"updated_at\": \"2026-12-05T15:12:00.781Z\",\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"Student\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar perfil usuario autenticado - Cambiar contraseña",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"currentPassword\": \"ClaveSegura123\",\r\n  \"newPassword\": \"ClaveNueva456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar perfil usuario autenticado - Cambiar contraseña",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"currentPassword\": \"ClaveSegura123\",\r\n  \"newPassword\": \"ClaveNueva456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "448"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c0-56pFZldy+ZmQymthPw8eOA7GWkA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 08 Dec 2026 01:14:04 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Perfil actualizado correctamente\",\n  \"data\": {\n    \"id\": \"8\",\n    \"name\": \"Ana\",\n    \"surname\": \"García\",\n    \"email\": \"ana@ejemplo.com\",\n    \"username\": \"anagarcia\",\n    \"country\": \"Argentina\",\n    \"address\": \"Calle nueva 123\",\n    \"telephone\": \"3704212121\",\n    \"profile_image_url\": \"/uploads/profile-images/e9bc692f-4bc5-483c-999d-f61ba2cdb4ed.jpg\",\n    \"role_id\": 3,\n    \"created_at\": \"2026-11-24T18:16:13.487Z\",\n    \"updated_at\": \"2026-12-08T01:14:04.148Z\",\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"Student\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar perfil - subir imagen perfil",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profile_image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/vlour/Downloads/images.jpeg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar perfil - subir imagen perfil",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "profile_image",
+                      "type": "file",
+                      "src": [
+                        "/C:/Users/vlour/Downloads/images.jpeg"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "448"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c0-hia9jLl+c8xxAwFo5ajKIAYXIDA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 15:12:00 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Perfil actualizado correctamente\",\n  \"data\": {\n    \"id\": \"8\",\n    \"name\": \"Ana\",\n    \"surname\": \"García\",\n    \"email\": \"ana@ejemplo.com\",\n    \"username\": \"anagarcia\",\n    \"country\": \"Argentina\",\n    \"address\": \"Calle nueva 123\",\n    \"telephone\": \"3704212121\",\n    \"profile_image_url\": \"/uploads/profile-images/15658a86-9d70-49bb-b8e2-31e4ad54ecce.jpg\",\n    \"role_id\": 3,\n    \"created_at\": \"2026-11-24T18:16:13.487Z\",\n    \"updated_at\": \"2026-12-05T15:12:00.781Z\",\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"Student\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar perfil - cambiar imagen perfil",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profile_image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/vlour/Downloads/images (1).jpeg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar perfil - cambiar imagen perfil",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "profile_image",
+                      "type": "file",
+                      "src": [
+                        "/C:/Users/vlour/Downloads/images (1).jpeg"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "448"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c0-5odDPQHqEgLNBUoox6Tud+n2OsQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 19:22:26 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Perfil actualizado correctamente\",\n  \"data\": {\n    \"id\": \"8\",\n    \"name\": \"Ana\",\n    \"surname\": \"García\",\n    \"email\": \"ana@ejemplo.com\",\n    \"username\": \"anagarcia\",\n    \"country\": \"Argentina\",\n    \"address\": \"Calle nueva 123\",\n    \"telephone\": \"3704212121\",\n    \"profile_image_url\": \"/uploads/profile-images/e9bd1669-b6c3-462e-9db7-298692377601.jpg\",\n    \"role_id\": 3,\n    \"created_at\": \"2026-11-24T18:16:13.487Z\",\n    \"updated_at\": \"2026-12-05T19:22:26.892Z\",\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"Student\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar perfil - eliminar imagen de perfil",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "remove_profile_image",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Editar perfil - eliminar imagen de perfil",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "remove_profile_image",
+                      "value": "true",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "386"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"182-kshhFAa9uaA9mQEVminu+GwsE8w\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 05 Dec 2026 19:44:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Perfil actualizado correctamente\",\n  \"data\": {\n    \"id\": \"8\",\n    \"name\": \"Ana\",\n    \"surname\": \"García\",\n    \"email\": \"ana@ejemplo.com\",\n    \"username\": \"anagarcia\",\n    \"country\": \"Argentina\",\n    \"address\": \"Calle nueva 123\",\n    \"telephone\": \"3704212121\",\n    \"profile_image_url\": null,\n    \"role_id\": 3,\n    \"created_at\": \"2026-11-24T18:16:13.487Z\",\n    \"updated_at\": \"2026-12-05T19:44:38.582Z\",\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"Student\"\n    }\n  }\n}"
             }
           ]
         }

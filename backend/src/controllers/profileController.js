@@ -1,6 +1,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 const { randomUUID } = require('crypto');
+const bcrypt = require('bcryptjs');
 
 const User = require('../models/User');
 const Role = require('../models/Role');
@@ -76,6 +77,7 @@ const updateProfile = async (req, res) => {
   let databaseUpdated = false;
 
   try {
+    const body = req.body || {};
     const user = await User.findByPk(req.user.id);
 
     if (!user) {
@@ -97,13 +99,53 @@ const updateProfile = async (req, res) => {
 
     const updates = {};
 
+    const { currentPassword, newPassword } = body;
+
+    const wantsPasswordChange =
+      currentPassword !== undefined || newPassword !== undefined;
+
+    if (wantsPasswordChange) {
+      if (
+        typeof currentPassword !== 'string' ||
+        typeof newPassword !== 'string' ||
+        !currentPassword ||
+        !newPassword
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: 'Debés ingresar la contraseña actual y la nueva contraseña'
+        });
+      }
+
+      if (newPassword.length < 8) {
+        return res.status(400).json({
+          success: false,
+          message: 'La nueva contraseña debe tener al menos 8 caracteres'
+        });
+      }
+
+      const validPassword = await bcrypt.compare(
+        currentPassword,
+        user.password
+      );
+
+      if (!validPassword) {
+        return res.status(401).json({
+          success: false,
+          message: 'La contraseña actual es incorrecta'
+        });
+      }
+
+      updates.password = await bcrypt.hash(newPassword, 10);
+    }
+
     for (const field of allowedFields) {
-      if (Object.prototype.hasOwnProperty.call(req.body, field)) {
-        updates[field] = req.body[field];
+      if (Object.prototype.hasOwnProperty.call(body, field)) {
+        updates[field] = body[field];
       }
     }
 
-    const removeImage = req.body.remove_profile_image;
+    const removeImage = body.remove_profile_image;
 
     if (
       removeImage !== undefined &&
