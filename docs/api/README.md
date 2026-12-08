@@ -246,11 +246,31 @@ Devuelve todas las categorías disponibles, ordenadas alfabéticamente por nombr
   "success": true,
   "message": "Categorías obtenidas correctamente",
   "data": [
-    { "id": 4, "name": "Datos", "description": "Cursos de análisis de datos y bases de datos" },
-    { "id": 2, "name": "Diseño", "description": "Cursos de diseño gráfico, UX y UI" },
-    { "id": 3, "name": "Marketing", "description": "Cursos de marketing digital y estrategias comerciales" },
-    { "id": 5, "name": "Negocios", "description": "Cursos de administración, emprendimiento y gestión" },
-    { "id": 1, "name": "Programación", "description": "Cursos de desarrollo de software y programación" }
+    {
+      "id": 4,
+      "name": "Datos",
+      "description": "Cursos de análisis de datos y bases de datos"
+    },
+    {
+      "id": 2,
+      "name": "Diseño",
+      "description": "Cursos de diseño gráfico, UX y UI"
+    },
+    {
+      "id": 3,
+      "name": "Marketing",
+      "description": "Cursos de marketing digital y estrategias comerciales"
+    },
+    {
+      "id": 5,
+      "name": "Negocios",
+      "description": "Cursos de administración, emprendimiento y gestión"
+    },
+    {
+      "id": 1,
+      "name": "Programación",
+      "description": "Cursos de desarrollo de software y programación"
+    }
   ]
 }
 ```
@@ -325,18 +345,18 @@ Content-Type: application/json
 }
 ```
 
-*Los IDs y la fecha del ejemplo son ilustrativos.*
+_Los IDs y la fecha del ejemplo son ilustrativos._
 
 **Errores posibles:**
 
-| Código | Situación |
-|---|---|
-| `400 Bad Request` | `course_id` inválido. |
-| `401 Unauthorized` | JWT ausente, inválido o expirado. |
-| `403 Forbidden` | El usuario autenticado no tiene rol `Student`. |
-| `404 Not Found` | El curso no existe. |
-| `409 Conflict` | El estudiante ya está inscrito en el curso; también puede ocurrir ante conflictos de integridad referencial. |
-| `500 Internal Server Error` | Error interno al registrar la inscripción. |
+| Código                      | Situación                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `400 Bad Request`           | `course_id` inválido.                                                                                        |
+| `401 Unauthorized`          | JWT ausente, inválido o expirado.                                                                            |
+| `403 Forbidden`             | El usuario autenticado no tiene rol `Student`.                                                               |
+| `404 Not Found`             | El curso no existe.                                                                                          |
+| `409 Conflict`              | El estudiante ya está inscrito en el curso; también puede ocurrir ante conflictos de integridad referencial. |
+| `500 Internal Server Error` | Error interno al registrar la inscripción.                                                                   |
 
 **Ejemplo de inscripción duplicada — 409 Conflict**
 
@@ -380,7 +400,7 @@ Devuelve las inscripciones del estudiante autenticado junto con los datos de sus
 }
 ```
 
-*Los IDs y la fecha del ejemplo son ilustrativos. En esta respuesta, `course.level` es un objeto con `id` y `name`; en `GET /api/courses`, `level` es actualmente una cadena. Conviene unificar ambos formatos antes de integrar el frontend.*
+_Los IDs y la fecha del ejemplo son ilustrativos. En esta respuesta, `course.level` es un objeto con `id` y `name`; en `GET /api/courses`, `level` es actualmente una cadena. Conviene unificar ambos formatos antes de integrar el frontend._
 
 Si el estudiante no tiene inscripciones, `data` es `[]`.
 
@@ -463,10 +483,10 @@ Cuando el estudiante no tiene inscripciones, la API devuelve `200 OK`, con las e
 
 **Errores posibles:**
 
-| Código | Situación |
-|---|---|
-| `401 Unauthorized` | JWT ausente, inválido o expirado. |
-| `403 Forbidden` | El usuario autenticado no tiene rol `Student`. |
+| Código                      | Situación                                         |
+| --------------------------- | ------------------------------------------------- |
+| `401 Unauthorized`          | JWT ausente, inválido o expirado.                 |
+| `403 Forbidden`             | El usuario autenticado no tiene rol `Student`.    |
 | `500 Internal Server Error` | Error interno al obtener los datos del dashboard. |
 
 **Privacidad:** el identificador del estudiante se obtiene exclusivamente del JWT validado por el middleware. El frontend no debe enviar `user_id`.
@@ -571,15 +591,23 @@ Permite iniciar sesión con correo electrónico y contraseña.
 **Ejemplo de acceso administrativo:**
 
 ```javascript
-authMiddleware,
-roleMiddleware('Administrator')
+router.get(
+  '/admin/users',
+  authMiddleware,
+  roleMiddleware('Administrator'),
+  getUsers
+);
 ```
 
 **Ejemplo de acceso de estudiante:**
 
 ```javascript
-authMiddleware,
-roleMiddleware('Student')
+router.get(
+  '/dashboard',
+  authMiddleware,
+  roleMiddleware('Student'),
+  getDashboard
+);
 ```
 
 **Códigos:** `401 Unauthorized` para autenticación ausente o inválida; `403 Forbidden` para rol no autorizado.
@@ -650,11 +678,48 @@ Actualiza los datos personales y, opcionalmente, la imagen de perfil del usuario
 
 Los campos son opcionales para permitir actualizaciones parciales. Se validan los datos enviados y se controlan los valores únicos de email y username.
 
-**Subida de imagen:**
+**Cambio de contraseña:**
+
+El mismo endpoint permite actualizar la contraseña del usuario autenticado.
+
+Para realizar el cambio se deben enviar los siguientes campos:
 
 | Campo | Tipo | Descripción |
 |---|---|---|
-| `profile_image` | File | Imagen de perfil. |
+| `currentPassword` | String | Contraseña actual del usuario. |
+| `newPassword` | String | Nueva contraseña, con un mínimo de 8 caracteres. |
+
+**Validaciones:**
+- Ambos campos son obligatorios cuando se solicita un cambio de contraseña.
+- Se verifica que la contraseña actual sea correcta.
+- La nueva contraseña debe tener al menos 8 caracteres.
+- La contraseña nueva se almacena utilizando bcrypt.
+- La contraseña nunca se devuelve en la respuesta.
+
+**Ejemplo de solicitud — JSON:**
+
+```json
+{
+  "currentPassword": "ClaveActual123",
+  "newPassword": "ClaveNueva456"
+}
+```
+
+**Respuesta — 200 OK:**
+
+Devuelve el perfil actualizado, sin incluir la contraseña.
+
+**Errores adicionales:**
+- `400 Bad Request`: falta alguno de los campos o la nueva contraseña no cumple la longitud mínima.
+- `401 Unauthorized`: la contraseña actual es incorrecta.
+
+**Nota:** cuando se actualizan únicamente datos personales o la imagen, se mantienen los campos y el formato `multipart/form-data` descriptos anteriormente. Para cambiar solamente la contraseña se puede utilizar `application/json`.
+
+**Subida de imagen:**
+
+| Campo                  | Tipo | Descripción                                   |
+| ---------------------- | ---- | --------------------------------------------- |
+| `profile_image`        | File | Imagen de perfil.                             |
 | `remove_profile_image` | Text | Enviar `true` para eliminar la imagen actual. |
 
 **Restricciones de imagen:**
@@ -1181,7 +1246,6 @@ Si la operación está permitida, elimina dentro de una transacción los tokens 
 
 **Pruebas de DELETE confirmadas:** eliminación de otro administrador cuando existían dos registros (`200 OK`), bloqueo de autoeliminación y acceso denegado para un usuario con rol `Student` (`403 Forbidden`). La protección específica del último administrador está implementada, pero no se realizó una prueba independiente.
 
-
 ## 10. Gestión de módulos y lecciones
 
 El contenido de los cursos se organiza en módulos y lecciones. Los módulos pertenecen a un curso y las lecciones pertenecen a un módulo.
@@ -1467,44 +1531,43 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 
 ### Endpoints disponibles
 
-| Método | Endpoint | Acceso | Uso |
-|---|---|---|---|
-| GET | `/health` | Público | Estado del servidor |
-| POST | `/api/auth/register` | Público | Registro de estudiantes |
-| POST | `/api/auth/login` | Público | Inicio de sesión |
-| GET | `/api/courses` | Público | Catálogo de cursos |
-| GET | `/api/courses/:id` | Público | Detalle de curso |
-| POST | `/api/courses` | Administrator | Crear curso |
-| PUT | `/api/courses/:id` | Administrator | Editar curso |
-| DELETE | `/api/courses/:id` | Administrator | Eliminar curso |
-| GET | `/api/categories` | Público | Opciones de categorías |
-| GET | `/api/levels` | Público | Opciones de niveles |
-| POST | `/api/enrollments` | Student | Inscribirse en un curso |
-| GET | `/api/enrollments/me` | Student | Consultar mis inscripciones |
-| GET | `/api/dashboard` | Student | Dashboard del estudiante |
-| GET | `/api/admin/users` | Administrator | Listado general de usuarios |
-| GET | `/api/admin/students` | Administrator | Listado de estudiantes |
-| GET | `/api/admin/teachers` | Administrator | Listado de profesores |
-| POST | `/api/admin/teachers` | Administrator | Crear profesor |
-| PUT | `/api/admin/teachers/:id` | Administrator | Editar profesor |
-| DELETE | `/api/admin/teachers/:id` | Administrator | Eliminar profesor si no tiene cursos asignados |
-| GET | `/api/admin/administrators` | Administrator | Listado de administradores |
-| POST | `/api/admin/administrators` | Administrator | Crear administrador |
-| PUT | `/api/admin/administrators/:id` | Administrator | Editar administrador |
-| DELETE | `/api/admin/administrators/:id` | Administrator | Eliminar administrador con protecciones |
-| GET | `/api/courses/:courseId/modules` | Administrator, Teacher asignado, Student inscripto | Listar módulos de un curso |
-| POST | `/api/courses/:courseId/modules` | Administrator, Teacher asignado | Crear módulo |
-| PUT | `/api/modules/:id` | Administrator, Teacher asignado | Editar módulo |
-| DELETE | `/api/modules/:id` | Administrator, Teacher asignado | Eliminar módulo |
-| GET | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado, Student inscripto | Listar lecciones de un módulo |
-| POST | `/api/modules/:moduleId/lessons` | Administrator, Teacher asignado | Crear lección |
-| PUT | `/api/lessons/:id` | Administrator, Teacher asignado | Editar lección |
-| DELETE | `/api/lessons/:id` | Administrator, Teacher asignado | Eliminar lección |
-| GET | `/api/admin/statistics` | Administrator |  Obtener estadísticas generales |
-|GET	| `/api/profile` |	Administrator,  Teacher, Student |	Consultar mi perfil |
-|PUT	| `/api/profile` |	Administrator, Teacher, Student |	Actualizar mis datos y mi imagen |
-|GET	| `/uploads/profile-images/:filename` |	Público	Visualizar una imagen de perfil |
-
+| Método | Endpoint                            | Acceso                                             | Uso                                            |
+| ------ | ----------------------------------- | -------------------------------------------------- | ---------------------------------------------- |
+| GET    | `/health`                           | Público                                            | Estado del servidor                            |
+| POST   | `/api/auth/register`                | Público                                            | Registro de estudiantes                        |
+| POST   | `/api/auth/login`                   | Público                                            | Inicio de sesión                               |
+| GET    | `/api/courses`                      | Público                                            | Catálogo de cursos                             |
+| GET    | `/api/courses/:id`                  | Público                                            | Detalle de curso                               |
+| POST   | `/api/courses`                      | Administrator                                      | Crear curso                                    |
+| PUT    | `/api/courses/:id`                  | Administrator                                      | Editar curso                                   |
+| DELETE | `/api/courses/:id`                  | Administrator                                      | Eliminar curso                                 |
+| GET    | `/api/categories`                   | Público                                            | Opciones de categorías                         |
+| GET    | `/api/levels`                       | Público                                            | Opciones de niveles                            |
+| POST   | `/api/enrollments`                  | Student                                            | Inscribirse en un curso                        |
+| GET    | `/api/enrollments/me`               | Student                                            | Consultar mis inscripciones                    |
+| GET    | `/api/dashboard`                    | Student                                            | Dashboard del estudiante                       |
+| GET    | `/api/admin/users`                  | Administrator                                      | Listado general de usuarios                    |
+| GET    | `/api/admin/students`               | Administrator                                      | Listado de estudiantes                         |
+| GET    | `/api/admin/teachers`               | Administrator                                      | Listado de profesores                          |
+| POST   | `/api/admin/teachers`               | Administrator                                      | Crear profesor                                 |
+| PUT    | `/api/admin/teachers/:id`           | Administrator                                      | Editar profesor                                |
+| DELETE | `/api/admin/teachers/:id`           | Administrator                                      | Eliminar profesor si no tiene cursos asignados |
+| GET    | `/api/admin/administrators`         | Administrator                                      | Listado de administradores                     |
+| POST   | `/api/admin/administrators`         | Administrator                                      | Crear administrador                            |
+| PUT    | `/api/admin/administrators/:id`     | Administrator                                      | Editar administrador                           |
+| DELETE | `/api/admin/administrators/:id`     | Administrator                                      | Eliminar administrador con protecciones        |
+| GET    | `/api/courses/:courseId/modules`    | Administrator, Teacher asignado, Student inscripto | Listar módulos de un curso                     |
+| POST   | `/api/courses/:courseId/modules`    | Administrator, Teacher asignado                    | Crear módulo                                   |
+| PUT    | `/api/modules/:id`                  | Administrator, Teacher asignado                    | Editar módulo                                  |
+| DELETE | `/api/modules/:id`                  | Administrator, Teacher asignado                    | Eliminar módulo                                |
+| GET    | `/api/modules/:moduleId/lessons`    | Administrator, Teacher asignado, Student inscripto | Listar lecciones de un módulo                  |
+| POST   | `/api/modules/:moduleId/lessons`    | Administrator, Teacher asignado                    | Crear lección                                  |
+| PUT    | `/api/lessons/:id`                  | Administrator, Teacher asignado                    | Editar lección                                 |
+| DELETE | `/api/lessons/:id`                  | Administrator, Teacher asignado                    | Eliminar lección                               |
+| GET    | `/api/admin/statistics`             | Administrator                                      | Obtener estadísticas generales                 |
+| GET    | `/api/profile`                      | Administrator, Teacher, Student                    | Consultar mi perfil                            |
+| PUT | `/api/profile` | Administrator, Teacher, Student | Actualizar datos personales, imagen o contraseña |
+| GET    | `/uploads/profile-images/:filename` | Público Visualizar una imagen de perfil            |
 
 ### Consideraciones de integración
 
@@ -1537,49 +1600,47 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Si profile_image_url es null, el frontend debe mostrar una imagen predeterminada.
 - El usuario no puede modificar su rol ni acceder al perfil de otro usuario mediante estos endpoints.
 
-
 ---
 
 ## 12. Estado de implementación
 
-| Endpoint | Estado |
-|---|---|
-| GET `/health` | Implementado |
-| POST `/api/auth/register` | Implementado y probado |
-| POST `/api/auth/login` | Implementado y probado |
-| GET `/api/courses` | Implementado y probado |
-| GET `/api/courses/:id` | Implementado y probado |
-| POST `/api/courses` | Implementado y probado |
-| PUT `/api/courses/:id` | Implementado y probado |
-| DELETE `/api/courses/:id` | Implementado y probado |
-| GET `/api/categories` | Implementado y probado |
-| GET `/api/levels` | Implementado y probado |
-| POST `/api/enrollments` | Implementado y probado |
-| GET `/api/enrollments/me` | Implementado y probado |
-| GET `/api/dashboard` | Implementado y probado |
-| GET `/api/admin/users` | Implementado y probado |
-| GET `/api/admin/students` | Implementado y probado |
-| GET `/api/admin/teachers` | Implementado y probado |
-| POST `/api/admin/teachers` | Implementado y probado |
-| PUT `/api/admin/teachers/:id` | Implementado y probado |
-| DELETE `/api/admin/teachers/:id` | Implementado y probado |
-| GET `/api/admin/administrators` | Implementado y probado |
-| POST `/api/admin/administrators` | Implementado y probado |
-| PUT `/api/admin/administrators/:id` | Implementado y probado |
-| DELETE `/api/admin/administrators/:id` | Implementado y probado |
-| GET `/api/courses/:courseId/modules` | Implementado y probado |
-| POST `/api/courses/:courseId/modules` | Implementado y probado |
-| PUT `/api/modules/:id` | Implementado y probado |
-| DELETE `/api/modules/:id` | Implementado y probado |
-| GET `/api/modules/:moduleId/lessons` | Implementado y probado |
-| POST `/api/modules/:moduleId/lessons` | Implementado y probado |
-| PUT `/api/lessons/:id` | Implementado y probado |
-| DELETE `/api/lessons/:id` | Implementado y probado |
-| GET `/api/admin/statistics` | Implementado y probado |
-| GET  `/api/profile` |	Implementado y probado |
-| PUT `/api/profile` |	Implementado y probado |
-|GET `/uploads/profile-images/:filename` |	Implementado y probado |
-
+| Endpoint                                | Estado                 |
+| --------------------------------------- | ---------------------- |
+| GET `/health`                           | Implementado           |
+| POST `/api/auth/register`               | Implementado y probado |
+| POST `/api/auth/login`                  | Implementado y probado |
+| GET `/api/courses`                      | Implementado y probado |
+| GET `/api/courses/:id`                  | Implementado y probado |
+| POST `/api/courses`                     | Implementado y probado |
+| PUT `/api/courses/:id`                  | Implementado y probado |
+| DELETE `/api/courses/:id`               | Implementado y probado |
+| GET `/api/categories`                   | Implementado y probado |
+| GET `/api/levels`                       | Implementado y probado |
+| POST `/api/enrollments`                 | Implementado y probado |
+| GET `/api/enrollments/me`               | Implementado y probado |
+| GET `/api/dashboard`                    | Implementado y probado |
+| GET `/api/admin/users`                  | Implementado y probado |
+| GET `/api/admin/students`               | Implementado y probado |
+| GET `/api/admin/teachers`               | Implementado y probado |
+| POST `/api/admin/teachers`              | Implementado y probado |
+| PUT `/api/admin/teachers/:id`           | Implementado y probado |
+| DELETE `/api/admin/teachers/:id`        | Implementado y probado |
+| GET `/api/admin/administrators`         | Implementado y probado |
+| POST `/api/admin/administrators`        | Implementado y probado |
+| PUT `/api/admin/administrators/:id`     | Implementado y probado |
+| DELETE `/api/admin/administrators/:id`  | Implementado y probado |
+| GET `/api/courses/:courseId/modules`    | Implementado y probado |
+| POST `/api/courses/:courseId/modules`   | Implementado y probado |
+| PUT `/api/modules/:id`                  | Implementado y probado |
+| DELETE `/api/modules/:id`               | Implementado y probado |
+| GET `/api/modules/:moduleId/lessons`    | Implementado y probado |
+| POST `/api/modules/:moduleId/lessons`   | Implementado y probado |
+| PUT `/api/lessons/:id`                  | Implementado y probado |
+| DELETE `/api/lessons/:id`               | Implementado y probado |
+| GET `/api/admin/statistics`             | Implementado y probado |
+| GET `/api/profile`                      | Implementado y probado |
+| PUT `/api/profile`                      | Implementado y probado |
+| GET `/uploads/profile-images/:filename` | Implementado y probado |
 
 ### Pruebas realizadas con Postman
 
@@ -1651,6 +1712,8 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Reemplazo de imagen existente y eliminación de la anterior.
 - Eliminación de imagen mediante remove_profile_image=true.
 - Acceso a la imagen mediante su URL pública.
+- Cambio de contraseña con contraseña actual válida: 200 OK.
+- Inicio de sesión con la nueva contraseña después del cambio: 200 OK.
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.
 
