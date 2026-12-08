@@ -55,7 +55,17 @@ export default function EditCourse() {
                 </div>}
             {!isLoading && !error && course && (
                 <div className="admin-form-card">
-                    <CourseForm initialCourse={course} onSubmit={handleUpdate} submitLabel="Guardar cambios" isSaving={isSaving} />
+                    <CourseForm
+                        initialCourse={course}
+                        onSubmit={handleUpdate}
+                        submitLabel="Guardar cambios"
+                        isSaving={isSaving}
+                        secondaryAction={
+                            <Link className="button button-outline" to={`/courses/${id}/content`}>
+                                Módulos y lecciones
+                            </Link>
+                        }
+                    />
                 </div>
             )}
         </section>

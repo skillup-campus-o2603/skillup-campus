@@ -84,7 +84,6 @@ src/assets/
 ├── banners/        # SVG de marca/banner entregado por Diseño
 ├── certificates/   # PDF de certificado de referencia
 ├── courses/        # Recursos geométricos de las cuatro miniaturas de curso
-├── landing/        # Ilustración SVG del hero
 ├── testimonials/  # Emblema, logotipo y piezas visuales del prototipo de reseñas
 └── icons/
     ├── alerts/     # Íconos provisionales de éxito, error, advertencia e información

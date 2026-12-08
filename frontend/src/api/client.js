@@ -9,13 +9,25 @@ export class ApiError extends Error {
     }
 }
 
+/** Resuelve rutas del backend (por ejemplo, imágenes servidas desde /uploads). */
+export function resolveApiUrl(resourcePath) {
+    if (!resourcePath) return '';
+    if (/^https?:\/\//i.test(resourcePath)) return resourcePath;
+
+    const normalizedPath = resourcePath.startsWith('/') ? resourcePath : `/${resourcePath}`;
+    return `${API_BASE_URL}${normalizedPath}`;
+}
+
 export async function apiRequest(path, { method = 'GET', body, token, headers = {}, signal } = {}) {
     const requestHeaders = {
         Accept: 'application/json',
         ...headers,
     };
 
-    if (body !== undefined) {
+    const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+
+    // El navegador debe establecer automáticamente el boundary de multipart/form-data.
+    if (body !== undefined && !isFormData) {
         requestHeaders['Content-Type'] = 'application/json';
     }
 
@@ -28,7 +40,7 @@ export async function apiRequest(path, { method = 'GET', body, token, headers = 
         response = await fetch(`${API_BASE_URL}${path}`, {
             method,
             headers: requestHeaders,
-            body: body === undefined ? undefined : JSON.stringify(body),
+            body: body === undefined ? undefined : (isFormData ? body : JSON.stringify(body)),
             signal,
         });
     } catch (error) {

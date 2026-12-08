@@ -107,7 +107,6 @@ export default function ControlPanelAdmin() {
                                 <th>Nivel</th>
                                 <th>Duración</th>
                                 <th>Precio</th>
-                                <th>Contenido</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -119,9 +118,6 @@ export default function ControlPanelAdmin() {
                                     <td data-label="Nivel">{course.level || '—'}</td>
                                     <td data-label="Duración">{formatDuration(course.durationMinutes)}</td>
                                     <td data-label="Precio">{formatPrice(course.price)}</td>
-                                    <td data-label="Contenido">
-                                        <Link className="button button-outline button-small" to={`/courses/${course.id}/content`}>Módulos y lecciones</Link>
-                                    </td>
                                     <td data-label="Acciones">
                                         <div className="admin-table-actions">
                                             <Link className="button button-outline button-small" to={`/editCourse/${course.id}`}>Editar</Link>

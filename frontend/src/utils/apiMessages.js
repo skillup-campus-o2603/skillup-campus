@@ -55,6 +55,23 @@ export function getFriendlyApiMessage(error, context = 'general') {
         }
     }
 
+    if (context === 'profile') {
+        if (status === 400) {
+            if (rawMessage.includes('2 mb') || rawMessage.includes('superar los 2')) {
+                return 'La imagen no puede superar los 2 MB. Elegí un archivo más liviano.';
+            }
+            if (rawMessage.includes('formato de imagen')) {
+                return 'El formato de imagen no es compatible. Elegí JPG, JPEG, PNG o WEBP.';
+            }
+            if (rawMessage.includes('no se puede subir y eliminar')) {
+                return 'Elegí si querés subir una foto nueva o quitar la actual. No se pueden hacer ambas cosas a la vez.';
+            }
+            return 'Revisá los datos del perfil. Completá los campos obligatorios y verificá el formato del correo.';
+        }
+        if (status === 404) return 'No encontramos tu perfil. Cerrá sesión y volvé a ingresar.';
+        if (status === 409) return 'Ese correo electrónico o nombre de usuario ya está en uso. Revisá los datos e intentá nuevamente.';
+    }
+
     if (context === 'dashboard') {
         if (status === 403) return 'El panel de aprendizaje está disponible únicamente para estudiantes.';
         if (status === 500) return 'No pudimos cargar tu actividad académica. Intentá nuevamente en unos minutos.';

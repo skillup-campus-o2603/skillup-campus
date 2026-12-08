@@ -279,7 +279,16 @@ export default function CourseContent() {
 
     return (
         <section className="container page-section course-content-page">
-            <Link className="back-link" to={user?.role === 'Student' ? '/dashboard' : user?.role === 'Teacher' ? '/controlPanel' : '/controlPanelAdmin'}>← Volver</Link>
+            <Link
+                className="back-link"
+                to={
+                    user?.role === 'Student' ? '/dashboard'
+                        : user?.role === 'Teacher' ? '/controlPanel'
+                            : user?.role === 'Administrator' ? `/editCourse/${courseId}` : `/courses/${courseId}`
+                }
+            >
+                ← Volver
+            </Link>
             <header className="page-heading">
                 <span className="eyebrow">CONTENIDO DEL CURSO</span>
                 <h1>{course?.title || 'Curso'}</h1>

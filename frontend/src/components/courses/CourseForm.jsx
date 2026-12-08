@@ -14,7 +14,7 @@ const EMPTY_COURSE = {
     level_id: '',
 };
 
-export default function CourseForm({ initialCourse = null, onSubmit, submitLabel, isSaving = false }) {
+export default function CourseForm({ initialCourse = null, onSubmit, submitLabel, isSaving = false, secondaryAction = null }) {
     const [form, setForm] = useState(EMPTY_COURSE);
     const [formError, setFormError] = useState('');
     const [catalogOptions, setCatalogOptions] = useState({ categories: [], levels: [] });
@@ -165,7 +165,8 @@ export default function CourseForm({ initialCourse = null, onSubmit, submitLabel
                 Las categorías y los niveles se cargan desde el catálogo de SkillUp. La duración se expresa en minutos.
             </p>
 
-            <div className="admin-form-actions">
+            <div className="admin-form-actions" style={{ display: 'flex', justifyContent: secondaryAction ? 'space-between' : 'flex-end', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                {secondaryAction}
                 <button className="button button-primary" type="submit" disabled={isSaving || isLoadingOptions || !catalogOptions.categories.length || !catalogOptions.levels.length}>
                     {isSaving ? <><LoadingSpinner label="Guardando curso" /> Guardando…</> : submitLabel}
                 </button>

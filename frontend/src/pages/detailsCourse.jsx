@@ -149,13 +149,13 @@ export default function DetailsCourse() {
 
                         {!isAuthenticated && (
                             <>
-                                <p className="course-enrollment-note">Iniciá sesión con tu cuenta de estudiante para inscribirte en este curso.</p>
+                                {/* <p className="course-enrollment-note">Iniciá sesión con tu cuenta de estudiante para inscribirte en este curso.</p> */}
                                 <Link
                                     className="button button-primary"
-                                    to="/login"
+                                    to="/register"
                                     state={{ from: { pathname: `/courses/${course.id}` } }}
                                 >
-                                    Iniciar sesión para inscribirme
+                                    Inscribirme gratis
                                 </Link>
                             </>
                         )}
