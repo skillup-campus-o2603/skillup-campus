@@ -8456,6 +8456,105 @@
               "body": "{\n  \"success\": false,\n  \"message\": \"No tienes permisos para eliminar esta lección.\"\n}"
             }
           ]
+        },
+        {
+          "name": "Completar leccion - Estudiante",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lessons/4/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lessons",
+                "4",
+                "complete"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Completar leccion - Estudiante",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/lessons/4/complete",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "lessons",
+                    "4",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "163"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a3-umwEIZ8wtN7GXsN82XqLQpofruM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 00:02:17 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lección completada correctamente.\",\n  \"data\": {\n    \"enrollment_id\": 4,\n    \"lesson_id\": 4,\n    \"completed\": true,\n    \"completed_at\": \"2026-12-09T00:02:17.045Z\"\n  }\n}"
+            }
+          ]
         }
       ]
     },
