@@ -142,6 +142,22 @@ WHERE NOT EXISTS (
   SELECT 1 FROM public.courses AS existing WHERE existing.title = c.title
 );
 
+-- Módulos y lecciones para el curso de diseño UX/UI. Se asume que el curso de diseño UX/UI tiene ID 2. Ajustar según corresponda.
+INSERT INTO public.modules (course_id, title, description, "position")
+VALUES 
+  (2, 'Historia', 'Introducción al diseño UX/UI', 1),
+  (2, 'Fundamentos', 'Principios básicos de usabilidad', 2)
+ON CONFLICT (course_id, "position") DO NOTHING;
+
+INSERT INTO public.lessons (module_id, title, content, media_url, duration_minutes, "position")
+VALUES 
+  (1, 'Diseñando', '¿Cómo hacer logos?', NULL, 1, 1),
+  (1, 'Wireframes', 'Creación de bocetos de baja fidelidad', NULL, 2, 2),
+	(2, 'Diseño web', 'Aprende a hacer diseño que mejoren la exp. del usuario', NULL, 3, 1),
+	(2, 'Juegos', 'Conviértete un un game artist', NULL, 4, 2),
+	(2, 'Figma', 'Aprende a usar esta poderosa herramienta', NULL, 5, 3)
+ON CONFLICT (module_id, "position") DO NOTHING;
+
 COMMIT;
 
 -- Consultas de verificacion (solo lectura).

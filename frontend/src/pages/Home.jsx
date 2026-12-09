@@ -114,9 +114,11 @@ export default function Home() {
                     </div>
 
                     <div className="landing-hero-copy">
-                        <h1 id="landing-title">{landingCopy.heroTitleFirst}</h1>
-                        <h1 id="landing-title">{landingCopy.heroTitleSecond}</h1>
-                        <h1 id="landing-title">{landingCopy.heroTitleThird}</h1>
+                        <h1 id="landing-title">
+                            <span>{landingCopy.heroTitleFirst}</span>
+                            <span>{landingCopy.heroTitleSecond}</span>
+                            <span>{landingCopy.heroTitleThird}</span>
+                        </h1>
 
                         <p className="hero-subtitle">
                             <strong>{landingCopy.heroSubtitleBoldStart}</strong>
@@ -137,7 +139,7 @@ export default function Home() {
                     <div className="landing-section-heading landing-section-heading-left-aligned">
                         {/* <span className="eyebrow">NUESTROS DIFERENCIALES</span> */}
                         <h2 id="benefits-title" className="benefits-title">{landingCopy.benefitsTitle}</h2>
-                        <p>Recursos y acompañamiento para que puedas avanzar a tu ritmo.</p>
+                        <p>Recursos y acompañamiento para que avances a tu ritmo.</p>
                     </div>
 
                     <div className="benefit-feature-grid">
@@ -148,13 +150,12 @@ export default function Home() {
                                 </div>
                                 <div className="benefit-feature-copy">
                                     <h3>{benefit.title}</h3>
-                                    <br /> <br />
-                                    <p>{benefit.description}</p>
                                     <br />
+                                    <p>{benefit.description}</p>
                                     <Link
                                         className="button button-primary button-small"
                                         to="/#contacto"
-                                        style={{ display: 'block', width: 'fit-content', margin: '0 auto' }}>
+                                    >
                                         {benefit.action}
                                     </Link>
                                 </div>
@@ -189,15 +190,17 @@ export default function Home() {
                                 <Link className="landing-course-card" to={`/courses/${course.id}`} key={course.id}>
                                     <CourseThumbnail course={course} className="landing-course-art" />
                                     <div className="landing-course-copy">
-                                        <div className="landing-course-meta">
-                                            <span>{getCourseLevelLabel(course)}</span>
-                                            <span>{getCourseDurationLabel(course, formatCourseDuration)}</span>
-                                        </div>
                                         <h3>{getCourseTitle(course)}</h3>
+
+                                        <div className="landing-course-meta">
+                                            <span>Nivel: {getCourseLevelLabel(course)}</span>
+                                            <span>Duración: {getCourseDurationLabel(course, formatCourseDuration)}</span>
+                                        </div>
+
                                         <p>{getCourseDescription(course)}</p>
                                         <div className="landing-course-footer">
                                             <strong>{formatPrice(course.price)}</strong>
-                                            <span className="landing-course-link">Ver más <span aria-hidden="true">↗</span></span>
+                                            <span className="button button-primary">Ver más</span>
                                         </div>
                                     </div>
                                 </Link>

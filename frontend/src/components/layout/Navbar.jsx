@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { getProfileRequest } from '../../api/profile.js';
 import { resolveApiUrl } from '../../api/client.js';
 import { landingCopy } from '../../content/marketingCopy.js';
 import defaultAvatar from '../../assets/icons/navigation/icono_perfil.svg';
+import brandLogo from '../../assets/brand/Logo_principal_az_y_nar-horiz_WEB_HEADER.svg';
+import brandLogoLight from '../../assets/brand/Logo_blanco-horiz_WEB_FOOTER.svg';
 
 function navLinkClass({ isActive }) {
     return isActive ? 'nav-link nav-link-active' : 'nav-link';
@@ -22,11 +24,13 @@ function getRoleLabel(role) {
 export default function Navbar() {
     const { user, token, isAuthenticated, signOut, updateUser } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const profileMenuRef = useRef(null);
     const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+    const [courseSearch, setCourseSearch] = useState('');
+    const isStudent = isAuthenticated && user?.role === 'Student';
 
-    // Trae también la imagen guardada en el perfil para mostrarla en la Navbar
-    // al iniciar una sesión existente o después de recargar el navegador.
+    // Trae los datos actuales del perfil al recuperar una sesión existente.
     useEffect(() => {
         if (!isAuthenticated || !token) return undefined;
 
@@ -36,14 +40,17 @@ export default function Navbar() {
                 if (active && profile) updateUser(profile);
             })
             .catch(() => {
-                // La Navbar conserva el avatar predeterminado si el perfil no carga.
-                // Los errores 401 ya son atendidos por el AuthContext.
+                // Se conserva el avatar predeterminado si el perfil no carga.
             });
 
         return () => {
             active = false;
         };
     }, [isAuthenticated, token, updateUser]);
+
+    useEffect(() => {
+        setCourseSearch(new URLSearchParams(location.search).get('search') || '');
+    }, [location.search]);
 
     useEffect(() => {
         if (!profileMenuOpen) return undefined;
@@ -70,7 +77,7 @@ export default function Navbar() {
 
     useEffect(() => {
         setProfileMenuOpen(false);
-    }, [isAuthenticated]);
+    }, [isAuthenticated, location.pathname]);
 
     function handleSignOut() {
         const confirmed = window.confirm('¿Seguro que querés cerrar sesión?');
@@ -81,14 +88,20 @@ export default function Navbar() {
         navigate('/', { replace: true });
     }
 
+    function handleCourseSearch(event) {
+        event.preventDefault();
+        const query = courseSearch.trim();
+        navigate(query ? `/courses?search=${encodeURIComponent(query)}` : '/courses');
+    }
+
     const profileImage = user?.profile_image_url
         ? resolveApiUrl(user.profile_image_url)
         : defaultAvatar;
     const fullName = [user?.name, user?.surname].filter(Boolean).join(' ') || user?.username || 'Mi cuenta';
 
     return (
-        <header className="site-header">
-            {user?.role !== 'Administrator' && (
+        <header className={`site-header ${isStudent ? 'site-header-student' : ''}`}>
+            {!isAuthenticated && (
                 <div className="announcement-bar">
                     <div className="container announcement-content">
                         <p>{landingCopy.announcement}</p>
@@ -96,35 +109,40 @@ export default function Navbar() {
                 </div>
             )}
 
-            <div className="container navbar landing-navbar">
+            <div className={`container navbar landing-navbar ${isStudent ? 'student-navbar' : ''}`}>
                 <Link className="brand" to="/" aria-label="SkillUp Campus, ir al inicio">
-                    <img className="brand-logo" src="../src/assets/brand/Logo_principal_az_y_nar-horiz_WEB_HEADER.svg" alt="SkillUp" />
+                    <img className="brand-logo" src={isStudent ? brandLogoLight : brandLogo} alt="SkillUp" />
                 </Link>
 
-                <nav className="main-nav" aria-label="Navegación principal">
-                    {user?.role !== 'Student' && user?.role !== 'Teacher' && user?.role !== 'Administrator' && (
-                        <NavLink to="/" end className={navLinkClass}>Inicio</NavLink>
+                <nav className={`main-nav ${isStudent ? 'main-nav-student' : ''}`} aria-label="Navegación principal">
+                    {isStudent ? (
+                        <>
+                            <form className="nav-course-search" role="search" onSubmit={handleCourseSearch}>
+                                <input
+                                    type="search"
+                                    aria-label="Buscar cursos"
+                                    placeholder="Buscar cursos..."
+                                    value={courseSearch}
+                                    onChange={(event) => setCourseSearch(event.target.value)}
+                                />
+                                <button type="submit" aria-label="Buscar">⌕</button>
+                            </form>
+                            <NavLink to="/dashboard" className={navLinkClass}>Mi aprendizaje</NavLink>
+                            <NavLink to="/courses" className={navLinkClass}>Cursos</NavLink>
+                        </>
+                    ) : (
+                        <>
+                            {(!isAuthenticated || user?.role === 'Administrator') && (
+                                <NavLink to="/" end className={navLinkClass}>Inicio</NavLink>
+                            )}
+                            {user?.role === 'Teacher' && (
+                                <NavLink to="/controlPanel" className={navLinkClass}>Panel docente</NavLink>
+                            )}
+                            <Link className="nav-link" to="/#cursos">Catálogo</Link>
+                            {!isAuthenticated && <Link className="nav-link" to="/#beneficios">Nosotros</Link>}
+                            {!isAuthenticated && <Link className="nav-link" to="/#contacto">Contacto</Link>}
+                        </>
                     )}
-
-                    {user?.role === 'Student' && (
-                        <NavLink to="/dashboard" className={navLinkClass}>Mi aprendizaje</NavLink>
-                    )}
-
-                    {user?.role === 'Teacher' && (
-                        <NavLink to="/controlPanel" className={navLinkClass}>Panel docente</NavLink>
-                    )}
-
-                    <Link className="nav-link" to="/#cursos">Catálogo</Link>
-
-                    {user?.role !== 'Student' && user?.role !== 'Teacher' && user?.role !== 'Administrator' && (
-                        <Link className="nav-link" to="/#beneficios">Nosotros</Link>
-                    )}
-
-                    {user?.role !== 'Student' && user?.role !== 'Teacher' && user?.role !== 'Administrator' && (
-                        <Link className="nav-link" to="/#contacto">Contacto</Link>
-                    )}
-
-                    {/* <Link className="nav-link" to="/#testimonios">Testimonios</Link> */}
                 </nav>
 
                 <div className={`nav-actions ${isAuthenticated ? 'nav-actions-authenticated' : ''}`}>
@@ -134,7 +152,7 @@ export default function Navbar() {
                                 <Link className="button button-outline button-small nav-admin-link" to="/controlPanelAdmin">Administrar</Link>
                             )}
 
-                            <div className="nav-profile" ref={profileMenuRef}>
+                            <div className={`nav-profile ${isStudent ? 'nav-profile-student' : ''}`} ref={profileMenuRef}>
                                 <button
                                     className="nav-profile-trigger"
                                     type="button"
@@ -154,28 +172,40 @@ export default function Navbar() {
                                             }}
                                         />
                                     </span>
-                                    <span className="nav-profile-trigger-name">{user?.name || 'Mi perfil'}</span>
+                                    <span className="nav-profile-trigger-name">{isStudent ? '' : (user?.name || 'Mi perfil')}</span>
                                     <span className={`nav-profile-chevron ${profileMenuOpen ? 'is-open' : ''}`} aria-hidden="true">⌄</span>
                                 </button>
 
                                 {profileMenuOpen && (
                                     <div className="nav-profile-menu" id="nav-profile-menu" role="menu">
                                         <div className="nav-profile-menu-user">
-                                            <strong>{fullName}</strong>
-                                            {user?.email && <span>{user.email}</span>}
-                                            <small>{getRoleLabel(user?.role)}</small>
+                                            <div className="nav-profile-menu-avatar">
+                                                <img src={profileImage} alt="" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = defaultAvatar; }} />
+                                            </div>
+                                            <div>
+                                                <strong>{fullName}</strong>
+                                                {user?.email && <span>{user.email}</span>}
+                                                <small>{getRoleLabel(user?.role)}</small>
+                                            </div>
                                         </div>
-                                        <Link
-                                            className="nav-profile-menu-link"
-                                            to="/profile"
-                                            role="menuitem"
-                                            onClick={() => setProfileMenuOpen(false)}
-                                        >
-                                            <span className="nav-profile-menu-icon" aria-hidden="true">◉</span>
+                                        <Link className="nav-profile-menu-link" to="/profile" role="menuitem" onClick={() => setProfileMenuOpen(false)}>
+                                            <span className="nav-profile-menu-icon" aria-hidden="true">♙</span>
                                             Mi perfil
                                         </Link>
+                                        {isStudent && (
+                                            <>
+                                                <Link className="nav-profile-menu-link" to="/#contacto" role="menuitem" onClick={() => setProfileMenuOpen(false)}>
+                                                    <span className="nav-profile-menu-icon" aria-hidden="true">◖</span>
+                                                    Soporte
+                                                </Link>
+                                                <Link className="nav-profile-menu-link" to="/#contacto" role="menuitem" onClick={() => setProfileMenuOpen(false)}>
+                                                    <span className="nav-profile-menu-icon" aria-hidden="true">✉</span>
+                                                    Contacto
+                                                </Link>
+                                            </>
+                                        )}
                                         <button className="nav-profile-menu-link nav-profile-logout" type="button" role="menuitem" onClick={handleSignOut}>
-                                            <span className="nav-profile-menu-icon" aria-hidden="true">↪</span>
+                                            <span className="nav-profile-menu-icon" aria-hidden="true">⇥</span>
                                             Cerrar sesión
                                         </button>
                                     </div>

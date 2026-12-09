@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { getMyEnrollments } from '../api/enrollments.js';
 import { getStudentDashboard } from '../api/dashboard.js';
+import { getCourses } from '../api/courses.js';
+import { getCourseModules } from '../api/modules.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
+import emptyStateIllustration from '../assets/illustrations/ilustracion_de_Estado_Vacio.svg';
 import { dashboardEmptyStateCopy, getCourseDescription, getCourseDurationLabel, getCourseLevelLabel, getCourseTitle } from '../content/marketingCopy.js';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
 
@@ -17,43 +20,55 @@ function formatDuration(minutes) {
     return `${Number.isInteger(hours) ? hours : hours.toFixed(1)} h`;
 }
 
-function formatEnrollmentDate(value) {
-    if (!value) return 'Fecha no disponible';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return 'Fecha no disponible';
-    return new Intl.DateTimeFormat('es-AR', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    }).format(date);
-}
-
 function formatProgress(value) {
     return Number.isFinite(Number(value)) ? `${Math.min(100, Math.max(0, Number(value)))}%` : '—';
+}
+
+function getCourseStatus(course) {
+    if (!course.totalLessons) {
+        return {
+            label: 'Contenido en preparación',
+            className: 'dashboard-course-status-pending',
+            action: 'Ver curso',
+        };
+    }
+
+    const progress = Number(course.progress ?? 0);
+    if (progress >= 100) {
+        return { label: 'Completado', className: 'dashboard-course-status-completed', action: 'Revisar curso' };
+    }
+    if (progress > 0) {
+        return { label: 'En curso', className: 'dashboard-course-status-progress', action: 'Continuar curso' };
+    }
+    return { label: 'Por comenzar', className: 'dashboard-course-status-start', action: 'Comenzar curso' };
 }
 
 export default function Dashboard() {
     const { token, user } = useAuth();
     const [courses, setCourses] = useState([]);
+    const [recommendedCourses, setRecommendedCourses] = useState([]);
     const [summary, setSummary] = useState(null);
+    const [featuredModule, setFeaturedModule] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
     const [retryKey, setRetryKey] = useState(0);
 
     useEffect(() => {
         const controller = new AbortController();
-        setIsLoading(true);
-        setError('');
+        let active = true;
 
-        Promise.all([
-            // Este endpoint es el origen de la lista de inscripciones solicitado
-            // en la consigna de Semana 5.
-            getMyEnrollments(token, { signal: controller.signal }),
-            // Este endpoint agrega el resumen y el progreso académico por curso.
-            getStudentDashboard(token, { signal: controller.signal }),
-        ])
-            .then(([enrollments, dashboard]) => {
-                if (controller.signal.aborted) return;
+        async function loadDashboard() {
+            setIsLoading(true);
+            setError('');
+
+            try {
+                const [enrollments, dashboard, catalogue] = await Promise.all([
+                    getMyEnrollments(token, { signal: controller.signal }),
+                    getStudentDashboard(token, { signal: controller.signal }),
+                    getCourses({ signal: controller.signal }).catch(() => []),
+                ]);
+
+                if (!active || controller.signal.aborted) return;
 
                 const dashboardCourses = new Map(
                     dashboard.courses.map((course) => [Number(course.courseId ?? course.id), course]),
@@ -75,159 +90,231 @@ export default function Dashboard() {
                         };
                     });
 
-                const apiSummary = dashboard.summary || {};
+                const enrolledIds = new Set(enrolledCourses.map((course) => Number(course.id)));
                 setCourses(enrolledCourses);
-                setSummary({
-                    totalCourses: Number(apiSummary.totalCourses ?? enrolledCourses.length),
-                    inProgressCourses: Number(apiSummary.inProgressCourses ?? 0),
-                    completedCourses: Number(apiSummary.completedCourses ?? 0),
-                    overallProgress: apiSummary.overallProgress ?? null,
-                });
-            })
-            .catch((requestError) => {
-                if (requestError.name !== 'AbortError') {
+                setRecommendedCourses(catalogue.filter((course) => !enrolledIds.has(Number(course.id))).slice(0, 4));
+                setSummary(dashboard.summary || {});
+            } catch (requestError) {
+                if (active && requestError.name !== 'AbortError') {
                     setError(getFriendlyApiMessage(requestError, 'dashboard'));
                 }
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) setIsLoading(false);
-            });
+            } finally {
+                if (active && !controller.signal.aborted) setIsLoading(false);
+            }
+        }
 
-        return () => controller.abort();
+        loadDashboard();
+        return () => {
+            active = false;
+            controller.abort();
+        };
     }, [token, retryKey]);
 
+    const featuredCourse = useMemo(() => {
+        if (!courses.length) return null;
+        return courses.find((course) => Number(course.progress) < 100) || courses[0];
+    }, [courses]);
+
+    useEffect(() => {
+        if (!featuredCourse?.id || !token) {
+            setFeaturedModule(null);
+            return undefined;
+        }
+
+        const controller = new AbortController();
+        let active = true;
+        setFeaturedModule(null);
+
+        getCourseModules(featuredCourse.id, token, { signal: controller.signal })
+            .then((modules) => {
+                if (active) setFeaturedModule(modules[0] || null);
+            })
+            .catch((requestError) => {
+                if (active && requestError.name !== 'AbortError') setFeaturedModule(null);
+            });
+
+        return () => {
+            active = false;
+            controller.abort();
+        };
+    }, [featuredCourse?.id, token]);
+
+    const firstName = user?.name || 'estudiante';
+    const featuredStatus = featuredCourse ? getCourseStatus(featuredCourse) : null;
+    const hasFeaturedProgress = featuredCourse?.progress !== null
+        && featuredCourse?.progress !== undefined
+        && Number.isFinite(Number(featuredCourse.progress));
+    const featuredProgress = hasFeaturedProgress
+        ? Math.min(100, Math.max(0, Number(featuredCourse.progress)))
+        : null;
+
     return (
-        <section className="container page-section student-dashboard">
-            <header className="student-dashboard-heading">
-                <span className="eyebrow">MI APRENDIZAJE</span>
-                <h1>¡Hola{user?.name ? `, ${user.name}` : ''}!</h1>
-                <p>Este es tu espacio para seguir tus cursos y acompañar tu progreso en SkillUp.</p>
-            </header>
+        <section className="student-dashboard-v2">
+            <div className="container student-dashboard-container">
+                {!isLoading && !error && courses.length === 0 ? (
+                    <>
+                        <header className="student-dashboard-v2-heading">
+                            <span className="eyebrow">MI APRENDIZAJE</span>
+                            <h1>¡Hola, {firstName}!</h1>
+                            <p>Este es tu espacio para seguir tus cursos y acompañar tu progreso en SkillUp.</p>
+                        </header>
+                        <section className="student-empty-state-v2" aria-labelledby="dashboard-empty-title">
+                            <img src={emptyStateIllustration} alt="" />
+                            <span className="eyebrow">{dashboardEmptyStateCopy.eyebrow}</span>
+                            <h2 id="dashboard-empty-title">{dashboardEmptyStateCopy.title}</h2>
+                            <p>{dashboardEmptyStateCopy.description}</p>
+                            <Link className="button button-primary" to="/courses">
+                                {dashboardEmptyStateCopy.action}
+                            </Link>
+                        </section>
+                    </>
+                ) : (
+                    <>
+                        <header className="student-dashboard-v2-heading">
+                            <span className="eyebrow">MI APRENDIZAJE</span>
+                            <h1>¡Hola, {firstName}!</h1>
+                            <p>
+                                {featuredCourse && Number(featuredCourse.progress) > 0
+                                    ? 'Qué bueno verte de nuevo. Seguí aprendiendo y construyendo nuevas habilidades.'
+                                    : '¡Ya estás adentro! Tu camino en tecnología comienza hoy. 🚀'}
+                            </p>
+                        </header>
 
-            {isLoading && (
-                <div className="student-dashboard-loading" aria-live="polite">
-                    <LoadingSpinner label="Cargando tu panel de aprendizaje" size="medium" />
-                    <div>
-                        <strong>Estamos preparando tu espacio.</strong>
-                        <span>Estamos buscando tus inscripciones y tu progreso.</span>
-                    </div>
-                </div>
-            )}
+                        {!isLoading && error && (
+                            <div className="student-dashboard-error">
+                                <FeedbackMessage type="error" title="No pudimos cargar tu panel">{error}</FeedbackMessage>
+                                <button className="button button-outline" type="button" onClick={() => setRetryKey((value) => value + 1)}>
+                                    Intentar nuevamente
+                                </button>
+                            </div>
+                        )}
 
-            {!isLoading && error && (
-                <div className="api-state api-state-error">
-                    <FeedbackMessage type="error" title="No pudimos cargar tu panel">{error}</FeedbackMessage>
-                    <button className="button button-outline" type="button" onClick={() => setRetryKey((value) => value + 1)}>
-                        Intentar nuevamente
-                    </button>
-                </div>
-            )}
-
-            {!isLoading && !error && courses.length === 0 && (
-                <div className="student-empty-state">
-                    <img src="../src/assets/illustrations/ilustracion_de_Estado_Vacio.svg" alt="" />
-                    <span className="eyebrow">{dashboardEmptyStateCopy.eyebrow}</span>
-                    <h2>{dashboardEmptyStateCopy.title}</h2>
-                    <p>{dashboardEmptyStateCopy.description}</p>
-                    <Link className="button button-primary" to="/courses">
-                        {dashboardEmptyStateCopy.action} <span aria-hidden="true">→</span>
-                    </Link>
-                </div>
-            )}
-
-            {!isLoading && !error && courses.length > 0 && (
-                <>
-                    <div className="student-summary-grid" aria-label="Resumen de tu actividad">
-                        <article className="student-summary-card">
-                            <span className="student-summary-label">Cursos inscriptos</span>
-                            <strong>{summary?.totalCourses ?? courses.length}</strong>
-                            <span className="student-summary-detail">Tu recorrido de aprendizaje</span>
-                        </article>
-                        <article className="student-summary-card">
-                            <span className="student-summary-label">En progreso</span>
-                            <strong>{summary?.inProgressCourses ?? 0}</strong>
-                            <span className="student-summary-detail">Cursos con lecciones disponibles</span>
-                        </article>
-                        <article className="student-summary-card">
-                            <span className="student-summary-label">Completados</span>
-                            <strong>{summary?.completedCourses ?? 0}</strong>
-                            <span className="student-summary-detail">Cursos finalizados</span>
-                        </article>
-                        <article className="student-summary-card student-summary-card-highlight">
-                            <span className="student-summary-label">Progreso general</span>
-                            <strong>{summary?.overallProgress == null ? '—' : formatProgress(summary.overallProgress)}</strong>
-                            <span className="student-summary-detail">
-                                {summary?.overallProgress == null ? 'Disponible cuando los cursos tengan lecciones' : 'Avance de tus cursos'}
-                            </span>
-                        </article>
-                    </div>
-
-                    <div className="student-courses-heading">
-                        <div>
-                            <span className="eyebrow">TU FORMACIÓN</span>
-                            <h2>Mis cursos</h2>
-                        </div>
-                        <Link className="text-button" to="/courses">Explorar más cursos <span aria-hidden="true">→</span></Link>
-                    </div>
-
-                    <div className="student-course-grid">
-                        {courses.map((course) => {
-                            const hasProgress = course.progress !== null && course.progress !== undefined
-                                && Number.isFinite(Number(course.progress));
-                            const progress = hasProgress ? Math.min(100, Math.max(0, Number(course.progress))) : null;
-
-                            return (
-                                <article className="student-course-card" key={course.enrollmentId || course.id}>
-                                    <CourseThumbnail course={course} className="student-course-art" />
-                                    <div className="student-course-body">
-                                        <div className="student-course-meta">
-                                            <span style={{color: 'white'}}>{course.category?.name || 'SkillUp Campus'}</span>
-                                            <span>{getCourseLevelLabel(course)}</span>
+                        {!isLoading && !error && featuredCourse && (
+                            <>
+                                <section className="student-featured-course" aria-label="Tu curso destacado">
+                                    <div className="student-featured-art">
+                                        <CourseThumbnail course={featuredCourse} />
+                                    </div>
+                                    <div className="student-featured-content">
+                                        <span className={`dashboard-course-status ${featuredStatus.className}`}>
+                                            {featuredStatus.label}
+                                        </span>
+                                        <h2>{getCourseTitle(featuredCourse)}</h2>
+                                        {featuredModule && (
+                                            <p className="student-featured-module">
+                                                Módulo {featuredModule.position}: {featuredModule.title}
+                                            </p>
+                                        )}
+                                        <p className="student-featured-description">
+                                            {getCourseDescription(featuredCourse)}
+                                        </p>
+                                        <div className="student-featured-meta">
+                                            <span><strong>Nivel</strong>{getCourseLevelLabel(featuredCourse)}</span>
+                                            <span><strong>Duración</strong>{getCourseDurationLabel(featuredCourse, formatDuration)}</span>
+                                            <span><strong>Lecciones</strong>{featuredCourse.totalLessons || 'En preparación'}</span>
                                         </div>
-                                        <h3>{getCourseTitle(course)}</h3>
-                                        <p className="student-course-description">{getCourseDescription(course)}</p>
-                                        <div className="student-course-date">Inscripto el {formatEnrollmentDate(course.enrolledAt)}</div>
-
-                                        <div className="student-progress-block">
-                                            <div className="student-progress-heading">
+                                        <div className="student-featured-progress">
+                                            <div className="student-featured-progress-heading">
                                                 <span>Tu progreso</span>
-                                                <strong>{hasProgress ? `${progress}%` : 'Aún no disponible'}</strong>
+                                                <strong>{featuredProgress === null ? 'Aún no disponible' : formatProgress(featuredProgress)}</strong>
                                             </div>
-                                            {hasProgress ? (
-                                                <div
-                                                    className="student-progress-track"
-                                                    role="progressbar"
-                                                    aria-label={`Progreso de ${getCourseTitle(course)}`}
-                                                    aria-valuemin={0}
-                                                    aria-valuemax={100}
-                                                    aria-valuenow={progress}
-                                                >
-                                                    <span style={{ width: `${progress}%` }} />
+                                            {featuredProgress !== null ? (
+                                                <div className="student-progress-track" role="progressbar" aria-label={`Progreso de ${getCourseTitle(featuredCourse)}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={featuredProgress}>
+                                                    <span style={{ width: `${featuredProgress}%` }} />
                                                 </div>
                                             ) : (
-                                                <p className="student-progress-note">
-                                                    El progreso estará disponible cuando este curso tenga módulos y lecciones.
-                                                    Por ahora, esto quedó así, ya se cambiará, el alumno solo puede inscribirse si el curso ya está completo, con módulos y temas.
-                                                </p>
+                                                <p>El progreso se habilitará cuando el curso tenga lecciones disponibles.</p>
                                             )}
-                                            {course.totalLessons > 0 && (
-                                                <span className="student-lesson-count">
-                                                    {course.completedLessons} de {course.totalLessons} lecciones completadas
-                                                </span>
+                                            {featuredCourse.totalLessons > 0 && (
+                                                <small>{featuredCourse.completedLessons} de {featuredCourse.totalLessons} lecciones completadas</small>
                                             )}
                                         </div>
-
-                                        <div className="student-course-actions">
-                                            <Link className="button button-outline" to={`/courses/${course.id}`}>Ver curso</Link>
-                                            <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link>
+                                        <div className="student-featured-actions">
+                                            <Link className="button button-primary" to={`/courses/${featuredCourse.id}/content`}>
+                                                {featuredStatus.action}
+                                            </Link>
+                                            <Link className="text-button" to={`/courses/${featuredCourse.id}`}>Ver detalles</Link>
                                         </div>
                                     </div>
-                                </article>
-                            );
-                        })}
+                                </section>
+
+                                <section className="student-recommendations" aria-labelledby="student-recommendations-title">
+                                    <div className="student-recommendations-heading">
+                                        <div>
+                                            <span className="eyebrow">SEGUÍ DESCUBRIENDO</span>
+                                            <h2 id="student-recommendations-title">Explorá más cursos</h2>
+                                        </div>
+                                        <Link className="button button-outline button-small" to="/courses">Ver catálogo completo</Link>
+                                    </div>
+                                    {recommendedCourses.length > 0 ? (
+                                        <div className="student-recommendation-grid">
+                                            {recommendedCourses.map((course) => (
+                                                <Link className="student-recommendation-card" to={`/courses/${course.id}`} key={course.id}>
+                                                    <CourseThumbnail course={course} className="student-recommendation-art" />
+                                                    <div>
+                                                        <h3>{getCourseTitle(course)}</h3>
+                                                        <span>{getCourseDurationLabel(course, formatDuration)}</span>
+                                                    </div>
+                                                    <span className="student-recommendation-arrow" aria-hidden="true">↗</span>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <p className="student-recommendations-note">Ya estás explorando todos los cursos disponibles.</p>
+                                    )}
+                                </section>
+
+                                <aside className="student-progress-banner">
+                                    <span className="student-progress-banner-icon" aria-hidden="true">🏆</span>
+                                    <div>
+                                        <h2>¡Seguí avanzando!</h2>
+                                        <p>Cada curso te acerca a tus objetivos.</p>
+                                    </div>
+                                    <a className="button button-outline" href="#mis-cursos">Ver mi progreso</a>
+                                </aside>
+
+                                <section className="student-all-courses" id="mis-cursos" aria-labelledby="student-all-courses-title">
+                                    <div className="student-recommendations-heading">
+                                        <div>
+                                            <span className="eyebrow">TU RECORRIDO</span>
+                                            <h2 id="student-all-courses-title">Mis cursos ({summary?.totalCourses ?? courses.length})</h2>
+                                        </div>
+                                    </div>
+                                    <div className="student-all-courses-list">
+                                        {courses.map((course) => {
+                                            const courseStatus = getCourseStatus(course);
+                                            const hasProgress = course.progress !== null && course.progress !== undefined && Number.isFinite(Number(course.progress));
+                                            const progress = hasProgress ? Math.min(100, Math.max(0, Number(course.progress))) : null;
+                                            return (
+                                                <article className="student-all-course-row" key={course.enrollmentId || course.id}>
+                                                    <CourseThumbnail course={course} className="student-all-course-art" />
+                                                    <div className="student-all-course-copy">
+                                                        <span className={`dashboard-course-status ${courseStatus.className}`}>{courseStatus.label}</span>
+                                                        <h3>{getCourseTitle(course)}</h3>
+                                                        <p>{getCourseLevelLabel(course)} · {getCourseDurationLabel(course, formatDuration)}</p>
+                                                        {progress !== null && <div className="student-all-course-progress"><span style={{ width: `${progress}%` }} /></div>}
+                                                    </div>
+                                                    <Link className="button button-outline button-small" to={`/courses/${course.id}/content`}>Abrir curso</Link>
+                                                </article>
+                                            );
+                                        })}
+                                    </div>
+                                </section>
+                            </>
+                        )}
+                    </>
+                )}
+
+                {isLoading && (
+                    <div className="student-dashboard-loading-v2" aria-live="polite">
+                        <LoadingSpinner label="Cargando tu aprendizaje" size="medium" />
+                        <div>
+                            <strong>Estamos preparando tu espacio.</strong>
+                            <span>Buscamos tus cursos y tu progreso.</span>
+                        </div>
                     </div>
-                </>
-            )}
+                )}
+            </div>
         </section>
     );
 }

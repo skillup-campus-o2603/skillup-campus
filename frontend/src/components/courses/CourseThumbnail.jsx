@@ -49,7 +49,8 @@ export default function CourseThumbnail({ course, className = '' }) {
 
     return (
         <div className={`course-thumbnail ${cover.variant} ${className}`.trim()} aria-hidden="true">
-            <span className="course-thumbnail-kicker">SKILLUP CAMPUS</span>
+            <span className="course-thumbnail-kicker">{course?.category?.name}</span>
+            <span className="course-thumbnail-title">{course?.category?.name}</span>
             <img src={cover.image} alt="" loading="lazy" />
         </div>
     );

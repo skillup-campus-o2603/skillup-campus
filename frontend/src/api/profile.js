@@ -15,3 +15,13 @@ export async function updateProfileRequest(formData, token) {
     });
     return response?.data || null;
 }
+
+/** Cambia la contraseña usando el endpoint de perfil con JSON. */
+export async function changePasswordRequest({ currentPassword, newPassword }, token) {
+    const response = await apiRequest('/api/profile', {
+        method: 'PUT',
+        body: { currentPassword, newPassword },
+        token,
+    });
+    return response?.data || null;
+}

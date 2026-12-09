@@ -11,7 +11,7 @@ if (import.meta.env.DEV) {
     const originalFetch = window.fetch;
 
     window.fetch = async (...args) => {
-        await new Promise((resolve) => setTimeout(resolve, 3000));
+        // await new Promise((resolve) => setTimeout(resolve, 3000));
         return originalFetch(...args);
     };
 }

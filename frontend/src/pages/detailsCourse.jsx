@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getCourseById } from '../api/courses.js';
 import { createEnrollment, getMyEnrollments } from '../api/enrollments.js';
@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
+import AccountChoiceModal from '../components/feedback/AccountChoiceModal.jsx';
 import { getCourseDescription, getCourseDurationLabel, getCourseLevelLabel, getCourseTitle } from '../content/marketingCopy.js';
 import { getFriendlyApiMessage, marketingMessages } from '../utils/apiMessages.js';
 
@@ -30,7 +31,9 @@ export default function DetailsCourse() {
     const [isEnrolling, setIsEnrolling] = useState(false);
     const [enrollmentFeedback, setEnrollmentFeedback] = useState(null);
     const [enrollmentCheckMessage, setEnrollmentCheckMessage] = useState('');
+    const [showAccountModal, setShowAccountModal] = useState(false);
     const isStudent = isAuthenticated && user?.role === 'Student';
+    const closeAccountModal = useCallback(() => setShowAccountModal(false), []);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -126,7 +129,7 @@ export default function DetailsCourse() {
     return (
         <section className="container page-section course-detail-page">
             <Link className="back-link" to="/courses">← Volver al catálogo</Link>
-            <div className="course-detail-card">
+            <div className="course-detail-card course-detail-card-v2">
                 <div className="course-detail-visual"><CourseThumbnail course={course} /></div>
                 <div className="course-detail-content">
                     <span className="eyebrow">{course.category?.name || 'CURSO SKILLUP'}</span>
@@ -148,16 +151,13 @@ export default function DetailsCourse() {
                         {enrollmentCheckMessage && <FeedbackMessage type="info">{enrollmentCheckMessage}</FeedbackMessage>}
 
                         {!isAuthenticated && (
-                            <>
-                                {/* <p className="course-enrollment-note">Iniciá sesión con tu cuenta de estudiante para inscribirte en este curso.</p> */}
-                                <Link
-                                    className="button button-primary"
-                                    to="/register"
-                                    state={{ from: { pathname: `/courses/${course.id}` } }}
-                                >
-                                    Inscribirme gratis
-                                </Link>
-                            </>
+                            <button
+                                className="button button-primary course-enroll-guest-button"
+                                type="button"
+                                onClick={() => setShowAccountModal(true)}
+                            >
+                                {Number(course.price) === 0 ? 'Inscribirme gratis' : 'Inscribirme'}
+                            </button>
                         )}
 
                         {isStudent && enrollmentStatus === 'checking' && (
@@ -196,6 +196,12 @@ export default function DetailsCourse() {
                     </div>
                 </div>
             </div>
+            {showAccountModal && (
+                <AccountChoiceModal
+                    coursePath={`/courses/${course.id}`}
+                    onClose={closeAccountModal}
+                />
+            )}
         </section>
     );
 }

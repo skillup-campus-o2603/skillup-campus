@@ -39,6 +39,9 @@ npm run preview
 | Inscribirse a un curso | `POST /api/enrollments` | Sí, rol `Student` |
 | Consultar mis inscripciones | `GET /api/enrollments/me` | Sí, rol `Student` |
 | Consultar dashboard del estudiante | `GET /api/dashboard` | Sí, rol `Student` |
+| Consultar perfil propio | `GET /api/profile` | Sí, cualquier rol autenticado |
+| Actualizar datos/foto del perfil | `PUT /api/profile` (`multipart/form-data`) | Sí, cualquier rol autenticado |
+| Cambiar contraseña | `PUT /api/profile` (JSON con `currentPassword` y `newPassword`) | Sí, cualquier rol autenticado |
 | Crear curso | `POST /api/courses` | Sí, rol `Administrator` |
 | Editar curso | `PUT /api/courses/:id` | Sí, rol `Administrator` |
 | Eliminar curso | `DELETE /api/courses/:id` | Sí, rol `Administrator` |
@@ -55,7 +58,8 @@ El login guarda el JWT y los datos básicos del usuario en `localStorage`, respe
 | `/lostPassword` | Información de estado; no hay endpoint de recuperación de contraseña |
 | `/courses` | Catálogo público consultado desde la API |
 | `/courses/:id` | Detalle público del curso; permite inscribirse a estudiantes autenticados |
-| `/dashboard` | Panel del estudiante con inscripciones, métricas y progreso; requiere rol `Student` |
+| `/dashboard` | Panel del estudiante con inscripciones, módulos, métricas y progreso; requiere rol `Student` |
+| `/profile` | Consulta y edición de datos personales, foto y contraseña; requiere sesión |
 | `/controlPanelAdmin` | Administración de cursos; requiere rol `Administrator` |
 | `/createCourse` | Alta de curso; requiere rol `Administrator` |
 | `/editCourse/:id` | Edición de curso; requiere rol `Administrator` |
@@ -177,4 +181,21 @@ El panel docente utiliza el catálogo público como punto de entrada porque la A
 | `/courses/:courseId/content` | Administrator, Teacher asignado, Student inscripto |
 | `/controlPanel` | Teacher |
 
-Los estilos de estas vistas se agregaron exclusivamente a `src/styles/skillup-styles.css`; no se incorporó otra hoja de estilos activa.
+## Perfil, seguridad y recorrido de inscripción
+
+- `/profile` permite editar los datos personales y la imagen mediante `GET /api/profile` y `PUT /api/profile` con `multipart/form-data`.
+- El cambio de contraseña utiliza el mismo `PUT /api/profile`, pero envía JSON con `currentPassword` y `newPassword`. El frontend valida una longitud mínima de 8 caracteres y confirma que ambos campos nuevos coincidan. El mensaje HTTP 401 por contraseña actual incorrecta no invalida la sesión; otros 401 autenticados sí activan el cierre de la sesión rechazada.
+- En el detalle de curso, los visitantes que presionan «Inscribirme gratis» ven el modal «¿Ya tenés cuenta o querés crear una?». Los enlaces de Login y Registro conservan el curso de origen para regresar a ese detalle después de autenticarse.
+- El Navbar de estudiantes incluye buscador de cursos, Mi aprendizaje, Cursos y un menú de perfil con Mi perfil, Soporte, Contacto y Cerrar sesión.
+- El buscador del Navbar envía `?search=` a `/courses`; el catálogo filtra por título, descripción, nivel y categoría.
+
+## Dashboard y prototipo de Valentina
+
+- `/dashboard` conserva el Empty State cuando no existen inscripciones y usa la ilustración local entregada por Diseño.
+- Cuando hay cursos, combina `GET /api/enrollments/me` y `GET /api/dashboard`; obtiene también el primer módulo del curso destacado mediante `GET /api/courses/:courseId/modules` para mostrar contenido real junto al estado y progreso.
+- El progreso se muestra solamente cuando la API devuelve un porcentaje. Si el curso todavía no tiene lecciones, el frontend indica que el progreso aún no está disponible.
+- No se inventan cantidad de sesiones, disponibilidad de tutoría, testimonios reales, progreso ni certificados. Esos datos requieren contenido o endpoints adicionales.
+
+## Estilos activos
+
+Todo el CSS nuevo y existente que utiliza la aplicación permanece en `src/styles/skillup-styles.css`. No crear ni importar hojas CSS alternativas: ese archivo es la única hoja activa desde `src/main.jsx`.

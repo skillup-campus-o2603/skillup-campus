@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { getProfileRequest, updateProfileRequest } from '../api/profile.js';
+import { changePasswordRequest, getProfileRequest, updateProfileRequest } from '../api/profile.js';
 import { resolveApiUrl } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
@@ -52,6 +52,14 @@ export default function Profile() {
     const [removeCurrentImage, setRemoveCurrentImage] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
+    const [passwordForm, setPasswordForm] = useState({
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: '',
+    });
+    const [isChangingPassword, setIsChangingPassword] = useState(false);
+    const [passwordError, setPasswordError] = useState('');
+    const [passwordSuccess, setPasswordSuccess] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
 
@@ -95,6 +103,48 @@ export default function Profile() {
         setForm((current) => ({ ...current, [name]: value }));
         setErrorMessage('');
         setSuccessMessage('');
+    }
+
+    function handlePasswordFieldChange(event) {
+        const { name, value } = event.target;
+        setPasswordForm((current) => ({ ...current, [name]: value }));
+        setPasswordError('');
+        setPasswordSuccess('');
+    }
+
+    async function handlePasswordSubmit(event) {
+        event.preventDefault();
+        if (isChangingPassword) return;
+
+        setPasswordError('');
+        setPasswordSuccess('');
+
+        const { currentPassword, newPassword, confirmPassword } = passwordForm;
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            setPasswordError('Completá tu contraseña actual y los dos campos de la nueva contraseña.');
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            setPasswordError('Tu contraseña necesita al menos 8 caracteres. ¡Probá con una un poco más larga!');
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            setPasswordError('Las nuevas contraseñas no coinciden. Revisá ambos campos.');
+            return;
+        }
+
+        setIsChangingPassword(true);
+        try {
+            await changePasswordRequest({ currentPassword, newPassword }, token);
+            setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+            setPasswordSuccess('¡Contraseña actualizada! La próxima vez que ingreses, usá tu nueva contraseña.');
+        } catch (requestError) {
+            setPasswordError(getFriendlyApiMessage(requestError, 'profilePassword'));
+        } finally {
+            setIsChangingPassword(false);
+        }
     }
 
     function handleImageSelection(event) {
@@ -259,141 +309,221 @@ export default function Profile() {
                     </div>
                 </aside>
 
-                <form className="profile-form-card" onSubmit={handleSubmit}>
-                    <div className="profile-form-heading">
-                        <div>
-                            <h2>Información personal</h2>
-                            <p>Los campos marcados con * son obligatorios.</p>
+                <div className="profile-main-column">
+                    <form className="profile-form-card" onSubmit={handleSubmit}>
+                        <div className="profile-form-heading">
+                            <div>
+                                <h2>Información personal</h2>
+                                <p>Los campos marcados con * son obligatorios.</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div className="profile-form-grid">
-                        <div className="profile-field">
-                            <label htmlFor="profile-name">Nombre *</label>
-                            <input
-                                id="profile-name"
-                                name="name"
-                                type="text"
-                                value={form.name}
-                                onChange={handleFieldChange}
-                                minLength={2}
-                                maxLength={100}
-                                pattern="^[a-zA-ZÀ-ÿ\u00f1\u00d1'\s]+$"
-                                title="Solo se permiten letras y espacios." //creo también permite el apóstrofe (para o'connor por ej.) y la ñ. REVISAR
-                                autoComplete="given-name"
-                                required
-                                disabled={isSaving}
-                            />
+                        <div className="profile-form-grid">
+                            <div className="profile-field">
+                                <label htmlFor="profile-name">Nombre *</label>
+                                <input
+                                    id="profile-name"
+                                    name="name"
+                                    type="text"
+                                    value={form.name}
+                                    onChange={handleFieldChange}
+                                    minLength={2}
+                                    maxLength={100}
+                                    pattern="^[a-zA-ZÀ-ÿ\u00f1\u00d1'\s]+$"
+                                    title="Solo se permiten letras y espacios." //creo también permite el apóstrofe (para o'connor por ej.) y la ñ. REVISAR
+                                    autoComplete="given-name"
+                                    required
+                                    disabled={isSaving}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-surname">Apellido *</label>
+                                <input
+                                    id="profile-surname"
+                                    name="surname"
+                                    type="text"
+                                    value={form.surname}
+                                    onChange={handleFieldChange}
+                                    minLength={2}
+                                    maxLength={100}
+                                    pattern="^[a-zA-ZÀ-ÿ\u00f1\u00d1'\s]+$"
+                                    title="Solo se permiten letras y espacios." //creo también permite el apóstrofe (para o'connor por ej.) y la ñ. REVISAR
+                                    autoComplete="family-name"
+                                    required
+                                    disabled={isSaving}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-username">Nombre de usuario *</label>
+                                <input
+                                    id="profile-username"
+                                    name="username"
+                                    type="text"
+                                    value={form.username}
+                                    onChange={handleFieldChange}
+                                    minLength={3}
+                                    maxLength={100}
+                                    pattern="[a-zA-Z0-9._-]+"
+                                    title="Sin espacios. Solo letras, números, puntos, guiones y guiones bajos."
+                                    autoComplete="username"
+                                    required
+                                    disabled={isSaving}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-email">Correo electrónico *</label>
+                                <input
+                                    id="profile-email"
+                                    name="email"
+                                    type="email"
+                                    value={form.email}
+                                    onChange={handleFieldChange}
+                                    minLength={3}
+                                    maxLength={100}
+                                    pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+                                    title="Ingresa un correo válido (ej. usuario@dominio.com)."
+                                    autoComplete="email"
+                                    required
+                                    disabled={isSaving}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-country">País *</label>
+                                <input
+                                    id="profile-country"
+                                    name="country"
+                                    type="text"
+                                    value={form.country}
+                                    onChange={handleFieldChange}
+                                    minLength={2}
+                                    maxLength={50}
+                                    pattern="^[a-zA-ZÀ-ÿ\u00f1\u00d1'\s]+$"
+                                    title="Solo se permiten letras y espacios."
+                                    autoComplete="country-name"
+                                    required
+                                    disabled={isSaving}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-telephone">Teléfono</label>
+                                <input
+                                    id="profile-telephone"
+                                    name="telephone"
+                                    type="tel"
+                                    value={form.telephone}
+                                    onChange={handleFieldChange}
+                                    minLength={3}
+                                    maxLength={25}
+                                    pattern="^\+?[0-9\s\-()]{7,25}$"
+                                    title="Ingresa un teléfono válido. Solo números, espacios, guiones, paréntesis o el signo + al inicio."
+                                    autoComplete="tel"
+                                    disabled={isSaving}
+                                />
+                            </div>
+                            <div className="profile-field profile-field-full">
+                                <label htmlFor="profile-address">Dirección</label>
+                                <input
+                                    id="profile-address"
+                                    name="address"
+                                    type="text"
+                                    value={form.address}
+                                    onChange={handleFieldChange}
+                                    minLength={3}
+                                    maxLength={100}
+                                    pattern="^[a-zA-Z0-9À-ÿ\u00f1\u00d1\s.,#°º\-]+$"
+                                    title="Solo letras, números, espacios y símbolos como # ° - , ."
+                                    autoComplete="street-address"
+                                    disabled={isSaving} />
+                            </div>
                         </div>
-                        <div className="profile-field">
-                            <label htmlFor="profile-surname">Apellido *</label>
-                            <input
-                                id="profile-surname"
-                                name="surname"
-                                type="text"
-                                value={form.surname}
-                                onChange={handleFieldChange}
-                                minLength={2}
-                                maxLength={100}
-                                pattern="^[a-zA-ZÀ-ÿ\u00f1\u00d1'\s]+$"
-                                title="Solo se permiten letras y espacios." //creo también permite el apóstrofe (para o'connor por ej.) y la ñ. REVISAR
-                                autoComplete="family-name"
-                                required
-                                disabled={isSaving}
-                            />
-                        </div>
-                        <div className="profile-field">
-                            <label htmlFor="profile-username">Nombre de usuario *</label>
-                            <input
-                                id="profile-username"
-                                name="username"
-                                type="text"
-                                value={form.username}
-                                onChange={handleFieldChange}
-                                minLength={3}
-                                maxLength={100}
-                                pattern="[a-zA-Z0-9._-]+"
-                                title="Sin espacios. Solo letras, números, puntos, guiones y guiones bajos."
-                                autoComplete="username"
-                                required
-                                disabled={isSaving}
-                            />
-                        </div>
-                        <div className="profile-field">
-                            <label htmlFor="profile-email">Correo electrónico *</label>
-                            <input
-                                id="profile-email"
-                                name="email"
-                                type="email"
-                                value={form.email}
-                                onChange={handleFieldChange}
-                                minLength={3}
-                                maxLength={100}
-                                pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
-                                title="Ingresa un correo válido (ej. usuario@dominio.com)."
-                                autoComplete="email"
-                                required
-                                disabled={isSaving}
-                            />
-                        </div>
-                        <div className="profile-field">
-                            <label htmlFor="profile-country">País *</label>
-                            <input
-                                id="profile-country"
-                                name="country"
-                                type="text"
-                                value={form.country}
-                                onChange={handleFieldChange}
-                                minLength={2}
-                                maxLength={50}
-                                pattern="^[a-zA-ZÀ-ÿ\u00f1\u00d1'\s]+$"
-                                title="Solo se permiten letras y espacios."
-                                autoComplete="country-name"
-                                required
-                                disabled={isSaving}
-                            />
-                        </div>
-                        <div className="profile-field">
-                            <label htmlFor="profile-telephone">Teléfono</label>
-                            <input
-                                id="profile-telephone"
-                                name="telephone"
-                                type="tel"
-                                value={form.telephone}
-                                onChange={handleFieldChange}
-                                minLength={3}
-                                maxLength={25}
-                                pattern="^\+?[0-9\s\-()]{7,25}$"
-                                title="Ingresa un teléfono válido. Solo números, espacios, guiones, paréntesis o el signo + al inicio."
-                                autoComplete="tel"
-                                disabled={isSaving}
-                            />
-                        </div>
-                        <div className="profile-field profile-field-full">
-                            <label htmlFor="profile-address">Dirección</label>
-                            <input
-                                id="profile-address"
-                                name="address"
-                                type="text"
-                                value={form.address}
-                                onChange={handleFieldChange}
-                                minLength={3}
-                                maxLength={100}
-                                pattern="^[a-zA-Z0-9À-ÿ\u00f1\u00d1\s.,#°º\-]+$"
-                                title="Solo letras, números, espacios y símbolos como # ° - , ."
-                                autoComplete="street-address"
-                                disabled={isSaving} />
-                        </div>
-                    </div>
 
-                    <p className="profile-form-note">Por seguridad, tu rol y contraseña no se pueden modificar desde esta pantalla.</p>
-                    <div className="profile-form-actions">
-                        <Link className="button button-outline" to="/">Cancelar</Link>
-                        <button className="button button-primary" type="submit" disabled={isSaving}>
-                            {isSaving ? <><LoadingSpinner label="Guardando perfil" /> Guardando…</> : 'Guardar cambios'}
-                        </button>
-                    </div>
-                </form>
+                        <p className="profile-form-note">Por seguridad, tu rol no se puede modificar desde esta pantalla. Podés actualizar tu contraseña en la sección Seguridad.</p>
+                        <div className="profile-form-actions">
+                            <Link className="button button-outline" to="/">Cancelar</Link>
+                            <button className="button button-primary" type="submit" disabled={isSaving}>
+                                {isSaving ? <><LoadingSpinner label="Guardando perfil" /> Guardando…</> : 'Guardar cambios'}
+                            </button>
+                        </div>
+                    </form>
+                    <form className="profile-password-card" onSubmit={handlePasswordSubmit}>
+                        <div className="profile-form-heading">
+                            <div>
+                                <span className="eyebrow">SEGURIDAD</span>
+                                <h2>Cambiar contraseña</h2>
+                                <p>Actualizá tu contraseña para mantener tu cuenta protegida.</p>
+                            </div>
+                        </div>
+
+                        {passwordError && (
+                            <FeedbackMessage type="error" title="No pudimos cambiar tu contraseña">
+                                {passwordError}
+                            </FeedbackMessage>
+                        )}
+                        {passwordSuccess && (
+                            <FeedbackMessage type="success" title="¡Todo listo!">
+                                {passwordSuccess}
+                            </FeedbackMessage>
+                        )}
+
+                        <div className="profile-password-grid">
+                            <div className="profile-field profile-field-full">
+                                <label htmlFor="profile-current-password">Contraseña actual *</label>
+                                <input
+                                    id="profile-current-password"
+                                    name="currentPassword"
+                                    type="password"
+                                    value={passwordForm.currentPassword}
+                                    onChange={handlePasswordFieldChange}
+                                    autoComplete="current-password"
+                                    maxLength={255}
+                                    required
+                                    disabled={isChangingPassword}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-new-password">Nueva contraseña *</label>
+                                <input
+                                    id="profile-new-password"
+                                    name="newPassword"
+                                    type="password"
+                                    value={passwordForm.newPassword}
+                                    onChange={handlePasswordFieldChange}
+                                    autoComplete="new-password"
+                                    minLength={8}
+                                    maxLength={255}
+                                    required
+                                    disabled={isChangingPassword}
+                                />
+                            </div>
+                            <div className="profile-field">
+                                <label htmlFor="profile-confirm-password">Repetir nueva contraseña *</label>
+                                <input
+                                    id="profile-confirm-password"
+                                    name="confirmPassword"
+                                    type="password"
+                                    value={passwordForm.confirmPassword}
+                                    onChange={handlePasswordFieldChange}
+                                    autoComplete="new-password"
+                                    minLength={8}
+                                    maxLength={255}
+                                    required
+                                    disabled={isChangingPassword}
+                                />
+                            </div>
+                        </div>
+
+                        <p className="profile-form-note">Usá al menos 8 caracteres. No compartas tu contraseña con otras personas.</p>
+                        <div className="profile-form-actions">
+                            <button
+                                className="button button-primary"
+                                type="submit"
+                                disabled={isChangingPassword}
+                            >
+                                {isChangingPassword ? <><LoadingSpinner label="Actualizando contraseña" /> Actualizando…</> : 'Actualizar contraseña'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </section>
     );

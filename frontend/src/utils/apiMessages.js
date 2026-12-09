@@ -55,6 +55,19 @@ export function getFriendlyApiMessage(error, context = 'general') {
         }
     }
 
+    if (context === 'profilePassword') {
+        if (status === 400) {
+            if (rawMessage.includes('al menos 8') || rawMessage.includes('8 caracteres')) {
+                return marketingMessages.shortPassword;
+            }
+            return 'Completá tu contraseña actual y elegí una nueva de al menos 8 caracteres.';
+        }
+        if (status === 401 && rawMessage.includes('contraseña actual')) {
+            return 'La contraseña actual no coincide. Revisá que esté bien escrita e intentá nuevamente.';
+        }
+        if (status === 404) return 'No encontramos tu perfil. Cerrá sesión y volvé a ingresar.';
+    }
+
     if (context === 'profile') {
         if (status === 400) {
             if (rawMessage.includes('2 mb') || rawMessage.includes('superar los 2')) {

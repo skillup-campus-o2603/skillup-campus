@@ -32,6 +32,24 @@ export default function Footer() {
                 <div className="footer-column footer-contact-column">
                     <h2>Contacto y comunidad</h2>
                     <p>Conectate con nuestra comunidad y enterate de todas las novedades y eventos.</p>
+
+                    <div className="footer-contact-details">
+                        <div className="footer-contact-item">
+                            <strong>Dirección:</strong>
+                            <p>Av. Santa Fe 3240, Piso 4, Oficina B</p>
+                        </div>
+
+                        <div className="footer-contact-item">
+                            <strong>Teléfono:</strong>
+                            <p>+54 11 5555-0194</p>
+                        </div>
+
+                        <div className="footer-contact-item">
+                            <strong>Email:</strong>
+                            <p>skillup@ejemplo.com.ar</p>
+                        </div>
+                    </div>
+
                     <div className="footer-socials-wrap">
                         <span className="footer-socials-title">Canales Oficiales</span>
                         <div className="footer-socials-list">
@@ -44,10 +62,6 @@ export default function Footer() {
                             <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SkillUp Campus">
                                 <img src="/src/assets/icons/socials/github.svg" alt="GitHub" />
                             </a>
-                        </div>
-                        <div className="footer-contact-info">
-                            <p>Teléfono de ejemplo, adaptarse a lo de diseño</p>
-                            <p>Ubicación de ejemplo, adaptarse a lo de diseño</p>
                         </div>
                     </div>
                 </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { registerRequest } from '../api/auth.js';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
@@ -12,6 +12,7 @@ export default function Register() {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -69,7 +70,13 @@ export default function Register() {
         setIsSubmitting(true);
         try {
             await registerRequest(userData);
-            navigate('/login', { replace: true, state: { registered: true } });
+            navigate('/login', {
+                replace: true,
+                state: {
+                    registered: true,
+                    from: location.state?.from,
+                },
+            });
         } catch (requestError) {
             setError(getFriendlyApiMessage(requestError, 'register'));
         } finally {

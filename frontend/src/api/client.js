@@ -62,9 +62,15 @@ export async function apiRequest(path, { method = 'GET', body, token, headers = 
         payload = text ? { message: text } : null;
     }
 
-    // Si una operación autenticada recibe 401, el JWT ya no es válido
-    // para el servidor. AuthProvider escucha este evento y elimina esa sesión.
-    if (token && response.status === 401 && typeof window !== 'undefined') {
+    // Un 401 normalmente invalida el JWT y AuthProvider debe cerrar esa sesión.
+    // Excepción: al cambiar la contraseña, el backend también responde 401 cuando
+    // la contraseña actual es incorrecta. En ese caso la sesión sigue siendo válida.
+    const isWrongCurrentPassword =
+        path.split('?')[0] === '/api/profile'
+        && String(method).toUpperCase() === 'PUT'
+        && /la contraseña actual es incorrecta/i.test(String(payload?.message || ''));
+    
+    if (token && response.status === 401 && !isWrongCurrentPassword && typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('skillup:session-expired', { detail: { token } }));
     }
 
