@@ -1406,13 +1406,15 @@ Obtiene las lecciones de un módulo, ordenadas por posición.
   "success": true,
   "data": [
     {
-      "id": 1,
+      "id": 4,
       "module_id": 3,
-      "title": "¿Qué es Python?",
-      "content": "Python es un lenguaje de programación interpretado, de alto nivel y de propósito general.",
+      "title": "Instalación y ejecución",
+      "content": "Descarga Python desde su sitio oficial, crea un archivo con extensión .py y ejecútalo desde la terminal (python archivo.py)",
       "media_url": null,
-      "duration_minutes": 15,
-      "position": 1
+      "duration_minutes": 30,
+      "position": 2,
+      "completed": true,
+      "completed_at": "2026-12-09T00:02:17.045Z"
     }
   ]
 }
@@ -1420,7 +1422,61 @@ Obtiene las lecciones de un módulo, ordenadas por posición.
 
 Si el módulo no tiene lecciones, `data` es `[]`.
 
+Información de progreso para estudiantes:
+- completed: indica si el estudiante autenticado completó la lección. Es un booleano.
+- completed_at: fecha y hora en que se completó la lección, en formato ISO 8601. Es null cuando todavía está pendiente.
+- Si la lección no tiene un registro de progreso, completed devuelve false y completed_at devuelve null.
+- El progreso corresponde exclusivamente al estudiante autenticado, identificado mediante el JWT.
+- Los administradores y profesores reciben el listado habitual de lecciones, sin los campos de progreso personal.
+
+Nota: la respuesta de ejemplo corresponde a una lección que ya fue completada. Si todavía está pendiente, los dos campos de progreso tendrán los valores indicados anteriormente.
+
 **Errores posibles:** `400` identificador inválido; `401` JWT ausente o inválido; `403` usuario sin permisos para acceder al módulo; `404` módulo inexistente; `500` error interno.
+
+#### POST /api/lessons/:id/complete
+
+Marca una lección como completada por el estudiante autenticado.
+
+**Autenticación:** JWT obligatorio.
+
+**Rol:** `Student`.
+
+**Parámetro:** `id`, identificador numérico positivo de la lección.
+
+**Body:** no requerido.
+
+**Encabezado:**
+
+```http
+Authorization: Bearer <token>
+```
+
+El backend obtiene el identificador del estudiante desde el JWT y verifica que esté inscripto en el curso al que pertenece la lección.
+
+Si la inscripción existe, registra la finalización en `lesson_progress`. Si la lección ya estaba completada, conserva su fecha original y no genera registros duplicados.
+
+**Respuesta — 200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Lección completada correctamente.",
+  "data": {
+    "enrollment_id": 4,
+    "lesson_id": 4,
+    "completed": true,
+    "completed_at": "2026-12-09T00:02:17.045Z"
+  }
+}
+```
+
+**Errores posibles:**
+
+- `400 Bad Request`: identificador de lección inválido.
+- `401 Unauthorized`: JWT ausente, inválido o expirado.
+- `403 Forbidden`: el usuario no tiene rol Student o no está inscripto en el curso.
+- `404 Not Found`: lección inexistente.
+- `500 Internal Server Error`: error interno al registrar el progreso.
 
 #### POST /api/modules/:moduleId/lessons
 
@@ -1568,6 +1624,7 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | GET    | `/api/profile`                      | Administrator, Teacher, Student                    | Consultar mi perfil                            |
 | PUT | `/api/profile` | Administrator, Teacher, Student | Actualizar datos personales, imagen o contraseña |
 | GET    | `/uploads/profile-images/:filename` | Público Visualizar una imagen de perfil            |
+| POST	| `/api/lessons/:id/complete` |	Student	Marcar una lección como completada |
 
 ### Consideraciones de integración
 
@@ -1599,6 +1656,10 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - El backend devuelve profile_image_url como ruta relativa. El frontend debe combinarla con la URL base del backend para mostrar la imagen.
 - Si profile_image_url es null, el frontend debe mostrar una imagen predeterminada.
 - El usuario no puede modificar su rol ni acceder al perfil de otro usuario mediante estos endpoints.
+- La vista startCourse debe consultar /api/modules/:moduleId/lessons para obtener las lecciones y el estado de progreso del estudiante.
+- El campo completed permite identificar las lecciones pendientes y completadas.
+- Para completar una lección, el frontend debe enviar POST /api/lessons/:id/complete con el JWT del estudiante. No necesita enviar user_id ni un body.
+- Después de completar una lección, el frontend puede volver a consultar el listado de lecciones y /api/dashboard para actualizar el estado y el porcentaje de progreso.
 
 ---
 
@@ -1641,6 +1702,7 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | GET `/api/profile`                      | Implementado y probado |
 | PUT `/api/profile`                      | Implementado y probado |
 | GET `/uploads/profile-images/:filename` | Implementado y probado |
+| POST `/api/lessons/:id/complete` |	Implementado y probado |
 
 ### Pruebas realizadas con Postman
 
@@ -1714,6 +1776,13 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Acceso a la imagen mediante su URL pública.
 - Cambio de contraseña con contraseña actual válida: 200 OK.
 - Inicio de sesión con la nueva contraseña después del cambio: 200 OK.
+- Completar una lección con un estudiante inscripto: `200 OK`.
+- Repetir la solicitud de finalización: `200 OK`, conservando la fecha original y sin duplicar registros.
+- Intentar completar una lección sin estar inscripto en el curso: `403 Forbidden`.
+- Intentar completar una lección inexistente: `404 Not Found`.
+- Consultar las lecciones de un módulo como estudiante: `200 OK`, incluyendo `completed` y `completed_at`.
+- Consultar el dashboard después de completar una lección: progreso actualizado correctamente.
+
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.
 
@@ -1727,6 +1796,5 @@ Esta sección separa las funcionalidades que todavía no se implementaron de los
 
 - **Panel del profesor:** consulta de cursos asignados, estudiantes inscriptos y estadísticas de sus cursos.
 - **Ofertas laborales:** listado y detalle de ofertas, y operaciones administrativas para gestionarlas. Se dejó esta funcionalidad para una etapa posterior.
-- **Progreso académico:** registro y consulta del avance de estudiantes en módulos y lecciones.
 
 Antes de integrar estos módulos, se deben definir sus contratos, permisos, validaciones y pruebas de Postman. No se agregan rutas tentativas para evitar que el frontend consuma endpoints que todavía no existen.

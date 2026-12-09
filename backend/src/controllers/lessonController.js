@@ -2,6 +2,7 @@ const { QueryTypes } = require('sequelize');
 const sequelize = require('../config/database');
 const Lesson = require('../models/Lesson');
 const Module = require('../models/Module');
+const Enrollment = require('../models/Enrollment');
 const {
   canManageCourse,
   canViewCourse
@@ -17,6 +18,7 @@ const getModuleCourse = async (moduleId) => {
 
   return module.course_id;
 };
+
 
 // Listar lecciones de un módulo
 const getLessonsByModule = async (req, res) => {
@@ -48,10 +50,50 @@ const getLessonsByModule = async (req, res) => {
       });
     }
 
-    const lessons = await Lesson.findAll({
-      where: { module_id: moduleId },
-      order: [['position', 'ASC']]
-    });
+    let lessons;
+
+    // Si es estudiante, consultar también su progreso personal
+    if (req.user.role === 'Student') {
+      const enrollment = await Enrollment.findOne({
+        where: {
+          user_id: req.user.id,
+          course_id: courseId
+        }
+      });
+
+      if (!enrollment) {
+        return res.status(403).json({
+          success: false,
+          message: 'No tienes una inscripción activa en este curso.'
+        });
+      }
+
+      lessons = await sequelize.query(
+        `SELECT
+            l.*,
+            COALESCE(lp.completed, FALSE) AS completed,
+            lp.completed_at AS completed_at
+         FROM public.lessons l
+         LEFT JOIN public.lesson_progress lp
+           ON lp.lesson_id = l.id
+           AND lp.enrollment_id = :enrollmentId
+         WHERE l.module_id = :moduleId
+         ORDER BY l.position ASC`,
+        {
+          replacements: {
+            enrollmentId: enrollment.id,
+            moduleId: Number(moduleId)
+          },
+          type: QueryTypes.SELECT
+        }
+      );
+    } else {
+      // Administradores y docentes reciben el listado habitual
+      lessons = await Lesson.findAll({
+        where: { module_id: moduleId },
+        order: [['position', 'ASC']]
+      });
+    }
 
     return res.status(200).json({
       success: true,
@@ -67,6 +109,7 @@ const getLessonsByModule = async (req, res) => {
     });
   }
 };
+
 
 // Crear una lección dentro de un módulo
 const createLesson = async (req, res) => {
@@ -395,9 +438,99 @@ const deleteLesson = async (req, res) => {
   }
 };
 
+// Marcar una lección como completada por el estudiante
+const completeLesson = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const userId = req.user.id;
+
+    // Validar el ID de la lección
+    if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'El ID de la lección no es válido.'
+      });
+    }
+
+    // Buscar la lección
+    const lesson = await Lesson.findByPk(id);
+
+    if (!lesson) {
+      return res.status(404).json({
+        success: false,
+        message: 'Lección no encontrada.'
+      });
+    }
+
+    // Obtener el curso al que pertenece la lección
+    const courseId = await getModuleCourse(lesson.module_id);
+
+    // Buscar la inscripción del estudiante en ese curso
+    const enrollment = await Enrollment.findOne({
+      where: {
+        user_id: userId,
+        course_id: courseId
+      }
+    });
+
+    if (!enrollment) {
+      return res.status(403).json({
+        success: false,
+        message: 'Debes estar inscripto en el curso para completar sus lecciones.'
+      });
+    }
+
+    // Registrar el progreso sin generar duplicados
+    const result = await sequelize.query(
+      `INSERT INTO public.lesson_progress (
+          enrollment_id,
+          lesson_id,
+          completed,
+          completed_at
+       )
+       VALUES (
+          :enrollmentId,
+          :lessonId,
+          TRUE,
+          NOW()
+       )
+       ON CONFLICT (enrollment_id, lesson_id)
+       DO UPDATE SET
+          completed = TRUE,
+          completed_at = COALESCE(
+            lesson_progress.completed_at,
+            EXCLUDED.completed_at
+          )
+       RETURNING enrollment_id, lesson_id, completed, completed_at`,
+      {
+        replacements: {
+          enrollmentId: enrollment.id,
+          lessonId: lesson.id
+        },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: 'Lección completada correctamente.',
+      data: result[0]
+    });
+
+  } catch (error) {
+    console.error('Error al completar la lección:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Error interno al completar la lección.'
+    });
+  }
+};
+
 module.exports = {
   getLessonsByModule,
   createLesson,
   updateLesson,
-  deleteLesson
+  deleteLesson,
+  completeLesson
 };

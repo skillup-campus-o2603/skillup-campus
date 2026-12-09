@@ -4,7 +4,8 @@ const {
   getLessonsByModule,
   createLesson,
   updateLesson,
-  deleteLesson
+  deleteLesson,
+  completeLesson
 } = require('../controllers/lessonController');
 
 const authMiddleware = require('../middlewares/authMiddleware');
@@ -18,6 +19,14 @@ router.get(
   authMiddleware,
   roleMiddleware('Administrator', 'Teacher', 'Student'),
   getLessonsByModule
+);
+
+// Completar una lección: solamente Student
+router.post(
+  '/lessons/:id/complete',
+  authMiddleware,
+  roleMiddleware('Student'),
+  completeLesson
 );
 
 // Crear lección: Administrator y Teacher
