@@ -250,10 +250,18 @@ export default function Dashboard() {
                                         <div className="student-recommendation-grid">
                                             {recommendedCourses.map((course) => (
                                                 <Link className="student-recommendation-card" to={`/courses/${course.id}`} key={course.id}>
-                                                    <CourseThumbnail course={course} className="student-recommendation-art" />
+                                                    <CourseThumbnail
+                                                        course={course}
+                                                        className="student-recommendation-art"
+                                                    />
                                                     <div>
                                                         <h3>{getCourseTitle(course)}</h3>
-                                                        <span>{getCourseDurationLabel(course, formatDuration)}</span>
+                                                        <span
+                                                            className="student-recommendation-meta"
+                                                            style={{ color: "#090e95" }}
+                                                        >
+                                                            {getCourseDurationLabel(course, formatDuration)}
+                                                        </span>
                                                     </div>
                                                     <span className="student-recommendation-arrow" aria-hidden="true">↗</span>
                                                 </Link>
