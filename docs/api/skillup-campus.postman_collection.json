@@ -164,6 +164,300 @@
           ]
         },
         {
+          "name": "Listar cursos - Estudiante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar cursos - Estudiante",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "359"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"167-fhUelYAlqDfTQM+V6kXc7quqY+Q\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 17:51:05 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Cursos obtenidos correctamente\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Python: Fundamentos de Programación\",\n      \"description\": \"Aprendé Python desde cero con ejercicios prácticos, funciones y estructuras de datos.\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Programación\"\n      },\n      \"level\": {\n        \"id\": 1,\n        \"name\": \"Principiante\"\n      },\n      \"durationMinutes\": 1500,\n      \"imageUrl\": null,\n      \"price\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar cursos - Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar cursos - Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "661"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"295-D5SQ5ZbRvPvan5op7vj46xZXadk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 17:52:33 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Cursos obtenidos correctamente\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Python: Fundamentos de Programación\",\n      \"description\": \"Aprendé Python desde cero con ejercicios prácticos, funciones y estructuras de datos.\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Programación\"\n      },\n      \"level\": {\n        \"id\": 1,\n        \"name\": \"Principiante\"\n      },\n      \"durationMinutes\": 1500,\n      \"imageUrl\": null,\n      \"price\": 0\n    },\n    {\n      \"id\": 4,\n      \"title\": \"Python desde Cero: Fundamentos de Programación\",\n      \"description\": \"Aprendé Python desde cero con ejercicios prácticos, funciones y estructuras de datos.\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Programación\"\n      },\n      \"level\": {\n        \"id\": 1,\n        \"name\": \"Principiante\"\n      },\n      \"durationMinutes\": 2500,\n      \"imageUrl\": null,\n      \"price\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar cursos - Profesor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Listar cursos - Profesor",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/courses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "661"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"295-D5SQ5ZbRvPvan5op7vj46xZXadk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 18:00:11 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Cursos obtenidos correctamente\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Python: Fundamentos de Programación\",\n      \"description\": \"Aprendé Python desde cero con ejercicios prácticos, funciones y estructuras de datos.\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Programación\"\n      },\n      \"level\": {\n        \"id\": 1,\n        \"name\": \"Principiante\"\n      },\n      \"durationMinutes\": 1500,\n      \"imageUrl\": null,\n      \"price\": 0\n    },\n    {\n      \"id\": 4,\n      \"title\": \"Python desde Cero: Fundamentos de Programación\",\n      \"description\": \"Aprendé Python desde cero con ejercicios prácticos, funciones y estructuras de datos.\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Programación\"\n      },\n      \"level\": {\n        \"id\": 1,\n        \"name\": \"Principiante\"\n      },\n      \"durationMinutes\": 2500,\n      \"imageUrl\": null,\n      \"price\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
           "name": "Obtener curso por ID",
           "request": {
             "auth": {
@@ -2170,6 +2464,119 @@
               ],
               "cookie": [],
               "body": "{\n    \"success\": false,\n    \"message\": \"Token de autenticación requerido\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Inscripcion - Curso sin modulos y lecciones",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{studentToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"course_id\": 4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/enrollments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "enrollments"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Inscripcion - Curso sin modulos y lecciones",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"course_id\": 4\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "enrollments"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "96"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"60-Ne44qXf6awLAh/4V7IvHZRFWuc0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 10 Dec 2026 17:39:35 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Este curso todavía no tiene contenido disponible para inscribirse\"\n}"
             }
           ]
         },

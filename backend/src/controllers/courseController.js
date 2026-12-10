@@ -20,19 +20,42 @@ const formatCourse = (course) => ({
   price: Number(course.price)
 });
 
+// Determinar si el usuario puede ver todos los cursos,
+// incluso aquellos que todavía no tienen contenido.
+const canViewAllCourses = (req) => {
+  return (
+    req.user?.role === 'Administrator' ||
+    req.user?.role === 'Teacher'
+  );
+};
+
 // GET /api/courses
 const getCourses = async (req, res) => {
   try {
+    const showAllCourses = canViewAllCourses(req);
+
     const courses = await sequelize.query(
       `SELECT
         c.*,
         cat.name AS category_name,
         l.name AS level_name
-       FROM courses c
-       INNER JOIN categories cat ON c.category_id = cat.id
-       INNER JOIN levels l ON c.level_id = l.id
-       ORDER BY c.id ASC`,
-      { type: QueryTypes.SELECT }
+      FROM courses c
+      INNER JOIN categories cat ON c.category_id = cat.id
+      INNER JOIN levels l ON c.level_id = l.id
+      WHERE (
+        :showAllCourses = TRUE
+        OR EXISTS (
+          SELECT 1
+          FROM modules m
+          INNER JOIN lessons le ON le.module_id = m.id
+          WHERE m.course_id = c.id
+        )
+      )
+      ORDER BY c.id ASC`,
+      {
+        replacements: { showAllCourses },
+        type: QueryTypes.SELECT
+      }
     );
 
     return res.status(200).json({
@@ -63,17 +86,28 @@ const getCourseById = async (req, res) => {
       });
     }
 
+    const showAllCourses = canViewAllCourses(req);
+
     const courses = await sequelize.query(
       `SELECT
         c.*,
         cat.name AS category_name,
         l.name AS level_name
-       FROM courses c
-       INNER JOIN categories cat ON c.category_id = cat.id
-       INNER JOIN levels l ON c.level_id = l.id
-       WHERE c.id = :id`,
+      FROM courses c
+      INNER JOIN categories cat ON c.category_id = cat.id
+      INNER JOIN levels l ON c.level_id = l.id
+      WHERE c.id = :id
+      AND (
+        :showAllCourses = TRUE
+        OR EXISTS (
+          SELECT 1
+          FROM modules m
+          INNER JOIN lessons le ON le.module_id = m.id
+          WHERE m.course_id = c.id
+        )
+      )`,
       {
-        replacements: { id },
+        replacements: { id, showAllCourses },
         type: QueryTypes.SELECT
       }
     );
