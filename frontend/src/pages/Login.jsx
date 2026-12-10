@@ -38,12 +38,21 @@ export default function Login() {
         try {
             const user = await signIn({ email, password });
             const requestedPath = location.state?.from?.pathname;
+            const pendingEnrollment = location.state?.pendingEnrollment;
+            const pendingCourseId = Number(pendingEnrollment?.courseId);
             const homeByRole = {
                 Administrator: '/controlPanelAdmin',
                 Teacher: '/controlPanel',
                 Student: '/dashboard',
             };
-            navigate(requestedPath && requestedPath !== '/login' ? requestedPath : homeByRole[user.role] || '/courses', { replace: true });
+            if (user.role === 'Student' && Number.isInteger(pendingCourseId) && pendingCourseId > 0) {
+                navigate('/dashboard', {
+                    replace: true,
+                    state: { pendingEnrollment: { courseId: pendingCourseId } },
+                });
+            } else {
+                navigate(requestedPath && requestedPath !== '/login' ? requestedPath : homeByRole[user.role] || '/courses', { replace: true });
+            }
         } catch (requestError) {
             setError(getFriendlyApiMessage(requestError, 'login'));
         } finally {
@@ -118,7 +127,7 @@ export default function Login() {
                     </form>
 
                     <p className="auth-footnote">
-                        ¿Todavía no tenés cuenta? <Link to="/register">Registrate acá - Estudiante</Link>
+                        ¿Todavía no tenés cuenta? <Link to="/register" state={location.state}>Registrate acá - Estudiante</Link>
                     </p>
                     <Link className="back-link" to="/">← Volver al inicio</Link>
                 </div>

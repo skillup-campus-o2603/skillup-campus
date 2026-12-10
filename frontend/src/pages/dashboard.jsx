@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
-import { getMyEnrollments } from '../api/enrollments.js';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { createEnrollment, getMyEnrollments } from '../api/enrollments.js';
 import { getStudentDashboard } from '../api/dashboard.js';
 import { getCourses } from '../api/courses.js';
 import { getCourseModules } from '../api/modules.js';
@@ -45,6 +45,10 @@ function getCourseStatus(course) {
 
 export default function Dashboard() {
     const { token, user } = useAuth();
+    const location = useLocation();
+    const navigate = useNavigate();
+    const requestedCourseId = Number(location.state?.pendingEnrollment?.courseId);
+    const pendingCourseId = Number.isInteger(requestedCourseId) && requestedCourseId > 0 ? requestedCourseId : null;
     const [courses, setCourses] = useState([]);
     const [recommendedCourses, setRecommendedCourses] = useState([]);
     const [summary, setSummary] = useState(null);
@@ -62,6 +66,21 @@ export default function Dashboard() {
             setError('');
 
             try {
+                // La inscripción iniciada como visitante se confirma recién cuando
+                // el estudiante ya tiene sesión. Se procesa antes de consultar sus cursos.
+                if (pendingCourseId) {
+                    try {
+                        await createEnrollment(pendingCourseId, token);
+                    } catch (enrollmentError) {
+                        const isDuplicate = enrollmentError.status === 409;
+                        if (!isDuplicate) throw enrollmentError;
+                    }
+
+                    if (!active || controller.signal.aborted) return;
+                    navigate('/dashboard', { replace: true, state: null });
+                    return;
+                }
+
                 const [enrollments, dashboard, catalogue] = await Promise.all([
                     getMyEnrollments(token, { signal: controller.signal }),
                     getStudentDashboard(token, { signal: controller.signal }),
@@ -96,7 +115,7 @@ export default function Dashboard() {
                 setSummary(dashboard.summary || {});
             } catch (requestError) {
                 if (active && requestError.name !== 'AbortError') {
-                    setError(getFriendlyApiMessage(requestError, 'dashboard'));
+                    setError(getFriendlyApiMessage(requestError, pendingCourseId ? 'enrollment' : 'dashboard'));
                 }
             } finally {
                 if (active && !controller.signal.aborted) setIsLoading(false);
@@ -108,7 +127,7 @@ export default function Dashboard() {
             active = false;
             controller.abort();
         };
-    }, [token, retryKey]);
+    }, [token, retryKey, pendingCourseId, navigate]);
 
     const featuredCourse = useMemo(() => {
         if (!courses.length) return null;
@@ -182,7 +201,10 @@ export default function Dashboard() {
 
                         {!isLoading && error && (
                             <div className="student-dashboard-error">
-                                <FeedbackMessage type="error" title="No pudimos cargar tu panel">{error}</FeedbackMessage>
+                                <FeedbackMessage
+                                    type="error"
+                                    title={pendingCourseId ? "No pudimos completar tu inscripción" : "No pudimos cargar tu panel"}>{error}
+                                </FeedbackMessage>
                                 <button className="button button-outline" type="button" onClick={() => setRetryKey((value) => value + 1)}>
                                     Intentar nuevamente
                                 </button>

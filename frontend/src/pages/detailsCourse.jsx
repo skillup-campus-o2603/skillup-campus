@@ -200,6 +200,7 @@ export default function DetailsCourse() {
             {showAccountModal && (
                 <AccountChoiceModal
                     coursePath={`/courses/${course.id}`}
+                    courseId={course.id}
                     onClose={closeAccountModal}
                 />
             )}

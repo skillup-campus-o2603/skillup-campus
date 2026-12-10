@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import profileIcon from '../../assets/icons/navigation/icono_perfil.svg';
 
 /** Modal de acceso que acompaña el flujo de inscripción para visitantes. */
-export default function AccountChoiceModal({ coursePath, onClose }) {
+export default function AccountChoiceModal({ coursePath, courseId, onClose }) {
     useEffect(() => {
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -19,7 +19,10 @@ export default function AccountChoiceModal({ coursePath, onClose }) {
         };
     }, [onClose]);
 
-    const returnState = { from: { pathname: coursePath } };
+    const returnState = {
+        from: { pathname: coursePath },
+        pendingEnrollment: { courseId: Number(courseId) },
+    };
 
     return (
         <div

@@ -75,6 +75,7 @@ export default function Register() {
                 state: {
                     registered: true,
                     from: location.state?.from,
+                    pendingEnrollment: location.state?.pendingEnrollment,
                 },
             });
         } catch (requestError) {
@@ -256,7 +257,7 @@ export default function Register() {
                     </form>
 
                     <p className="auth-register-terms">Al crear tu cuenta, aceptás nuestros términos y condiciones.</p>
-                    <p className="auth-footnote">¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>.</p>
+                    <p className="auth-footnote">¿Ya tenés cuenta? <Link to="/login" state={location.state}>Iniciá sesión</Link>.</p>
 
                     <Link className="back-link" to="/">← Volver al inicio</Link>
                 </div>
