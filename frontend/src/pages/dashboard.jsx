@@ -230,10 +230,10 @@ export default function Dashboard() {
                                             )}
                                         </div>
                                         <div className="student-featured-actions">
-                                            <Link className="button button-primary" to={`/courses/${featuredCourse.id}/content`}>
+                                            <Link className="button button-primary" to={`/courses/${featuredCourse.id}/start`}>
                                                 {featuredStatus.action}
                                             </Link>
-                                            <Link className="text-button" to={`/courses/${featuredCourse.id}`}>Ver detalles</Link>
+                                            {/* <Link className="text-button" to={`/courses/${featuredCourse.id}`}>Ver detalles</Link> */}
                                         </div>
                                     </div>
                                 </section>
@@ -302,7 +302,7 @@ export default function Dashboard() {
                                                         <p>{getCourseLevelLabel(course)} · {getCourseDurationLabel(course, formatDuration)}</p>
                                                         {progress !== null && <div className="student-all-course-progress"><span style={{ width: `${progress}%` }} /></div>}
                                                     </div>
-                                                    <Link className="button button-outline button-small" to={`/courses/${course.id}/content`}>Abrir curso</Link>
+                                                    <Link className="button button-outline button-small" to={`/courses/${course.id}/start`}>Abrir curso</Link>
                                                 </article>
                                             );
                                         })}

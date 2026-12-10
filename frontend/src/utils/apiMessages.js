@@ -115,6 +115,12 @@ export function getFriendlyApiMessage(error, context = 'general') {
         if (status === 404) return 'No encontramos el curso, módulo o lección solicitados.';
     }
 
+    if (context === 'lessonComplete') {
+        if (status === 400) return 'No pudimos identificar esta lección. Actualizá el curso e intentá nuevamente.';
+        if (status === 403) return 'Necesitás estar inscripto en este curso con una cuenta de estudiante para guardar tu avance.';
+        if (status === 404) return 'No encontramos esta lección. Actualizá el contenido del curso e intentá nuevamente.';
+    }
+
     if (context === 'moduleSave') {
         if (status === 400) return 'Revisá el título y la posición del módulo. La posición debe ser un número entero mayor que cero.';
         if (status === 409) return 'Ya existe un módulo con esa posición en el curso. Elegí otra posición.';

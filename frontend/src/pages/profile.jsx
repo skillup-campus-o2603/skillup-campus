@@ -475,7 +475,10 @@ export default function Profile() {
                                     value={passwordForm.currentPassword}
                                     onChange={handlePasswordFieldChange}
                                     autoComplete="current-password"
+                                    minLength={8}
                                     maxLength={255}
+                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,255}$"
+                                    title="Mínimo 8 caracteres, una mayúscula, una minúscula y un número."
                                     required
                                     disabled={isChangingPassword}
                                 />
@@ -491,6 +494,8 @@ export default function Profile() {
                                     autoComplete="new-password"
                                     minLength={8}
                                     maxLength={255}
+                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,255}$"
+                                    title="Mínimo 8 caracteres, una mayúscula, una minúscula y un número."
                                     required
                                     disabled={isChangingPassword}
                                 />
@@ -506,6 +511,8 @@ export default function Profile() {
                                     autoComplete="new-password"
                                     minLength={8}
                                     maxLength={255}
+                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,255}$"
+                                    title="Mínimo 8 caracteres, una mayúscula, una minúscula y un número."
                                     required
                                     disabled={isChangingPassword}
                                 />

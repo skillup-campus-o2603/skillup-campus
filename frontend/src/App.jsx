@@ -1,7 +1,8 @@
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes, useParams } from 'react-router';
 import AppLayout from './components/layout/AppLayout.jsx';
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import GuestOnlyRoute from './components/auth/GuestOnlyRoute.jsx';
+import { useAuth } from './context/AuthContext.jsx';
 
 //Auth and Identity
 import Home from './pages/home.jsx';
@@ -40,12 +41,26 @@ import Students from './pages/students.jsx';
 import Admins from './pages/admins.jsx';
 import Users from './pages/users.jsx';
 import CourseContent from './pages/courseContent.jsx';
+import StartCourse from './pages/startCourse.jsx';
 import CreateAdmin from './pages/createAdmin.jsx';
 import EditAdmin from './pages/editAdmin.jsx';
 
 const ADMIN = ['Administrator'];
 const TEACHER = ['Teacher'];
 const STUDENT = ['Student'];
+
+function CourseContentEntry() {
+    const { courseId } = useParams();
+    const { user } = useAuth();
+
+    // Los estudiantes siguen el reproductor secuencial; la vista content queda
+    // para administración y docentes que gestionan los módulos y las lecciones.
+    if (user?.role === 'Student') {
+        return <Navigate to={`/courses/${courseId}/start`} replace />;
+    }
+
+    return <CourseContent />;
+}
 
 export default function App() {
     return (
@@ -58,40 +73,41 @@ export default function App() {
                 <Route path="login" element={<GuestOnlyRoute><Login /></GuestOnlyRoute>} />
                 <Route path="register" element={<GuestOnlyRoute><Register /></GuestOnlyRoute>} />
                 <Route path="lostPassword" element={<GuestOnlyRoute><LostPassword /></GuestOnlyRoute>} />
-				<Route path="*" element={<NotFound />} />
+                <Route path="*" element={<NotFound />} />
                 <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-				
-				{/*Student and course catalog */}
+
+                {/*Student and course catalog */}
                 <Route path="dashboard" element={<ProtectedRoute roles={STUDENT}><Dashboard /></ProtectedRoute>} />
                 <Route path="courses" element={<Courses />} />
                 <Route path="courses/:id" element={<DetailsCourse />} />
                 {/* Modules and lessons management */}
-                <Route path="courses/:courseId/content" element={<ProtectedRoute roles={[ADMIN, TEACHER, STUDENT]}><CourseContent /></ProtectedRoute>} />
-				
+                <Route path="courses/:courseId/content" element={<ProtectedRoute roles={[ADMIN, TEACHER, STUDENT]}><CourseContentEntry /></ProtectedRoute>} />
+                <Route path="courses/:courseId/start" element={<ProtectedRoute roles={STUDENT}><StartCourse /></ProtectedRoute>} />
+
                 <Route path="jobBoard" element={<ProtectedRoute roles={[ADMIN, STUDENT]}><JobBoard /></ProtectedRoute>} />
                 <Route path="detailsJob" element={<ProtectedRoute roles={[ADMIN, STUDENT]}><DetailsJob /></ProtectedRoute>} />
-				
-				{/*Teacher */}
+
+                {/*Teacher */}
                 <Route path="controlPanel" element={<ProtectedRoute roles={TEACHER}><ControlPanel /></ProtectedRoute>} />
-				
-				{/*Global administration */}
+
+                {/*Global administration */}
                 <Route path="controlPanelAdmin" element={<ProtectedRoute roles={ADMIN}><ControlPanelAdmin /></ProtectedRoute>} />
-				
-				{/* Courses management */}
+
+                {/* Courses management */}
                 <Route path="createCourse" element={<ProtectedRoute roles={ADMIN}><CreateCourse /></ProtectedRoute>} />
                 <Route path="editCourse/:id" element={<ProtectedRoute roles={ADMIN}><EditCourse /></ProtectedRoute>} />
-				
-				{/* Teachers management */}
+
+                {/* Teachers management */}
                 <Route path="teachers" element={<ProtectedRoute roles={ADMIN}><Teachers /></ProtectedRoute>} />
                 <Route path="createTeacher" element={<ProtectedRoute roles={ADMIN}><CreateTeacher /></ProtectedRoute>} />
                 <Route path="editTeacher/:id" element={<ProtectedRoute roles={ADMIN}><EditTeacher /></ProtectedRoute>} />
-				
-				{/* Students management */}
+
+                {/* Students management */}
                 <Route path="students" element={<ProtectedRoute roles={ADMIN}><Students /></ProtectedRoute>} />
-				
-				{/* Administrators management */}
-				<Route path="users" element={<ProtectedRoute roles={ADMIN}><Users /></ProtectedRoute>} />
-				<Route path="admins" element={<ProtectedRoute roles={ADMIN}><Admins /></ProtectedRoute>} />
+
+                {/* Administrators management */}
+                <Route path="users" element={<ProtectedRoute roles={ADMIN}><Users /></ProtectedRoute>} />
+                <Route path="admins" element={<ProtectedRoute roles={ADMIN}><Admins /></ProtectedRoute>} />
                 <Route path="createAdmin" element={<ProtectedRoute roles={ADMIN}><CreateAdmin /></ProtectedRoute>} />
                 <Route path="editAdmin/:id" element={<ProtectedRoute roles={ADMIN}><EditAdmin /></ProtectedRoute>} />
             </Route>

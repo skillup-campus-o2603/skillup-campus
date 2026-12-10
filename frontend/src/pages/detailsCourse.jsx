@@ -177,7 +177,8 @@ export default function DetailsCourse() {
                                 </FeedbackMessage>
                                 <div className="course-enrolled-actions">
                                     <Link className="button button-outline" to="/dashboard">Mi aprendizaje</Link>
-                                    <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link>
+                                    {/* <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link> */}
+                                    <Link className="button button-primary" to={`/courses/${course.id}/start`}>Comenzar curso</Link>
                                 </div>
                             </div>
                         )}

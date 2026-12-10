@@ -39,6 +39,9 @@ npm run preview
 | Inscribirse a un curso | `POST /api/enrollments` | Sí, rol `Student` |
 | Consultar mis inscripciones | `GET /api/enrollments/me` | Sí, rol `Student` |
 | Consultar dashboard del estudiante | `GET /api/dashboard` | Sí, rol `Student` |
+| Consultar módulos del curso | `GET /api/courses/:courseId/modules` | Sí, estudiante inscripto / docente asignado / admin |
+| Consultar lecciones y progreso | `GET /api/modules/:moduleId/lessons` | Sí, estudiante inscripto / docente asignado / admin |
+| Completar una lección | `POST /api/lessons/:id/complete` | Sí, rol `Student` |
 | Consultar perfil propio | `GET /api/profile` | Sí, cualquier rol autenticado |
 | Actualizar datos/foto del perfil | `PUT /api/profile` (`multipart/form-data`) | Sí, cualquier rol autenticado |
 | Cambiar contraseña | `PUT /api/profile` (JSON con `currentPassword` y `newPassword`) | Sí, cualquier rol autenticado |
@@ -59,6 +62,7 @@ El login guarda el JWT y los datos básicos del usuario en `localStorage`, respe
 | `/courses` | Catálogo público consultado desde la API |
 | `/courses/:id` | Detalle público del curso; permite inscribirse a estudiantes autenticados |
 | `/dashboard` | Panel del estudiante con inscripciones, módulos, métricas y progreso; requiere rol `Student` |
+| `/courses/:courseId/start` | Reproductor secuencial de lecciones; requiere rol `Student` y estar inscripto en el curso |
 | `/profile` | Consulta y edición de datos personales, foto y contraseña; requiere sesión |
 | `/controlPanelAdmin` | Administración de cursos; requiere rol `Administrator` |
 | `/createCourse` | Alta de curso; requiere rol `Administrator` |
@@ -131,7 +135,7 @@ Los textos aprobados por Marketing se encuentran en `src/content/marketingCopy.j
 
 - El diseño de testimonios queda preparado, pero no se inventan reseñas de alumnos: no hay endpoint de reseñas disponible para alimentar esa sección.
 - No se inventan descuentos ni precios. Los precios visibles provienen de la API.
-- El PDF de certificado se conserva como referencia visual; no se publica como certificado descargable de usuarios.
+- El PDF disponible es un certificado de muestra con datos ilustrativos y se ofrece únicamente para probar el modal/descarga del prototipo; no es un certificado personalizado ni una emisión oficial del usuario.
 - La recuperación de contraseña muestra un estado informativo porque no hay endpoint de recuperación.
 - Los íconos de navegación de estudiante quedan almacenados en `src/assets/icons/navigation/`; las vistas de Mis cursos y Certificados no se implementan como funcionalidades nuevas en esta entrega.
 - No se modificó el backend.
@@ -162,7 +166,7 @@ La sección `src/components/admin/AdminSectionNav.jsx` unifica la navegación ad
 - `GET` y `POST /api/modules/:moduleId/lessons`.
 - `PUT` y `DELETE /api/lessons/:id`.
 
-La ruta `/courses/:courseId/content` muestra módulos y lecciones a estudiantes inscriptos, docentes asignados y administradores. Administradores y docentes asignados pueden crear, editar y eliminar módulos y lecciones; los estudiantes disponen de consulta de solo lectura. Las eliminaciones se confirman antes de llamar a la API y los conflictos `409` se explican sin eliminar elementos de la interfaz.
+La ruta `/courses/:courseId/content` queda destinada a la gestión de módulos y lecciones para administradores y docentes asignados. Si un estudiante abre esa ruta, se lo redirige a `/courses/:courseId/start`, que presenta el recorrido secuencial de aprendizaje. Administradores y docentes asignados pueden crear, editar y eliminar módulos y lecciones; los conflictos `409` se explican sin eliminar elementos de la interfaz.
 
 El panel docente utiliza el catálogo público como punto de entrada porque la API actual no incluye un endpoint para listar exclusivamente los cursos asignados al profesor. El servidor comprueba la asignación al intentar abrir el contenido y devuelve `403` para cursos no asignados.
 
@@ -195,6 +199,15 @@ El panel docente utiliza el catálogo público como punto de entrada porque la A
 - Cuando hay cursos, combina `GET /api/enrollments/me` y `GET /api/dashboard`; obtiene también el primer módulo del curso destacado mediante `GET /api/courses/:courseId/modules` para mostrar contenido real junto al estado y progreso.
 - El progreso se muestra solamente cuando la API devuelve un porcentaje. Si el curso todavía no tiene lecciones, el frontend indica que el progreso aún no está disponible.
 - No se inventan cantidad de sesiones, disponibilidad de tutoría, testimonios reales, progreso ni certificados. Esos datos requieren contenido o endpoints adicionales.
+
+### Reproductor de aprendizaje y progreso (camino de Valentina)
+
+- `/courses/:courseId/start` obtiene el curso, sus módulos y las lecciones de cada módulo usando `GET /api/courses/:courseId/modules` y `GET /api/modules/:moduleId/lessons`.
+- Los módulos y las lecciones se ordenan por `position`. El reproductor abre la primera lección pendiente y permite volver a consultar las ya completadas; las lecciones futuras permanecen bloqueadas para mantener el recorrido secuencial.
+- El campo `media_url` admite enlaces de YouTube, Vimeo y archivos MP4/WEBM/OGG directos. Si no hay video, se muestra el texto de la lección y un estado visual de material de lectura. Los enlaces externos se abren fuera de SkillUp.
+- El botón «Siguiente» ejecuta `POST /api/lessons/:id/complete` con JWT y sin body. El backend verifica la inscripción y registra `completed` y `completed_at` en `lesson_progress` sin duplicar registros.
+- Después de cada avance, el reproductor actualiza el estado local con la respuesta del servidor y busca la siguiente lección pendiente, incluso si pertenece al siguiente módulo. Al volver al Dashboard, `GET /api/dashboard` entrega el porcentaje actualizado.
+- Si todas las lecciones están completadas, se muestra el modal de felicitaciones y la medalla del handoff de Diseño. El certificado y el PDF que acompañan al prototipo son muestras con datos ilustrativos; no representan una emisión personalizada. El MVP todavía no contempla la emisión automática de certificados.
 
 ## Estilos activos
 
