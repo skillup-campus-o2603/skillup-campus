@@ -151,7 +151,7 @@ export default function StartCourse() {
 
             try {
                 const [courseData, courseModules] = await Promise.all([
-                    getCourseById(courseId, { signal: controller.signal }),
+                    getCourseById(courseId, { signal: controller.signal, token }),
                     getCourseModules(courseId, token, { signal: controller.signal }),
                 ]);
 

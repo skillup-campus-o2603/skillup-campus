@@ -29,9 +29,9 @@ export default function ControlPanelAdmin() {
 
     const loadCourses = useCallback(async (signal) => {
         setError('');
-        const result = await getCourses({ signal });
+        const result = await getCourses({ signal, token });
         setCourses(result);
-    }, []);
+    }, [token]);
 
     useEffect(() => {
         const controller = new AbortController();

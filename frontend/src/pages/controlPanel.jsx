@@ -8,7 +8,7 @@ import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
 
 export default function ControlPanel() {
-    const { user } = useAuth();
+    const { user, token } = useAuth();
     const [courses, setCourses] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
@@ -18,12 +18,12 @@ export default function ControlPanel() {
         const controller = new AbortController();
         setIsLoading(true);
         setError('');
-        getCourses({ signal: controller.signal })
+        getCourses({ signal: controller.signal, token })
             .then((data) => { if (!controller.signal.aborted) setCourses(data); })
             .catch((requestError) => { if (requestError.name !== 'AbortError') setError(getFriendlyApiMessage(requestError, 'courseList')); })
             .finally(() => { if (!controller.signal.aborted) setIsLoading(false); });
         return () => controller.abort();
-    }, [retry]);
+    }, [retry, token]);
 
     return (
         <section className="container page-section teacher-panel-page">

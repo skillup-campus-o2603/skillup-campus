@@ -84,7 +84,7 @@ export default function Dashboard() {
                 const [enrollments, dashboard, catalogue] = await Promise.all([
                     getMyEnrollments(token, { signal: controller.signal }),
                     getStudentDashboard(token, { signal: controller.signal }),
-                    getCourses({ signal: controller.signal }).catch(() => []),
+                    getCourses({ signal: controller.signal, token }).catch(() => []),
                 ]);
 
                 if (!active || controller.signal.aborted) return;

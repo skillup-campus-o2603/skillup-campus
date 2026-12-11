@@ -41,7 +41,7 @@ export default function DetailsCourse() {
         setError('');
         setCourse(null);
 
-        getCourseById(id, { signal: controller.signal })
+        getCourseById(id, { signal: controller.signal, token })
             .then(setCourse)
             .catch((requestError) => {
                 if (requestError.name !== 'AbortError') setError(getFriendlyApiMessage(requestError, 'courseDetails'));
@@ -51,7 +51,7 @@ export default function DetailsCourse() {
             });
 
         return () => controller.abort();
-    }, [id]);
+    }, [id, token]);
 
     // Verifica si el estudiante ya está inscripto para evitar ofrecerle
     // una segunda inscripción. El backend igualmente valida los duplicados.

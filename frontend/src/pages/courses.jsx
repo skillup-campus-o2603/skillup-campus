@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { getCourses } from '../api/courses.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
@@ -23,15 +24,16 @@ function formatPrice(price) {
 
 export default function Courses() {
     const location = useLocation();
+    const { token } = useAuth();
     const [courses, setCourses] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
 
     const loadCourses = useCallback(async (signal) => {
         setError('');
-        const result = await getCourses({ signal });
+        const result = await getCourses({ signal, token });
         setCourses(result);
-    }, []);
+    }, [token]);
 
     const searchTerm = new URLSearchParams(location.search).get('search')?.trim() || '';
     const filteredCourses = useMemo(() => {

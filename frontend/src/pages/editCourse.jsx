@@ -18,7 +18,7 @@ export default function EditCourse() {
 
     useEffect(() => {
         const controller = new AbortController();
-        getCourseById(id, { signal: controller.signal })
+        getCourseById(id, { signal: controller.signal, token })
             .then(setCourse)
             .catch((requestError) => {
                 if (requestError.name !== 'AbortError') setError(getFriendlyApiMessage(requestError, 'courseDetails'));
@@ -27,7 +27,7 @@ export default function EditCourse() {
                 if (!controller.signal.aborted) setIsLoading(false);
             });
         return () => controller.abort();
-    }, [id]);
+    }, [id, token]);
 
     async function handleUpdate(payload) {
         setIsSaving(true);

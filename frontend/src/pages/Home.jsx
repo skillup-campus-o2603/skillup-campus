@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { getCourses } from '../api/courses.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
@@ -71,13 +72,14 @@ function formatPrice(price) {
 
 export default function Home() {
     const { pathname, hash, key } = useLocation();
+    const { token } = useAuth();
     const [featuredCourses, setFeaturedCourses] = useState([]);
     const [coursesLoading, setCoursesLoading] = useState(true);
     const [coursesError, setCoursesError] = useState('');
 
     useEffect(() => {
         const controller = new AbortController();
-        getCourses({ signal: controller.signal })
+        getCourses({ signal: controller.signal, token })
             .then((courses) => setFeaturedCourses(courses.slice(0, 6)))
             .catch((requestError) => {
                 if (requestError.name !== 'AbortError') setCoursesError(getFriendlyApiMessage(requestError, 'courseList'));
@@ -86,7 +88,7 @@ export default function Home() {
                 if (!controller.signal.aborted) setCoursesLoading(false);
             });
         return () => controller.abort();
-    }, []);
+    }, [token]);
 
     useEffect(() => {
         if (pathname !== '/' || !hash) return;

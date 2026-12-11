@@ -44,7 +44,7 @@ export default function CourseContent() {
         setFeedback(null);
         try {
             const [courseData, moduleData] = await Promise.all([
-                getCourseById(courseId, { signal }),
+                getCourseById(courseId, { signal, token }),
                 getCourseModules(courseId, token, { signal }),
             ]);
             if (signal.aborted) return;
