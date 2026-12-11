@@ -167,7 +167,7 @@ export default function CourseForm({ initialCourse = null, onSubmit, submitLabel
 
             <div className="admin-form-actions" style={{ display: 'flex', justifyContent: secondaryAction ? 'space-between' : 'flex-end', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                 {secondaryAction}
-                <button className="button button-primary" type="submit" disabled={isSaving || isLoadingOptions || !catalogOptions.categories.length || !catalogOptions.levels.length}>
+                <button className="button button-big button-secondary" type="submit" disabled={isSaving || isLoadingOptions || !catalogOptions.categories.length || !catalogOptions.levels.length}>
                     {isSaving ? <><LoadingSpinner label="Guardando curso" /> Guardando…</> : submitLabel}
                 </button>
             </div>

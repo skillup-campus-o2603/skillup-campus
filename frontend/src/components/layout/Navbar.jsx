@@ -29,6 +29,7 @@ export default function Navbar() {
     const [profileMenuOpen, setProfileMenuOpen] = useState(false);
     const [courseSearch, setCourseSearch] = useState('');
     const isStudent = isAuthenticated && user?.role === 'Student';
+    const isAdministrator = isAuthenticated && user?.role === 'Administrator';
 
     // Trae los datos actuales del perfil al recuperar una sesión existente.
     useEffect(() => {
@@ -111,8 +112,13 @@ export default function Navbar() {
 
             <div className={`container navbar landing-navbar ${isStudent ? 'student-navbar' : ''}`}>
                 <Link className="brand" to="/" aria-label="SkillUp Campus, ir al inicio">
-                    <img className="brand-logo" src={isStudent ? brandLogoLight : brandLogo} alt="SkillUp" />
+                    <img className="brand-logo" src={isStudent || isAdministrator ? brandLogoLight : brandLogo} alt="SkillUp" />
                 </Link>
+                {isAdministrator && (
+                    <div>
+                        <p style={{ fontSize: "2.0737rem", color: "#ffffff" }}>Administrador/a</p>
+                    </div>
+                )}
 
                 <nav className={`main-nav ${isStudent ? 'main-nav-student' : ''}`} aria-label="Navegación principal">
                     {isStudent ? (
@@ -132,13 +138,18 @@ export default function Navbar() {
                         </>
                     ) : (
                         <>
-                            {(!isAuthenticated || user?.role === 'Administrator') && (
+                            {(!isAuthenticated) && (
                                 <NavLink to="/" end className={navLinkClass}>Inicio</NavLink>
                             )}
+
                             {user?.role === 'Teacher' && (
                                 <NavLink to="/controlPanel" className={navLinkClass}>Panel docente</NavLink>
                             )}
-                            <Link className="nav-link" to="/#cursos">Catálogo</Link>
+
+                            {(!isAuthenticated) && (
+                                <Link className="nav-link" to="/#cursos">Catálogo</Link>
+                            )}
+
                             {!isAuthenticated && <Link className="nav-link" to="/#beneficios">Nosotros</Link>}
                             {!isAuthenticated && <Link className="nav-link" to="/#contacto">Contacto</Link>}
                         </>
@@ -148,9 +159,9 @@ export default function Navbar() {
                 <div className={`nav-actions ${isAuthenticated ? 'nav-actions-authenticated' : ''}`}>
                     {isAuthenticated ? (
                         <>
-                            {user?.role === 'Administrator' && (
+                            {/* {user?.role === 'Administrator' && (
                                 <Link className="button button-outline button-small nav-admin-link" to="/controlPanelAdmin">Administrar</Link>
-                            )}
+                            )} */}
 
                             <div className={`nav-profile ${isStudent ? 'nav-profile-student' : ''}`} ref={profileMenuRef}>
                                 <button
@@ -172,7 +183,7 @@ export default function Navbar() {
                                             }}
                                         />
                                     </span>
-                                    <span className="nav-profile-trigger-name">{isStudent ? '' : (user?.name || 'Mi perfil')}</span>
+                                    {/* <span className="nav-profile-trigger-name">{isStudent ? '' : (user?.name || 'Mi perfil')}</span> */}
                                     <span className={`nav-profile-chevron ${profileMenuOpen ? 'is-open' : ''}`} aria-hidden="true">⌄</span>
                                 </button>
 

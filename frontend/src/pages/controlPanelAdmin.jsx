@@ -64,14 +64,15 @@ export default function ControlPanelAdmin() {
     }
 
     return (
-        <section className="container page-section admin-page">
-            <div className="page-heading">
-                <span className="eyebrow">GESTIÓN DE LA PLATAFORMA</span>
-                <h1>Administración de cursos</h1>
-                <p>Hola, {user?.name || 'administrador'}. Desde acá podés crear, editar y eliminar cursos.</p>
+        <section className="container page-section admin-page" style={{paddingTop: "1.5rem"}}>
+            <div className="page-heading" style={{textAlign: "center", marginBottom: "0.1rem !important"}}>
+                <span className="eyebrow eyebrow-custom">PANEL DE ADMINISTRACIÓN</span>
+                <h1 style={{fontSize: "2.0737rem"}}>Administración de cursos</h1>
             </div>
 
             <AdminSectionNav />
+
+            <p style={{color: "var(--primary-500)"}}>Hola, <span style={{fontWeight:"900"}}>{user?.name || 'administrador'}</span>. Desde acá podés crear, editar y eliminar cursos.</p>
 
             <div className="admin-toolbar">
                 <div>
@@ -99,7 +100,7 @@ export default function ControlPanelAdmin() {
 
             {!isLoading && courses.length > 0 && (
                 <div className="admin-table-wrap">
-                    <table className="admin-table">
+                    <table className="admin-table admin-courses-table">
                         <thead>
                             <tr>
                                 <th>Curso</th>

@@ -26,3 +26,4 @@ backend/database/seedUsers.js
 
 # Imágenes de perfil almacenadas localmente
 uploads/
+.vscode/bookmarks.json
