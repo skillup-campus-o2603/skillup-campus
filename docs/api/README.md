@@ -64,11 +64,18 @@ Los cursos se almacenan en la tabla `courses`. Cada curso pertenece a una catego
 
 ### GET /api/courses
 
-Obtiene el listado público de cursos almacenados en PostgreSQL.
+Obtiene el listado de cursos almacenados en PostgreSQL.
 
-**Autenticación:** no requerida.
+**Autenticación:** opcional.
 
-**Respuesta — 200 OK**
+**Visibilidad según el usuario:**
+
+- **Visitante:** puede consultar únicamente cursos que tengan al menos un módulo con al menos una lección.
+- **Student:** puede consultar únicamente cursos que tengan al menos un módulo con al menos una lección.
+- **Teacher:** puede consultar todos los cursos, incluidos aquellos que todavía no tienen contenido.
+- **Administrator:** puede consultar todos los cursos, incluidos aquellos que todavía no tienen contenido.
+
+La ruta utiliza autenticación opcional: permite realizar la consulta sin JWT y, si se envía un token, valida su formato y autenticidad para determinar los permisos correspondientes.
 
 ```json
 {
@@ -89,24 +96,37 @@ Obtiene el listado público de cursos almacenados en PostgreSQL.
 }
 ```
 
-Cuando no existen cursos, `data` es `[]`.
+Cuando no existen cursos visibles para el usuario, `data` es `[]`.
 
-**Errores posibles:** `500 Internal Server Error`.
+**Respuesta — 200 OK**
+
+Se mantiene el formato de respuesta documentado anteriormente.
+
+**Errores posibles:**
+- `401 Unauthorized`: se envió un JWT inválido o expirado.
+- `500 Internal Server Error`: error interno.
 
 ### GET /api/courses/:id
 
 Obtiene un curso específico.
 
-**Autenticación:** no requerida.
+**Autenticación:** opcional.
 
 **Parámetro:** `id`, identificador numérico positivo del curso.
+
+**Visibilidad según el usuario:**
+
+- **Visitante y Student:** pueden consultar cursos que tengan al menos un módulo con al menos una lección.
+- **Teacher y Administrator:** pueden consultar cualquier curso, incluso si todavía no tiene contenido.
+
+Si el curso existe, pero no cumple las condiciones de visibilidad para el usuario, la API responde `404 Not Found`, con el mensaje `Curso no encontrado`.
 
 **Respuesta — 200 OK:** devuelve un objeto con el formato de curso descrito anteriormente en `data`.
 
 **Errores posibles:**
-
-- `400 Bad Request`: `ID de curso inválido`.
-- `404 Not Found`: `Curso no encontrado`.
+- `400 Bad Request`: ID de curso inválido.
+- `401 Unauthorized`: se envió un JWT inválido o expirado.
+- `404 Not Found`: curso inexistente o no visible para el usuario.
 - `500 Internal Server Error`: error interno.
 
 ### POST /api/courses
@@ -329,6 +349,8 @@ Content-Type: application/json
 ```
 
 **Validaciones:** `course_id` debe ser un entero positivo, el curso debe existir y el usuario no debe tener una inscripción previa al mismo curso. La restricción única de PostgreSQL también protege ante solicitudes simultáneas.
+- Además, el curso debe tener contenido disponible para que el estudiante pueda inscribirse. Se considera que un curso tiene contenido cuando posee al menos un módulo con al menos una lección.
+- Si el curso todavía no tiene contenido, la API responde `409 Conflict` y no registra la inscripción.
 
 **Respuesta — 201 Created**
 
@@ -587,6 +609,7 @@ Permite iniciar sesión con correo electrónico y contraseña.
 
 - `authMiddleware`: valida el encabezado `Authorization`, verifica el JWT y establece `req.user = { id, role }`.
 - `roleMiddleware`: verifica que el rol del usuario autenticado esté autorizado.
+- `optionalAuthMiddleware`: permite acceder a determinadas rutas sin enviar JWT. Si se envía un token, valida su formato, firma y vencimiento. Cuando es válido, establece `req.user = { id, role }` para que el controlador determine los permisos. Si el token enviado es inválido o expiró, responde `401 Unauthorized`; no permite continuar como visitante.
 
 **Ejemplo de acceso administrativo:**
 
@@ -1592,8 +1615,8 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 | GET    | `/health`                           | Público                                            | Estado del servidor                            |
 | POST   | `/api/auth/register`                | Público                                            | Registro de estudiantes                        |
 | POST   | `/api/auth/login`                   | Público                                            | Inicio de sesión                               |
-| GET    | `/api/courses`                      | Público                                            | Catálogo de cursos                             |
-| GET    | `/api/courses/:id`                  | Público                                            | Detalle de curso                               |
+| GET    | `/api/courses`  | Público / autenticación opcional  | Listar cursos según el rol y el contenido disponible   |
+| GET    | `/api/courses/:id` | Público / autenticación opcional  | Consultar un curso según el rol y el contenido disponible   |
 | POST   | `/api/courses`                      | Administrator                                      | Crear curso                                    |
 | PUT    | `/api/courses/:id`                  | Administrator                                      | Editar curso                                   |
 | DELETE | `/api/courses/:id`                  | Administrator                                      | Eliminar curso                                 |
@@ -1660,6 +1683,10 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - El campo completed permite identificar las lecciones pendientes y completadas.
 - Para completar una lección, el frontend debe enviar POST /api/lessons/:id/complete con el JWT del estudiante. No necesita enviar user_id ni un body.
 - Después de completar una lección, el frontend puede volver a consultar el listado de lecciones y /api/dashboard para actualizar el estado y el porcentaje de progreso.
+- El catálogo y el detalle general de cursos admiten consultas sin JWT. Cuando el usuario está autenticado, la API utiliza su rol para determinar qué cursos puede visualizar.
+- Los visitantes y estudiantes solamente visualizan cursos que tengan al menos una lección dentro de alguno de sus módulos.
+- Los profesores y administradores pueden visualizar todos los cursos, incluso aquellos que todavía no tienen contenido.
+- El backend también valida que un curso tenga contenido antes de registrar una inscripción. Esta validación se aplica aunque se intente realizar la inscripción directamente mediante la API.
 
 ---
 
@@ -1782,6 +1809,15 @@ El frontend utiliza **React y Vite**. Durante el desarrollo local, las peticione
 - Intentar completar una lección inexistente: `404 Not Found`.
 - Consultar las lecciones de un módulo como estudiante: `200 OK`, incluyendo `completed` y `completed_at`.
 - Consultar el dashboard después de completar una lección: progreso actualizado correctamente.
+- Consulta del catálogo sin JWT: solamente cursos con contenido disponible.
+- Consulta del detalle de un curso sin JWT: acceso permitido para cursos con contenido.
+- Consulta de un curso sin contenido como visitante: `404 Not Found`.
+- Consulta del catálogo con JWT de Student: solamente cursos con contenido disponible.
+- Consulta del catálogo con JWT de Teacher: todos los cursos, incluidos los vacíos.
+- Consulta del catálogo con JWT de Administrator: todos los cursos, incluidos los vacíos.
+- Intento de inscripción en un curso sin contenido: `409 Conflict`.
+- Inscripción en un curso con contenido: `201 Created`.
+- Intento de inscripción duplicada: `409 Conflict`.
 
 
 **Prueba adicional recomendada:** verificar `DELETE /api/courses/:id` sobre un curso que ya tenga inscripciones para confirmar `409 Conflict`. No se registra como probada hasta ejecutarla.

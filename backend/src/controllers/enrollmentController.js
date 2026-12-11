@@ -1,4 +1,5 @@
-const { UniqueConstraintError } = require('sequelize');
+const { UniqueConstraintError, QueryTypes } = require('sequelize');
+const sequelize = require('../config/database');
 const Enrollment = require('../models/Enrollment');
 const Course = require('../models/Course');
 
@@ -25,6 +26,26 @@ const createEnrollment = async (req, res) => {
       return res.status(404).json({
         success: false,
         message: 'Curso no encontrado'
+      });
+    }
+
+    // Verificar que el curso tenga al menos un módulo con una lección
+    const lessons = await sequelize.query(
+      `SELECT 1
+      FROM modules m
+      INNER JOIN lessons l ON l.module_id = m.id
+      WHERE m.course_id = :courseId
+      LIMIT 1`,
+      {
+        replacements: { courseId: course_id },
+        type: QueryTypes.SELECT
+      }
+    );
+
+    if (lessons.length === 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'Este curso todavía no tiene contenido disponible para inscribirse'
       });
     }
 
