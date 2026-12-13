@@ -8,9 +8,9 @@ import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
 import { getCourseTitle } from '../content/marketingCopy.js';
-import medalImage from '../assets/illustrations/course-completed-medal.svg';
+import medalImage from '../assets/illustrations/course-completed-medal.png';
 import certificateIcon from '../assets/icons/navigation/icono_certificacion.svg';
-import certificatePreview from '../assets/certificates/certificate-preview-sample.svg';
+import certificatePreview from '../assets/certificates/certificate-preview-sample.png';
 import certificatePdf from '../assets/certificates/Certificado_de_curso_Skillup.pdf';
 
 function sortByPosition(items = []) {

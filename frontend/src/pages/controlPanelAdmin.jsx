@@ -94,7 +94,7 @@ export default function ControlPanelAdmin() {
                 <div className="api-state">
                     <h2>Todavía no hay cursos.</h2>
                     <p>Creá el primero para que aparezca en el catálogo público.</p>
-                    <Link className="button button-primary" to="/createCourse">Crear primer curso</Link>
+                    <Link className="button button-secondary" to="/createCourse">Crear primer curso</Link>
                 </div>
             )}
 

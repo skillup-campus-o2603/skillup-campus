@@ -2250,11 +2250,11 @@ textarea:focus-visible {
     left: 0.9rem;
     padding: 0.32rem 0.48rem;
     border-radius: 4px;
-    background: var(--color-primary);
+    /* background: var(--color-primary); */
     color: #fff;
-    font-size: 0.7rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
+    font-size: 13.33px;
+    /* font-weight: 700; */
+    letter-spacing: 0.2em;
 }
 
 .course-thumbnail-title {
