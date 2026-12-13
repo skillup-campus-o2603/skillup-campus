@@ -65,7 +65,7 @@ export default function EditCourse() {
     }
 
     return (
-        <section className="container page-section admin-course-form-page" style={{paddingTop: "1rem"}}>
+        <section className="container page-section admin-course-form-page" style={{paddingTop: "1.2rem"}}>
             <Link className="back-link" to="/controlPanelAdmin">← Volver a la administración</Link>
             <AdminSectionNav />
             <div className="page-heading">

@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
+import AdminSectionNav from '../components/admin/AdminSectionNav.jsx';
 
 const EMPTY_MODULE = { title: '', description: '', position: '1' };
 const EMPTY_LESSON = { title: '', content: '', media_url: '', duration_minutes: '', position: '1' };
@@ -278,7 +279,7 @@ export default function CourseContent() {
     }
 
     return (
-        <section className="container page-section course-content-page">
+        <section className="container page-section course-content-page" style={{ paddingTop: "0.1rem" }}>
             <Link
                 className="back-link"
                 to={
@@ -289,10 +290,11 @@ export default function CourseContent() {
             >
                 ← Volver
             </Link>
+            <AdminSectionNav />
             <header className="page-heading">
-                <span className="eyebrow">CONTENIDO DEL CURSO</span>
-                <h1>{course?.title || 'Curso'}</h1>
-                <p>{course?.description || 'Explorá los módulos y las lecciones de este curso.'}</p>
+                <span style={{ fontSize: "1rem" }} className="eyebrow">Contenido del curso</span>
+                <h1 style={{ fontSize: "3rem", fontWeight: "900", color: "var(--secondary-500)" }}>{course?.title || 'Curso'}</h1>
+                <p style={{ color: "var(--primary-500)", marginBottom: "0.5rem" }}>{course?.description || 'Explorá los módulos y las lecciones de este curso.'}</p>
                 <span className="content-access-label">{canManage ? (user?.role === 'Teacher' ? 'Gestión de contenido docente' : 'Gestión de contenido') : 'Contenido de aprendizaje'}</span>
             </header>
 
@@ -301,24 +303,27 @@ export default function CourseContent() {
             {canManage && (
                 <div className="content-toolbar">
                     <div><strong>{modules.length}</strong><span> {modules.length === 1 ? 'módulo' : 'módulos'}</span></div>
-                    <button className="button button-primary" type="button" onClick={startCreateModule}>+ Agregar módulo</button>
+                    <button className="button button-secondary" type="button" onClick={startCreateModule}>Agregar módulo</button>
                 </div>
             )}
 
             {moduleEditor && (
                 <form className="content-editor-card" onSubmit={saveModule}>
-                    <div className="content-editor-heading"><h2>{moduleEditor.mode === 'create' ? 'Nuevo módulo' : 'Editar módulo'}</h2><button className="text-button" type="button" onClick={() => setModuleEditor(null)}>Cancelar</button></div>
+                    <div className="content-editor-heading">
+                        <h2>{moduleEditor.mode === 'create' ? 'Nuevo módulo' : 'Editar módulo'}</h2>
+                        <button style={{ color: "var(--secondary-500)", cursor: " pointer" }} className="text-button" type="button" onClick={() => setModuleEditor(null)}>Cancelar</button>
+                    </div>
                     <div className="admin-form-grid">
                         <div className="admin-field admin-field-full"><label htmlFor="module-title">Título *</label><input id="module-title" value={moduleEditor.values.title} onChange={(event) => updateModuleDraft('title', event.target.value)} maxLength={150} required /></div>
                         <div className="admin-field admin-field-full"><label htmlFor="module-description">Descripción</label><textarea id="module-description" rows={3} value={moduleEditor.values.description} onChange={(event) => updateModuleDraft('description', event.target.value)} /></div>
                         <div className="admin-field"><label htmlFor="module-position">Posición *</label><input id="module-position" type="number" min="1" step="1" value={moduleEditor.values.position} onChange={(event) => updateModuleDraft('position', event.target.value)} required /></div>
                     </div>
-                    <button className="button button-primary" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar módulo'}</button>
+                    <button className="button button-secondary" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar módulo'}</button>
                 </form>
             )}
 
             {modules.length === 0 && !moduleEditor && (
-                <div className="api-state content-empty-state"><h2>{canManage ? 'Este curso todavía no tiene módulos.' : 'Todavía no hay módulos disponibles.'}</h2><p>{canManage ? 'Agregá el primer módulo para comenzar a organizar el contenido.' : 'El contenido estará disponible cuando se publiquen los módulos del curso.'}</p>{canManage && <button className="button button-primary" type="button" onClick={startCreateModule}>Crear primer módulo</button>}</div>
+                <div className="api-state content-empty-state"><h2>{canManage ? 'Este curso todavía no tiene módulos.' : 'Todavía no hay módulos disponibles.'}</h2><p>{canManage ? 'Agregá el primer módulo para comenzar a organizar el contenido.' : 'El contenido estará disponible cuando se publiquen los módulos del curso.'}</p>{canManage && <button className="button button-secondary" type="button" onClick={startCreateModule}>Crear primer módulo</button>}</div>
             )}
 
             {modules.length > 0 && (
@@ -334,7 +339,19 @@ export default function CourseContent() {
                                         <span className="course-module-title"><strong>{module.title}</strong><small>{module.description || 'Módulo del curso'}</small></span>
                                         <span className="course-module-chevron" aria-hidden="true">{isOpen ? '−' : '+'}</span>
                                     </button>
-                                    {canManage && <div className="course-module-actions"><button className="button button-outline button-small" type="button" onClick={() => startEditModule(module)}>Editar</button><button className="button button-danger button-small" type="button" onClick={() => handleDeleteModule(module)} disabled={saving}>Eliminar</button></div>}
+                                    {canManage &&
+                                        <div className="course-module-actions">
+                                            <button className="button button-outline-secondary button-small" type="button" onClick={() => startEditModule(module)}>Editar</button>
+                                            <button
+                                                className="button button-danger button-danger-ghost button-small"
+                                                type="button"
+                                                onClick={() => handleDeleteModule(module)}
+                                                disabled={saving}
+                                                style={{  }}
+                                            >
+                                                Eliminar
+                                            </button>
+                                        </div>}
                                 </div>
 
                                 {isOpen && (
@@ -350,26 +367,48 @@ export default function CourseContent() {
                                                     <li className="course-lesson-item" key={lesson.id}>
                                                         <div className="course-lesson-main">
                                                             <span className="course-lesson-position">{lesson.position}</span>
-                                                            <div><strong>{lesson.title}</strong><p>{lesson.content}</p>{lesson.duration_minutes && <small>{lesson.duration_minutes} minutos</small>}{lesson.media_url && <a className="text-button" href={lesson.media_url} target="_blank" rel="noreferrer">Abrir material ↗</a>}</div>
+                                                            <div>
+                                                                <strong>{lesson.title}</strong>
+                                                                <p>{lesson.content}</p>{lesson.duration_minutes && <small>{lesson.duration_minutes} minutos</small>}{lesson.media_url &&
+                                                                    <a style={{ color: "var(--secondary-500)" }} className="text-button" href={lesson.media_url} target="_blank" rel="noreferrer">Abrir material ↗</a>}
+                                                            </div>
                                                         </div>
-                                                        {canManage && <div className="course-lesson-actions"><button className="button button-outline button-small" type="button" onClick={() => startEditLesson(module.id, lesson)}>Editar</button><button className="button button-danger button-small" type="button" onClick={() => handleDeleteLesson(module.id, lesson)} disabled={saving}>Eliminar</button></div>}
+                                                        {canManage && <div className="course-lesson-actions"><button className="button button-outline-secondary button-small" type="button" onClick={() => startEditLesson(module.id, lesson)}>Editar</button><button className="button button-danger button-small" type="button" onClick={() => handleDeleteLesson(module.id, lesson)} disabled={saving} style={{ background: "transparent" }}>Eliminar</button></div>}
                                                     </li>
                                                 ))}
                                             </ol>
                                         )}
 
-                                        {canManage && !lessonEditor && <button className="button button-outline button-small" type="button" onClick={() => startCreateLesson(module.id)}>+ Agregar lección</button>}
+                                        {canManage && !lessonEditor && <button className="button button-secondary button-small" type="button" onClick={() => startCreateLesson(module.id)}>Agregar lección</button>}
                                         {canManage && lessonEditor?.moduleId === module.id && (
                                             <form className="content-editor-card content-editor-card-nested" onSubmit={saveLesson}>
-                                                <div className="content-editor-heading"><h3>{lessonEditor.mode === 'create' ? 'Nueva lección' : 'Editar lección'}</h3><button className="text-button" type="button" onClick={() => setLessonEditor(null)}>Cancelar</button></div>
-                                                <div className="admin-form-grid">
-                                                    <div className="admin-field admin-field-full"><label htmlFor={`lesson-title-${module.id}`}>Título *</label><input id={`lesson-title-${module.id}`} value={lessonEditor.values.title} onChange={(event) => updateLessonDraft('title', event.target.value)} maxLength={150} required /></div>
-                                                    <div className="admin-field admin-field-full"><label htmlFor={`lesson-content-${module.id}`}>Contenido *</label><textarea id={`lesson-content-${module.id}`} rows={5} value={lessonEditor.values.content} onChange={(event) => updateLessonDraft('content', event.target.value)} required /></div>
-                                                    <div className="admin-field"><label htmlFor={`lesson-duration-${module.id}`}>Duración (minutos)</label><input id={`lesson-duration-${module.id}`} type="number" min="1" step="1" value={lessonEditor.values.duration_minutes} onChange={(event) => updateLessonDraft('duration_minutes', event.target.value)} placeholder="Opcional" /></div>
-                                                    <div className="admin-field"><label htmlFor={`lesson-position-${module.id}`}>Posición *</label><input id={`lesson-position-${module.id}`} type="number" min="1" step="1" value={lessonEditor.values.position} onChange={(event) => updateLessonDraft('position', event.target.value)} required /></div>
-                                                    <div className="admin-field admin-field-full"><label htmlFor={`lesson-media-${module.id}`}>URL del material (opcional)</label><input id={`lesson-media-${module.id}`} type="url" value={lessonEditor.values.media_url} onChange={(event) => updateLessonDraft('media_url', event.target.value)} placeholder="https://…" /></div>
+                                                <div className="content-editor-heading">
+                                                    <h3>{lessonEditor.mode === 'create' ? 'Nueva lección' : 'Editar lección'}</h3>
+                                                    <button style={{ color: "var(--secondary-500)", cursor: " pointer" }} className="text-button" type="button" onClick={() => setLessonEditor(null)}>Cancelar</button>
                                                 </div>
-                                                <button className="button button-primary" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar lección'}</button>
+                                                <div className="admin-form-grid">
+                                                    <div className="admin-field admin-field-full">
+                                                        <label htmlFor={`lesson-title-${module.id}`}>Título *</label>
+                                                        <input id={`lesson-title-${module.id}`} value={lessonEditor.values.title} onChange={(event) => updateLessonDraft('title', event.target.value)} maxLength={150} required />
+                                                    </div>
+                                                    <div className="admin-field admin-field-full">
+                                                        <label htmlFor={`lesson-content-${module.id}`}>Contenido *</label>
+                                                        <textarea id={`lesson-content-${module.id}`} rows={5} value={lessonEditor.values.content} onChange={(event) => updateLessonDraft('content', event.target.value)} required />
+                                                    </div>
+                                                    <div className="admin-field">
+                                                        <label htmlFor={`lesson-duration-${module.id}`}>Duración (minutos)</label>
+                                                        <input id={`lesson-duration-${module.id}`} type="number" min="1" step="1" value={lessonEditor.values.duration_minutes} onChange={(event) => updateLessonDraft('duration_minutes', event.target.value)} placeholder="Opcional" />
+                                                    </div>
+                                                    <div className="admin-field">
+                                                        <label htmlFor={`lesson-position-${module.id}`}>Posición *</label>
+                                                        <input id={`lesson-position-${module.id}`} type="number" min="1" step="1" value={lessonEditor.values.position} onChange={(event) => updateLessonDraft('position', event.target.value)} required />
+                                                    </div>
+                                                    <div className="admin-field admin-field-full">
+                                                        <label htmlFor={`lesson-media-${module.id}`}>URL del material (opcional)</label>
+                                                        <input id={`lesson-media-${module.id}`} type="url" value={lessonEditor.values.media_url} onChange={(event) => updateLessonDraft('media_url', event.target.value)} placeholder="https://…" />
+                                                    </div>
+                                                </div>
+                                                <button className="button button-secondary" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar lección'}</button>
                                             </form>
                                         )}
                                     </div>

@@ -73,7 +73,7 @@ export default function Admins() {
                 <div><strong>{administrators.length}</strong><span> administradores registrados</span></div>
                 <div className="admin-toolbar-actions">
                     <input className="admin-search-input" type="search" placeholder="Buscar administrador…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Buscar administradores" />
-                    <Link className="button button-primary" to="/createAdmin">+ Crear administrador</Link>
+                    <Link className="button button-secondary" to="/createAdmin">Crear administrador</Link>
                 </div>
             </div>
 

@@ -67,7 +67,7 @@ export default function Teachers() {
                 <div><strong>{teachers.length}</strong><span> profesores registrados</span></div>
                 <div className="admin-toolbar-actions">
                     <input className="admin-search-input" type="search" placeholder="Buscar profesor…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Buscar profesores" />
-                    <Link className="button button-primary" to="/createTeacher">+ Crear profesor</Link>
+                    <Link className="button button-secondary" to="/createTeacher">Crear profesor</Link>
                 </div>
             </div>
 
@@ -82,7 +82,7 @@ export default function Teachers() {
                 <div className="api-state">
                     <h2>{teachers.length ? 'No encontramos coincidencias.' : 'Todavía no hay profesores.'}</h2>
                     <p>{teachers.length ? 'Probá con otro término.' : 'Podés crear el primer perfil de profesor.'}</p>{!teachers.length &&
-                        <Link className="button button-primary" to="/createTeacher">Crear profesor</Link>}
+                        <Link className="button button-secondary" to="/createTeacher">Crear profesor</Link>}
                 </div>}
 
             {!isLoading && filtered.length > 0 &&

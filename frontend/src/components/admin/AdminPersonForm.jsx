@@ -209,7 +209,7 @@ export default function AdminPersonForm({
             {formError && <FeedbackMessage type="error" title={`No pudimos ${isEditing ? 'guardar los cambios' : `crear el perfil de ${roleLabel}`}`}>{formError}</FeedbackMessage>}
 
             <div className="admin-form-actions">
-                <button className="button button-primary" type="submit" disabled={isSaving}>
+                <button className="button button-secondary" type="submit" disabled={isSaving}>
                     {isSaving ? <><LoadingSpinner label="Guardando datos" /> Guardando…</> : submitLabel || (isEditing ? 'Guardar cambios' : 'Crear')}
                 </button>
             </div>

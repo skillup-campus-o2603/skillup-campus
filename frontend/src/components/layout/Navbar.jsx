@@ -115,9 +115,15 @@ export default function Navbar() {
                     <img className="brand-logo" src={isStudent || isAdministrator ? brandLogoLight : brandLogo} alt="SkillUp" />
                 </Link>
                 {isAdministrator && (
-                    <div>
-                        <p style={{ fontSize: "2.0737rem", color: "#ffffff" }}>Administrador/a</p>
-                    </div>
+                    <Link
+                        to="/controlPanelAdmin"
+                        style={{
+                            fontSize: '2.0737rem',
+                            color: '#ffffff',
+                        }}
+                    >
+                        Administrador/a
+                    </Link>
                 )}
 
                 <nav className={`main-nav ${isStudent ? 'main-nav-student' : ''}`} aria-label="Navegación principal">

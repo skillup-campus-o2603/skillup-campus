@@ -26,11 +26,11 @@ WITH nuevo_usuario AS (
     role_id
   ) VALUES
   (
-    'Carlos',
+    'Mariana',
     'Admin',
-    'carlos.admin@ejemplo.com',
-    'carlosadmin',
-    crypt('AdminSeguro123', gen_salt('bf', 10)),
+    'marianaadmin@gmail.com.com',
+    'marianaadmin',
+    crypt('marianaADMIN123', gen_salt('bf', 10)),
     'Argentina',
     'Av. Corrientes 450',
     '+54 11 4567890',
@@ -60,9 +60,9 @@ WITH nuevo_usuario AS (
   (
     'Laura',
     'Profe',
-    'laura.profe@ejemplo.com',
+    'lauraprofe@gmail.com',
     'lauraprofe',
-    crypt('ProfeSegura123', gen_salt('bf', 10)),
+    crypt('lauraPROFE123', gen_salt('bf', 10)),
     'Argentina',
     'San Martín 890',
     '+54 351 7654321',
@@ -92,7 +92,7 @@ WITH nuevo_usuario AS (
   (
     'María',
     'Marta',
-    'maria.marta@ejemplo.com',
+    'mariamarta@gmail.com',
     'mariamarta',
     crypt('mariaMARTA123', gen_salt('bf', 10)),
     'Argentina',
@@ -110,11 +110,16 @@ FROM nuevo_usuario;
 -- Categorias disponibles para el catalogo.
 INSERT INTO public.categories (name, description)
 VALUES
-  ('Programación', 'Desarrollo de software y programación'),
-  ('Diseño', 'Diseño visual y experiencia de usuario'),
-  ('Marketing', 'Marketing y comunicación digital'),
-  ('Datos', 'Análisis y gestión de datos'),
-  ('Negocios', 'Gestión y emprendimientos')
+  -- ('Programación', 'Desarrollo de software y programación'),
+  -- ('Diseño', 'Diseño visual y experiencia de usuario'),
+  -- ('Marketing', 'Marketing y comunicación digital'),
+  -- ('Datos', 'Análisis y gestión de datos'),
+  -- ('Negocios', 'Gestión y emprendimientos')
+  ('EXCEL', NULL),
+  ('DISEÑO UX/UI', NULL),
+  ('INTELIGENCIA ARTIFICIAL', NULL),
+  ('DISEÑO WEB', NULL),
+  ('DISEÑO GRÁFICO', NULL)
 ON CONFLICT (name) DO NOTHING;
 
 -- Niveles de dificultad.
@@ -126,12 +131,18 @@ ON CONFLICT (name) DO NOTHING;
 -- porque las secuencias IDENTITY pueden generar IDs distintos en cada equipo.
 WITH cursos_ejemplo (title, description, category_name, level_name, duration_minutes, price) AS (
   VALUES
-    ('Introducción al desarrollo web', 'Conocé los fundamentos de HTML, CSS y JavaScript para crear sitios web.', 'Programación', 'Principiante', 960, 0.00::numeric),
-    ('Diseño de experiencias digitales', 'Aprendé principios de UX/UI y diseño de interfaces centradas en las personas.', 'Diseño', 'Principiante', 720, 0.00::numeric),
-    ('Primeros pasos en análisis de datos', 'Explorá datos, identificá patrones y comunicá hallazgos.', 'Datos', 'Principiante', 840, 0.00::numeric),
-    ('Python desde cero', 'Introducción a variables, estructuras de control, funciones y colecciones.', 'Programación', 'Principiante', 1200, 0.00::numeric),
-    ('Marketing digital para emprendedores', 'Conocé los fundamentos de contenidos, campañas y métricas digitales.', 'Marketing', 'Principiante', 600, 0.00::numeric),
-    ('Gestión de proyectos', 'Planificación, seguimiento y colaboración en proyectos de equipos.', 'Negocios', 'Intermedio', 900, 0.00::numeric)
+    -- ('Introducción al desarrollo web', 'Conocé los fundamentos de HTML, CSS y JavaScript para crear sitios web.', 'Programación', 'Principiante', 960, 0.00::numeric),
+    -- ('Diseño de experiencias digitales', 'Aprendé principios de UX/UI y diseño de interfaces centradas en las personas.', 'Diseño', 'Principiante', 720, 0.00::numeric),
+    -- ('Primeros pasos en análisis de datos', 'Explorá datos, identificá patrones y comunicá hallazgos.', 'Datos', 'Principiante', 840, 0.00::numeric),
+    -- ('Python desde cero', 'Introducción a variables, estructuras de control, funciones y colecciones.', 'Programación', 'Principiante', 1200, 0.00::numeric),
+    -- ('Marketing digital para emprendedores', 'Conocé los fundamentos de contenidos, campañas y métricas digitales.', 'Marketing', 'Principiante', 600, 0.00::numeric),
+    -- ('Gestión de proyectos', 'Planificación, seguimiento y colaboración en proyectos de equipos.', 'Negocios', 'Intermedio', 900, 0.00::numeric)
+    ('Excel práctico, construcción de dashboards y análisis de datos', 'Transformá datos complejos en dashboards e informes ejecutivos mediante tablas dinámicas, funciones avanzadas y automatización de procesos clave.', 'EXCEL', 'Principiante', 960, 0.00::numeric),
+    ('Descubrí el mundo del diseño UX/UI, transformá ideas en experiencias digitales', 'Aprendé a crear experiencias digitales intuitivas y visualmente atractivas, a tu propio ritmo y con el acompañamiento constante de mentores expertos.', 'DISEÑO UX/UI', 'Principiante', 720, 0.00::numeric),
+    ('Inteligencia artificial aplicada, creá prompts y automatizaciones reales', 'Dominá herramientas generativas de IA para automatizar tareas, redactar prompts avanzados y optimizar tus flujos de trabajo diarios sin necesidad de programar.', 'INTELIGENCIA ARTIFICIAL', 'Principiante', 840, 0.00::numeric),
+    ('Desarrollo de app con Vibe Coding, diseñá tu primera app con ia', 'Desarrollá habilidades para iterar rápido, escalar proyectos y diseñar estrategias de distribución y posicionamiento que aseguran el éxito de tu producto.', 'INTELIGENCIA ARTIFICIAL', 'Principiante', 1200, 0.00::numeric),
+    ('Desarrollo Web desde Cero, construí tu primer sitio web interactivo', 'Construí sitios y aplicaciones web interactivas desde cero aprendiendo la estructura, el diseño y la lógica detrás del desarrollo de software moderno.', 'DISEÑO WEB', 'Principiante', 600, 0.00::numeric),
+    ('Packaging creativo, desde la idea al empaque real', 'Aprendé a conceptualizar, estructurar y proyectar envases atractivos y prácticos que potencien el valor de marca y conquisten al público.', 'DISEÑO GRÁFICO', 'Intermedio', 900, 0.00::numeric)
 )
 INSERT INTO public.courses (title, description, category_id, level_id, duration_minutes, price, image_url)
 SELECT c.title, c.description, cat.id, lvl.id, c.duration_minutes, c.price, NULL

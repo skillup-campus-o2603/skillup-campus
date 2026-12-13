@@ -79,7 +79,7 @@ export default function ControlPanelAdmin() {
                     <strong>{courses.length} {courses.length === 1 ? 'curso' : 'cursos'}</strong>
                     <span> registrados en el catálogo</span>
                 </div>
-                <Link className="button button-accent" to="/createCourse">+ Crear curso</Link>
+                <Link className="button button-accent" to="/createCourse">Crear curso</Link>
             </div>
 
             {notice && <FeedbackMessage type="success">{notice}</FeedbackMessage>}

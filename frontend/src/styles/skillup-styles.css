@@ -479,12 +479,18 @@ html {
 .button-danger {
     border-color: var(--error-200);
     background: #ffffff;
-    color: var(--error-700);
+    color: var(--error-500);
 }
 
 .button-danger:hover:not(:disabled) {
-    border-color: var(--error-700);
-    background: var(--error-100);
+    border-color: var(--error-500);
+    background: var(--error-500);
+}
+
+.button-danger.button-danger-ghost:hover:not(:disabled) {
+    background: var(--error-500);
+    border-color: var(--error-500);
+    color: var(--color-surface);
 }
 
 .nav-user-name {
@@ -2929,8 +2935,12 @@ textarea:focus-visible {
     border: 1px solid var(--primary-300);
 }
 
+.admin-courses-table tbody tr:hover .button-danger {
+    background: var(--secondary-100);
+}
+
 .admin-courses-table tbody tr .button-danger:hover {
-    background-color: var(--error-700);
+    background-color: var(--error-500);
     color: var(--color-surface);
 }
 
@@ -3077,8 +3087,12 @@ textarea:focus-visible {
     justify-content: center;
 }
 
+.admin-table tbody tr:hover td {
+    background: var(--secondary-100);
+}
+
 .admin-course-form-page>.back-link {
-    margin: 0 0 1.25rem;
+    margin: 0 0 0.1rem;
 }
 
 .admin-form-grid {
@@ -3163,7 +3177,6 @@ textarea:focus-visible {
 }
 
 .admin-form-card {
-    max-width: 860px;
     padding: clamp(1.2rem, 3vw, 2rem);
     border: 1px solid var(--color-border);
     background: #fff;
@@ -4659,7 +4672,7 @@ textarea:focus-visible {
     gap: 1rem;
     margin: 1.5rem 0 1rem;
     padding: 1rem 1.1rem;
-    border: 1px solid rgb(9 14 149 / 12%);
+    border: 1px solid var(--secondary-500);
     border-radius: 12px;
     background: #ffffff;
 }
@@ -4722,14 +4735,14 @@ textarea:focus-visible {
 
 .course-module-card {
     overflow: hidden;
-    border: 1px solid rgb(9 14 149 / 15%);
+    border: 1px solid var(--secondary-500);
     border-radius: 14px;
     background: #ffffff;
     box-shadow: 0 8px 22px rgb(9 14 149 / 5%);
 }
 
 .course-module-card.is-open {
-    border-color: var(--primary-400, #666bff);
+    border-color: var(--secondary-500);
 }
 
 .course-module-heading {
@@ -4762,7 +4775,7 @@ textarea:focus-visible {
     height: 34px;
     place-items: center;
     border-radius: 50%;
-    background: var(--primary-100, #eeeeff);
+    background: var(--secondary-300);
     color: var(--color-surface, #090e95);
     font-size: 0.8rem;
     font-weight: 800;
@@ -4788,7 +4801,7 @@ textarea:focus-visible {
 
 .course-module-chevron {
     margin-left: auto;
-    color: var(--secondary-600, #c44c08);
+    color: var(--primary-500, #c44c08);
     font-size: 1.4rem;
     font-weight: 700;
 }
@@ -4802,7 +4815,7 @@ textarea:focus-visible {
 
 .course-module-body {
     padding: 0 1.1rem 1.1rem;
-    border-top: 1px solid rgb(9 14 149 / 10%);
+    border-top: 1px solid var(--secondary-500);
 }
 
 .content-lessons-empty {
@@ -4825,9 +4838,9 @@ textarea:focus-visible {
     justify-content: space-between;
     gap: 1rem;
     padding: 0.95rem;
-    border: 1px solid rgb(9 14 149 / 10%);
+    border: 1px solid var(--secondary-500);
     border-radius: 10px;
-    background: var(--surface-50, #fafaff);
+    background: var(--secondary-50);
 }
 
 .course-lesson-main {
@@ -4931,9 +4944,9 @@ textarea:focus-visible {
     align-items: center;
     gap: 0.55rem;
     padding: 0.25rem 0.55rem 0.25rem 0.3rem;
-    border: 1px solid rgb(9 14 149 / 16%);
+    border: transparent;
     border-radius: var(--radius-pill);
-    background: #fff;
+    background: var(--secondary-500);
     color: var(--primary-800);
     cursor: pointer;
     transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
@@ -5456,6 +5469,11 @@ textarea:focus-visible {
     border: 0;
     background: transparent;
     color: #ffffff;
+}
+
+.nav-profile-student .nav-profile-trigger:hover {
+    background: var(--primary-100);
+    box-shadow: 0 4px 14px rgb(9 14 149 / 8%);
 }
 
 .nav-profile-student .nav-profile-trigger-name {
