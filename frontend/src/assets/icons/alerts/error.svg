@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img">
-  <circle cx="12" cy="12" r="9" stroke="#C62828" stroke-width="1.8"/>
-  <path d="M12 7.5v5.4M12 16.4h.01" stroke="#C62828" stroke-width="2" stroke-linecap="round"/>
-</svg>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22"><defs><style>.cls-1{fill:none;stroke:#e53935;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5px;}.cls-2{fill:#e53935;}</style></defs><title>2 Error</title><ellipse class="cls-1" cx="11" cy="10.9" rx="10" ry="9.88"/><path class="cls-2" d="M10.16,15.91a.84.84,0,0,1,.22-.6.82.82,0,0,1,.64-.24.79.79,0,0,1,.87.84.79.79,0,0,1-.22.58.84.84,0,0,1-.65.24.82.82,0,0,1-.64-.24A.79.79,0,0,1,10.16,15.91Zm1.48-2.49H10.32l-.1-8.15h1.53Z"/></svg>

@@ -1,6 +1,6 @@
 # Frontend — SkillUp Campus
 
-Aplicación web de SkillUp Campus construida con **React, Vite y React Router**. El frontend consume los endpoints REST de Express y aplica los lineamientos de Marketing, Diseño Gráfico y UX/UI entregados en el material de las semanas 1 a 5.
+Aplicación web de SkillUp Campus construida con **React, Vite y React Router**. El frontend consume los endpoints REST de Express y aplica los lineamientos de Marketing, Diseño Gráfico y UX/UI entregados en el material de las semanas 1 a 6.
 
 ## Requisitos
 
@@ -39,6 +39,12 @@ npm run preview
 | Inscribirse a un curso | `POST /api/enrollments` | Sí, rol `Student` |
 | Consultar mis inscripciones | `GET /api/enrollments/me` | Sí, rol `Student` |
 | Consultar dashboard del estudiante | `GET /api/dashboard` | Sí, rol `Student` |
+| Consultar módulos del curso | `GET /api/courses/:courseId/modules` | Sí, estudiante inscripto / docente asignado / admin |
+| Consultar lecciones y progreso | `GET /api/modules/:moduleId/lessons` | Sí, estudiante inscripto / docente asignado / admin |
+| Completar una lección | `POST /api/lessons/:id/complete` | Sí, rol `Student` |
+| Consultar perfil propio | `GET /api/profile` | Sí, cualquier rol autenticado |
+| Actualizar datos/foto del perfil | `PUT /api/profile` (`multipart/form-data`) | Sí, cualquier rol autenticado |
+| Cambiar contraseña | `PUT /api/profile` (JSON con `currentPassword` y `newPassword`) | Sí, cualquier rol autenticado |
 | Crear curso | `POST /api/courses` | Sí, rol `Administrator` |
 | Editar curso | `PUT /api/courses/:id` | Sí, rol `Administrator` |
 | Eliminar curso | `DELETE /api/courses/:id` | Sí, rol `Administrator` |
@@ -55,7 +61,9 @@ El login guarda el JWT y los datos básicos del usuario en `localStorage`, respe
 | `/lostPassword` | Información de estado; no hay endpoint de recuperación de contraseña |
 | `/courses` | Catálogo público consultado desde la API |
 | `/courses/:id` | Detalle público del curso; permite inscribirse a estudiantes autenticados |
-| `/dashboard` | Panel del estudiante con inscripciones, métricas y progreso; requiere rol `Student` |
+| `/dashboard` | Panel del estudiante con inscripciones, módulos, métricas y progreso; requiere rol `Student` |
+| `/courses/:courseId/start` | Reproductor secuencial de lecciones; requiere rol `Student` y estar inscripto en el curso |
+| `/profile` | Consulta y edición de datos personales, foto y contraseña; requiere sesión |
 | `/controlPanelAdmin` | Administración de cursos; requiere rol `Administrator` |
 | `/createCourse` | Alta de curso; requiere rol `Administrator` |
 | `/editCourse/:id` | Edición de curso; requiere rol `Administrator` |
@@ -84,7 +92,6 @@ src/assets/
 ├── banners/        # SVG de marca/banner entregado por Diseño
 ├── certificates/   # PDF de certificado de referencia
 ├── courses/        # Recursos geométricos de las cuatro miniaturas de curso
-├── landing/        # Ilustración SVG del hero
 ├── testimonials/  # Emblema, logotipo y piezas visuales del prototipo de reseñas
 └── icons/
     ├── alerts/     # Íconos provisionales de éxito, error, advertencia e información
@@ -128,7 +135,7 @@ Los textos aprobados por Marketing se encuentran en `src/content/marketingCopy.j
 
 - El diseño de testimonios queda preparado, pero no se inventan reseñas de alumnos: no hay endpoint de reseñas disponible para alimentar esa sección.
 - No se inventan descuentos ni precios. Los precios visibles provienen de la API.
-- El PDF de certificado se conserva como referencia visual; no se publica como certificado descargable de usuarios.
+- El PDF disponible es un certificado de muestra con datos ilustrativos y se ofrece únicamente para probar el modal/descarga del prototipo; no es un certificado personalizado ni una emisión oficial del usuario.
 - La recuperación de contraseña muestra un estado informativo porque no hay endpoint de recuperación.
 - Los íconos de navegación de estudiante quedan almacenados en `src/assets/icons/navigation/`; las vistas de Mis cursos y Certificados no se implementan como funcionalidades nuevas en esta entrega.
 - No se modificó el backend.
@@ -136,3 +143,72 @@ Los textos aprobados por Marketing se encuentran en `src/content/marketingCopy.j
 ## Landing y contenido visual
 
 El hero usa la ilustración SVG local entregada por Diseño. Los beneficios usan íconos SVG dibujados en el componente porque el ZIP contiene la referencia visual, pero no archivos SVG individuales de esos tres íconos. Los cursos usan `imageUrl` de la API cuando existe; si no, se muestra el arte geométrico local entregado por Diseño o un fallback gráfico. El anuncio superior reproduce el texto promocional del prototipo; los precios y descuentos de las tarjetas no se inventan y los importes siguen viniendo de la API.
+
+## Administración, profesores y contenido (Semana 6)
+
+La administración consume los endpoints protegidos de `/api/admin` y todas las peticiones envían el JWT del administrador:
+
+- `GET /api/admin/users`: listado general de usuarios y rol asignado (solo consulta).
+- `GET /api/admin/students`: listado de perfiles de estudiantes (solo consulta; el backend no ofrece CRUD de estudiantes).
+- `GET /api/admin/teachers`, `POST /api/admin/teachers`, `PUT /api/admin/teachers/:id` y `DELETE /api/admin/teachers/:id`: gestión de profesores. El identificador de la ruta es `teacher_id`, no `user_id`.
+- `GET /api/admin/administrators`, `POST /api/admin/administrators`, `PUT /api/admin/administrators/:id` y `DELETE /api/admin/administrators/:id`: gestión de administradores. El identificador de la ruta es `admin_id`, no `user_id`.
+- La edición de perfiles no cambia contraseñas ni roles. La creación asigna automáticamente el rol correspondiente desde el backend.
+- La interfaz confirma las eliminaciones y explica los conflictos: profesores asignados a cursos, autoeliminación de administradores y protección del último administrador.
+
+La sección `src/components/admin/AdminSectionNav.jsx` unifica la navegación administrativa. Las vistas de `users`, `students`, `teachers` y `admins` se protegen para `Administrator`.
+
+### Módulos y lecciones
+
+`src/api/modules.js` y `src/api/lessons.js` integran el contenido de cursos:
+
+- `GET` y `POST /api/courses/:courseId/modules`.
+- `PUT` y `DELETE /api/modules/:id`.
+- `GET` y `POST /api/modules/:moduleId/lessons`.
+- `PUT` y `DELETE /api/lessons/:id`.
+
+La ruta `/courses/:courseId/content` queda destinada a la gestión de módulos y lecciones para administradores y docentes asignados. Si un estudiante abre esa ruta, se lo redirige a `/courses/:courseId/start`, que presenta el recorrido secuencial de aprendizaje. Administradores y docentes asignados pueden crear, editar y eliminar módulos y lecciones; los conflictos `409` se explican sin eliminar elementos de la interfaz.
+
+El panel docente utiliza el catálogo público como punto de entrada porque la API actual no incluye un endpoint para listar exclusivamente los cursos asignados al profesor. El servidor comprueba la asignación al intentar abrir el contenido y devuelve `403` para cursos no asignados.
+
+### Rutas agregadas o ampliadas
+
+| Ruta | Acceso |
+| --- | --- |
+| `/users` | Administrator |
+| `/students` | Administrator |
+| `/teachers` | Administrator |
+| `/createTeacher` | Administrator |
+| `/editTeacher/:id` | Administrator |
+| `/admins` | Administrator |
+| `/createAdmin` | Administrator |
+| `/editAdmin/:id` | Administrator |
+| `/courses/:courseId/content` | Administrator, Teacher asignado, Student inscripto |
+| `/controlPanel` | Teacher |
+
+## Perfil, seguridad y recorrido de inscripción
+
+- `/profile` permite editar los datos personales y la imagen mediante `GET /api/profile` y `PUT /api/profile` con `multipart/form-data`.
+- El cambio de contraseña utiliza el mismo `PUT /api/profile`, pero envía JSON con `currentPassword` y `newPassword`. El frontend valida una longitud mínima de 8 caracteres y confirma que ambos campos nuevos coincidan. El mensaje HTTP 401 por contraseña actual incorrecta no invalida la sesión; otros 401 autenticados sí activan el cierre de la sesión rechazada.
+- En el detalle de curso, los visitantes que presionan «Inscribirme gratis» ven el modal «¿Ya tenés cuenta o querés crear una?». Los enlaces de Login y Registro conservan el curso de origen para regresar a ese detalle después de autenticarse.
+- El Navbar de estudiantes incluye buscador de cursos, Mi aprendizaje, Cursos y un menú de perfil con Mi perfil, Soporte, Contacto y Cerrar sesión.
+- El buscador del Navbar envía `?search=` a `/courses`; el catálogo filtra por título, descripción, nivel y categoría.
+
+## Dashboard y prototipo de Valentina
+
+- `/dashboard` conserva el Empty State cuando no existen inscripciones y usa la ilustración local entregada por Diseño.
+- Cuando hay cursos, combina `GET /api/enrollments/me` y `GET /api/dashboard`; obtiene también el primer módulo del curso destacado mediante `GET /api/courses/:courseId/modules` para mostrar contenido real junto al estado y progreso.
+- El progreso se muestra solamente cuando la API devuelve un porcentaje. Si el curso todavía no tiene lecciones, el frontend indica que el progreso aún no está disponible.
+- No se inventan cantidad de sesiones, disponibilidad de tutoría, testimonios reales, progreso ni certificados. Esos datos requieren contenido o endpoints adicionales.
+
+### Reproductor de aprendizaje y progreso (camino de Valentina)
+
+- `/courses/:courseId/start` obtiene el curso, sus módulos y las lecciones de cada módulo usando `GET /api/courses/:courseId/modules` y `GET /api/modules/:moduleId/lessons`.
+- Los módulos y las lecciones se ordenan por `position`. El reproductor abre la primera lección pendiente y permite volver a consultar las ya completadas; las lecciones futuras permanecen bloqueadas para mantener el recorrido secuencial.
+- El campo `media_url` admite enlaces de YouTube, Vimeo y archivos MP4/WEBM/OGG directos. Si no hay video, se muestra el texto de la lección y un estado visual de material de lectura. Los enlaces externos se abren fuera de SkillUp.
+- El botón «Siguiente» ejecuta `POST /api/lessons/:id/complete` con JWT y sin body. El backend verifica la inscripción y registra `completed` y `completed_at` en `lesson_progress` sin duplicar registros.
+- Después de cada avance, el reproductor actualiza el estado local con la respuesta del servidor y busca la siguiente lección pendiente, incluso si pertenece al siguiente módulo. Al volver al Dashboard, `GET /api/dashboard` entrega el porcentaje actualizado.
+- Si todas las lecciones están completadas, se muestra el modal de felicitaciones y la medalla del handoff de Diseño. El certificado y el PDF que acompañan al prototipo son muestras con datos ilustrativos; no representan una emisión personalizada. El MVP todavía no contempla la emisión automática de certificados.
+
+## Estilos activos
+
+Todo el CSS nuevo y existente que utiliza la aplicación permanece en `src/styles/skillup-styles.css`. No crear ni importar hojas CSS alternativas: ese archivo es la única hoja activa desde `src/main.jsx`.

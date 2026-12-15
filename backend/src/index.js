@@ -7,6 +7,7 @@ const sequelize = require('./config/database');
 const app = express();
 
 const PORT = process.env.PORT || 3001;
+const path = require('path');
 
 const courseRoutes = require('./routes/courseRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -16,6 +17,10 @@ const categoryRoutes = require('./routes/categoryRoutes');
 const levelRoutes = require('./routes/levelRoutes');
 const enrollmentRoutes = require('./routes/enrollmentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const moduleRoutes = require('./routes/moduleRoutes');
+const lessonRoutes = require('./routes/lessonRoutes');
+const profileRoutes = require('./routes/profileRoutes');
 
 app.use(cors());
 app.use(express.json());
@@ -32,6 +37,17 @@ app.use('/api/levels', levelRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
 // Dashboard del estudiante
 app.use('/api/dashboard', dashboardRoutes);
+// Rutas Admin
+app.use('/api/admin', adminRoutes);
+app.use('/api', moduleRoutes);
+app.use('/api', lessonRoutes);
+// Rutas del perfil del usuario
+app.use('/api/profile', profileRoutes);
+
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, '../uploads'))
+);
 
 // Ruta inicial
 app.get('/', (req, res) => {
@@ -44,6 +60,38 @@ app.get('/', (req, res) => {
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'ok'
+  });
+});
+
+// Manejo de rutas inexistentes
+app.use((req, res, next) => {
+  const error = new Error(`Ruta no encontrada: ${req.method} ${req.originalUrl}`);
+  error.status = 404;
+  next(error);
+});
+
+// Middleware global de manejo de errores
+app.use((err, req, res, next) => {
+  console.error('Error no controlado:', err);
+
+  // Si ya se enviaron encabezados, delegar el error a Express.
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const statusCode = err.status || err.statusCode || 500;
+
+  const message = statusCode >= 500
+    ? 'Error interno del servidor'
+    : err.message || 'Ocurrió un error en la solicitud';
+
+  res.status(statusCode).json({
+    success: false,
+    message,
+    error: message,
+    ...(process.env.NODE_ENV === 'development' && {
+      detalles: err.message
+    })
   });
 });
 

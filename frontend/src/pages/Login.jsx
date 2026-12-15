@@ -38,12 +38,21 @@ export default function Login() {
         try {
             const user = await signIn({ email, password });
             const requestedPath = location.state?.from?.pathname;
+            const pendingEnrollment = location.state?.pendingEnrollment;
+            const pendingCourseId = Number(pendingEnrollment?.courseId);
             const homeByRole = {
                 Administrator: '/controlPanelAdmin',
                 Teacher: '/controlPanel',
                 Student: '/dashboard',
             };
-            navigate(requestedPath && requestedPath !== '/login' ? requestedPath : homeByRole[user.role] || '/courses', { replace: true });
+            if (user.role === 'Student' && Number.isInteger(pendingCourseId) && pendingCourseId > 0) {
+                navigate('/dashboard', {
+                    replace: true,
+                    state: { pendingEnrollment: { courseId: pendingCourseId } },
+                });
+            } else {
+                navigate(requestedPath && requestedPath !== '/login' ? requestedPath : homeByRole[user.role] || '/courses', { replace: true });
+            }
         } catch (requestError) {
             setError(getFriendlyApiMessage(requestError, 'login'));
         } finally {
@@ -55,16 +64,11 @@ export default function Login() {
         <section className="auth-page">
             <div className="auth-layout">
                 <aside className="auth-aside">
-                    <img className="auth-aside-kicker" src="../src/assets/brand/skillup-logo-footer.svg" alt="Logo SkillUp"></img>
-                    <br /><br />
                     <h1>{landingCopy.loginTitle}</h1>
+                    <br /> <br /> <br />
                     <p>{landingCopy.loginSubtitle}</p>
-                    {/* <div className="auth-aside-decoration" aria-hidden="true">
-                        <span className="auth-orbit orbit-a" />
-                        <span className="auth-orbit orbit-b" />
-                        <span className="auth-star">✦</span>
-                        <span className="auth-aside-badge">Aprender · Crecer · Avanzar</span>
-                    </div> */}
+                    <br /> <br /> <br />
+                    <img className="auth-aside-kicker" src="../src/assets/brand/engranaje_blanco.svg" alt="Logo SkillUp"></img>
                 </aside>
 
                 <div className="auth-card">
@@ -115,12 +119,15 @@ export default function Login() {
                         {error && <FeedbackMessage type="error">{error}</FeedbackMessage>}
 
                         <button className="button button-primary button-full" type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? <><LoadingSpinner label="Ingresando" /> Ingresando…</> : 'Ingresar y seguir aprendiendo'}
+                            {isSubmitting ? <>
+                                <LoadingSpinner
+                                    label="Ingresando"
+                                /> Ingresando…</> : 'Ingresar y seguir aprendiendo'}
                         </button>
                     </form>
 
                     <p className="auth-footnote">
-                        ¿Todavía no tenés cuenta? <Link to="/register">Registrate acá - Estudiante</Link>
+                        ¿Todavía no tenés cuenta? <Link to="/register" state={location.state}>Registrate acá - Estudiante</Link>
                     </p>
                     <Link className="back-link" to="/">← Volver al inicio</Link>
                 </div>

@@ -21,3 +21,9 @@ build/
 
 # Cobertura de pruebas
 coverage/
+
+backend/database/seedUsers.js
+
+# Imágenes de perfil almacenadas localmente
+uploads/
+.vscode/bookmarks.json

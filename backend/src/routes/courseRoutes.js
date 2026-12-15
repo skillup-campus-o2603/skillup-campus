@@ -10,12 +10,14 @@ const {
 
 const authMiddleware = require('../middlewares/authMiddleware');
 const roleMiddleware = require('../middlewares/roleMiddleware');
+const optionalAuthMiddleware = require('../middlewares/optionalAuthMiddleware');
 
 const router = express.Router();
 
 // Rutas públicas
-router.get('/', getCourses);
-router.get('/:id', getCourseById);
+// Consultas públicas con identificación opcional del usuario
+router.get('/', optionalAuthMiddleware, getCourses);
+router.get('/:id', optionalAuthMiddleware, getCourseById);
 
 // Crear curso - solo administradores
 router.post(

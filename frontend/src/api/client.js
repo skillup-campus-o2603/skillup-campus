@@ -9,13 +9,25 @@ export class ApiError extends Error {
     }
 }
 
+/** Resuelve rutas del backend (por ejemplo, imágenes servidas desde /uploads). */
+export function resolveApiUrl(resourcePath) {
+    if (!resourcePath) return '';
+    if (/^https?:\/\//i.test(resourcePath)) return resourcePath;
+
+    const normalizedPath = resourcePath.startsWith('/') ? resourcePath : `/${resourcePath}`;
+    return `${API_BASE_URL}${normalizedPath}`;
+}
+
 export async function apiRequest(path, { method = 'GET', body, token, headers = {}, signal } = {}) {
     const requestHeaders = {
         Accept: 'application/json',
         ...headers,
     };
 
-    if (body !== undefined) {
+    const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+
+    // El navegador debe establecer automáticamente el boundary de multipart/form-data.
+    if (body !== undefined && !isFormData) {
         requestHeaders['Content-Type'] = 'application/json';
     }
 
@@ -28,7 +40,7 @@ export async function apiRequest(path, { method = 'GET', body, token, headers = 
         response = await fetch(`${API_BASE_URL}${path}`, {
             method,
             headers: requestHeaders,
-            body: body === undefined ? undefined : JSON.stringify(body),
+            body: body === undefined ? undefined : (isFormData ? body : JSON.stringify(body)),
             signal,
         });
     } catch (error) {
@@ -50,9 +62,15 @@ export async function apiRequest(path, { method = 'GET', body, token, headers = 
         payload = text ? { message: text } : null;
     }
 
-    // Si una operación autenticada recibe 401, el JWT ya no es válido
-    // para el servidor. AuthProvider escucha este evento y elimina esa sesión.
-    if (token && response.status === 401 && typeof window !== 'undefined') {
+    // Un 401 normalmente invalida el JWT y AuthProvider debe cerrar esa sesión.
+    // Excepción: al cambiar la contraseña, el backend también responde 401 cuando
+    // la contraseña actual es incorrecta. En ese caso la sesión sigue siendo válida.
+    const isWrongCurrentPassword =
+        path.split('?')[0] === '/api/profile'
+        && String(method).toUpperCase() === 'PUT'
+        && /la contraseña actual es incorrecta/i.test(String(payload?.message || ''));
+    
+    if (token && response.status === 401 && !isWrongCurrentPassword && typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('skillup:session-expired', { detail: { token } }));
     }
 

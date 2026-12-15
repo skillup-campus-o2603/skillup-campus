@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getCourseById } from '../api/courses.js';
 import { createEnrollment, getMyEnrollments } from '../api/enrollments.js';
@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
+import AccountChoiceModal from '../components/feedback/AccountChoiceModal.jsx';
 import { getCourseDescription, getCourseDurationLabel, getCourseLevelLabel, getCourseTitle } from '../content/marketingCopy.js';
 import { getFriendlyApiMessage, marketingMessages } from '../utils/apiMessages.js';
 
@@ -30,7 +31,9 @@ export default function DetailsCourse() {
     const [isEnrolling, setIsEnrolling] = useState(false);
     const [enrollmentFeedback, setEnrollmentFeedback] = useState(null);
     const [enrollmentCheckMessage, setEnrollmentCheckMessage] = useState('');
+    const [showAccountModal, setShowAccountModal] = useState(false);
     const isStudent = isAuthenticated && user?.role === 'Student';
+    const closeAccountModal = useCallback(() => setShowAccountModal(false), []);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -38,7 +41,7 @@ export default function DetailsCourse() {
         setError('');
         setCourse(null);
 
-        getCourseById(id, { signal: controller.signal })
+        getCourseById(id, { signal: controller.signal, token })
             .then(setCourse)
             .catch((requestError) => {
                 if (requestError.name !== 'AbortError') setError(getFriendlyApiMessage(requestError, 'courseDetails'));
@@ -48,7 +51,7 @@ export default function DetailsCourse() {
             });
 
         return () => controller.abort();
-    }, [id]);
+    }, [id, token]);
 
     // Verifica si el estudiante ya está inscripto para evitar ofrecerle
     // una segunda inscripción. El backend igualmente valida los duplicados.
@@ -126,7 +129,7 @@ export default function DetailsCourse() {
     return (
         <section className="container page-section course-detail-page">
             <Link className="back-link" to="/courses">← Volver al catálogo</Link>
-            <div className="course-detail-card">
+            <div className="course-detail-card course-detail-card-v2">
                 <div className="course-detail-visual"><CourseThumbnail course={course} /></div>
                 <div className="course-detail-content">
                     <span className="eyebrow">{course.category?.name || 'CURSO SKILLUP'}</span>
@@ -148,16 +151,13 @@ export default function DetailsCourse() {
                         {enrollmentCheckMessage && <FeedbackMessage type="info">{enrollmentCheckMessage}</FeedbackMessage>}
 
                         {!isAuthenticated && (
-                            <>
-                                <p className="course-enrollment-note">Iniciá sesión con tu cuenta de estudiante para inscribirte en este curso.</p>
-                                <Link
-                                    className="button button-primary"
-                                    to="/login"
-                                    state={{ from: { pathname: `/courses/${course.id}` } }}
-                                >
-                                    Iniciar sesión para inscribirme
-                                </Link>
-                            </>
+                            <button
+                                className="button button-primary course-enroll-guest-button"
+                                type="button"
+                                onClick={() => setShowAccountModal(true)}
+                            >
+                                {Number(course.price) === 0 ? 'Inscribirme gratis' : 'Inscribirme'}
+                            </button>
                         )}
 
                         {isStudent && enrollmentStatus === 'checking' && (
@@ -175,16 +175,35 @@ export default function DetailsCourse() {
                                 <FeedbackMessage type="success" title="¡Inscripción confirmada!">
                                     {enrollmentFeedback?.type === 'success' ? enrollmentFeedback.message : 'Ya estás inscripto en este curso.'}
                                 </FeedbackMessage>
-                                <Link className="button button-primary" to="/dashboard">Ver en mi aprendizaje</Link>
+                                <div className="course-enrolled-actions">
+                                    <Link className="button button-outline" to="/dashboard">Mi aprendizaje</Link>
+                                    {/* <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link> */}
+                                    <Link className="button button-primary" to={`/courses/${course.id}/start`}>Comenzar curso</Link>
+                                </div>
                             </div>
                         )}
 
-                        {isAuthenticated && !isStudent && (
+                        {isAuthenticated && user?.role === 'Teacher' && (
+                            <Link className="button button-outline" to={`/courses/${course.id}/content`}>Consultar contenido del curso</Link>
+                        )}
+
+                        {isAuthenticated && user?.role === 'Administrator' && (
+                            <Link className="button button-outline" to={`/courses/${course.id}/content`}>Gestionar contenido del curso</Link>
+                        )}
+
+                        {isAuthenticated && !isStudent && user?.role !== 'Teacher' && user?.role !== 'Administrator' && (
                             <FeedbackMessage type="info">La inscripción está disponible únicamente para cuentas de estudiante.</FeedbackMessage>
                         )}
                     </div>
                 </div>
             </div>
+            {showAccountModal && (
+                <AccountChoiceModal
+                    coursePath={`/courses/${course.id}`}
+                    courseId={course.id}
+                    onClose={closeAccountModal}
+                />
+            )}
         </section>
     );
 }

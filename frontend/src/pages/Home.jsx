@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { getCourses } from '../api/courses.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
@@ -11,7 +12,7 @@ import studentLucas from '../assets/testimonials/student-lucas.svg';
 import studentMartin from '../assets/testimonials/student-martin.svg';
 import studentKyoco from '../assets/testimonials/student-kyoco.svg';
 import studentCarlos from '../assets/testimonials/student-carlos.svg';
-import cardLogo from '../assets/testimonials/card-logo.svg';
+import cardLogo from '../assets/testimonials/card-logo-20off.svg';
 import studentValeria from '../assets/testimonials/student-valeria.svg';
 
 const TESTIMONIALS = [
@@ -71,13 +72,14 @@ function formatPrice(price) {
 
 export default function Home() {
     const { pathname, hash, key } = useLocation();
+    const { token } = useAuth();
     const [featuredCourses, setFeaturedCourses] = useState([]);
     const [coursesLoading, setCoursesLoading] = useState(true);
     const [coursesError, setCoursesError] = useState('');
 
     useEffect(() => {
         const controller = new AbortController();
-        getCourses({ signal: controller.signal })
+        getCourses({ signal: controller.signal, token })
             .then((courses) => setFeaturedCourses(courses.slice(0, 6)))
             .catch((requestError) => {
                 if (requestError.name !== 'AbortError') setCoursesError(getFriendlyApiMessage(requestError, 'courseList'));
@@ -86,7 +88,7 @@ export default function Home() {
                 if (!controller.signal.aborted) setCoursesLoading(false);
             });
         return () => controller.abort();
-    }, []);
+    }, [token]);
 
     useEffect(() => {
         if (pathname !== '/' || !hash) return;
@@ -106,7 +108,7 @@ export default function Home() {
                         <div className="landing-hero-photo-wrap">
                             <img
                                 className="landing-hero-photo"
-                                src="../src/assets/landing/hero-landing.svg"
+                                src="../src/assets/banners/Imagen_banner_SVG.svg"
                                 alt="Estudiantes usando una computadora portátil"
                                 fetchPriority="high"
                             />
@@ -114,9 +116,11 @@ export default function Home() {
                     </div>
 
                     <div className="landing-hero-copy">
-                        <h1 id="landing-title">{landingCopy.heroTitleFirst}</h1>
-                        <h1 id="landing-title">{landingCopy.heroTitleSecond}</h1>
-                        <h1 id="landing-title">{landingCopy.heroTitleThird}</h1>
+                        <h1 id="landing-title">
+                            <span>{landingCopy.heroTitleFirst}</span>
+                            <span>{landingCopy.heroTitleSecond}</span>
+                            <span>{landingCopy.heroTitleThird}</span>
+                        </h1>
 
                         <p className="hero-subtitle">
                             <strong>{landingCopy.heroSubtitleBoldStart}</strong>
@@ -137,7 +141,7 @@ export default function Home() {
                     <div className="landing-section-heading landing-section-heading-left-aligned">
                         {/* <span className="eyebrow">NUESTROS DIFERENCIALES</span> */}
                         <h2 id="benefits-title" className="benefits-title">{landingCopy.benefitsTitle}</h2>
-                        <p>Recursos y acompañamiento para que puedas avanzar a tu ritmo.</p>
+                        <p>Recursos y acompañamiento para que avances a tu ritmo.</p>
                     </div>
 
                     <div className="benefit-feature-grid">
@@ -148,13 +152,12 @@ export default function Home() {
                                 </div>
                                 <div className="benefit-feature-copy">
                                     <h3>{benefit.title}</h3>
-                                    <br /> <br />
-                                    <p>{benefit.description}</p>
                                     <br />
+                                    <p>{benefit.description}</p>
                                     <Link
                                         className="button button-primary button-small"
                                         to="/#contacto"
-                                        style={{ display: 'block', width: 'fit-content', margin: '0 auto' }}>
+                                    >
                                         {benefit.action}
                                     </Link>
                                 </div>
@@ -175,7 +178,7 @@ export default function Home() {
                         </Link> */}
                     </div>
 
-                    {coursesLoading && <div className="loading-state"><LoadingSpinner label="Cargando cursos" /> Cargando cursos…</div>}
+                    {coursesLoading && <div className="loading-state"><LoadingSpinner label="Cargando cursos" size="large" /> Cargando cursos…</div>}
                     {coursesError && <FeedbackMessage type="error" title="No pudimos cargar los cursos">{coursesError}</FeedbackMessage>}
                     {!coursesLoading && !coursesError && featuredCourses.length === 0 && (
                         <div className="landing-courses-empty">
@@ -189,15 +192,17 @@ export default function Home() {
                                 <Link className="landing-course-card" to={`/courses/${course.id}`} key={course.id}>
                                     <CourseThumbnail course={course} className="landing-course-art" />
                                     <div className="landing-course-copy">
-                                        <div className="landing-course-meta">
-                                            <span>{getCourseLevelLabel(course)}</span>
-                                            <span>{getCourseDurationLabel(course, formatCourseDuration)}</span>
-                                        </div>
                                         <h3>{getCourseTitle(course)}</h3>
+
+                                        <div className="landing-course-meta">
+                                            <span>Nivel: {getCourseLevelLabel(course)}</span>
+                                            <span>Duración: {getCourseDurationLabel(course, formatCourseDuration)}</span>
+                                        </div>
+
                                         <p>{getCourseDescription(course)}</p>
                                         <div className="landing-course-footer">
                                             <strong>{formatPrice(course.price)}</strong>
-                                            <span className="landing-course-link">Ver más <span aria-hidden="true">↗</span></span>
+                                            <span className="button button-primary">Ver más</span>
                                         </div>
                                     </div>
                                 </Link>

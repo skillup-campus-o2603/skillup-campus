@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { registerRequest } from '../api/auth.js';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
@@ -12,6 +12,7 @@ export default function Register() {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -69,7 +70,14 @@ export default function Register() {
         setIsSubmitting(true);
         try {
             await registerRequest(userData);
-            navigate('/login', { replace: true, state: { registered: true } });
+            navigate('/login', {
+                replace: true,
+                state: {
+                    registered: true,
+                    from: location.state?.from,
+                    pendingEnrollment: location.state?.pendingEnrollment,
+                },
+            });
         } catch (requestError) {
             setError(getFriendlyApiMessage(requestError, 'register'));
         } finally {
@@ -81,17 +89,11 @@ export default function Register() {
         <section className="auth-page auth-register-page">
             <div className="auth-layout auth-register-layout">
                 <aside className="auth-aside auth-register-aside">
-                    <img className="auth-aside-kicker" src="../src/assets/brand/skillup-logo-footer.svg" alt="Logo SkillUp"></img>
-                    <br /><br />
                     <h1>{landingCopy.registerTitle}</h1>
-                    <br />
+                    <br /> <br /> <br /> <br /> <br />
                     <p>{landingCopy.registerSubtitle}</p>
-                    {/* <div className="auth-aside-decoration" aria-hidden="true">
-                        <span className="auth-orbit orbit-a" />
-                        <span className="auth-orbit orbit-b" />
-                        <span className="auth-star">✦</span>
-                        <span className="auth-aside-badge">Aprender · Crecer · Avanzar</span>
-                    </div> */}
+                    <br /> <br /> <br />
+                    <img className="auth-aside-kicker" src="../src/assets/brand/engranaje_blanco.svg" alt="Logo SkillUp"></img>
                 </aside>
 
                 <div className="auth-card auth-register-card">
@@ -255,7 +257,7 @@ export default function Register() {
                     </form>
 
                     <p className="auth-register-terms">Al crear tu cuenta, aceptás nuestros términos y condiciones.</p>
-                    <p className="auth-footnote">¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>.</p>
+                    <p className="auth-footnote">¿Ya tenés cuenta? <Link to="/login" state={location.state}>Iniciá sesión</Link>.</p>
 
                     <Link className="back-link" to="/">← Volver al inicio</Link>
                 </div>

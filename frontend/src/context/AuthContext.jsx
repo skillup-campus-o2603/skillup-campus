@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { loginRequest } from '../api/auth.js';
 
 const AuthContext = createContext(null);
@@ -57,6 +57,29 @@ export function AuthProvider({ children }) {
         setSession(nextSession);
         return user;
     }
+
+    const updateUser = useCallback((profileData) => {
+        if (!profileData || typeof profileData !== 'object') return;
+
+        setSession((current) => {
+            if (!current) return current;
+
+            const profileRole = typeof profileData.role === 'object'
+                ? profileData.role?.name
+                : profileData.role;
+            // El login guarda el rol como string. El endpoint de perfil lo devuelve
+            // como objeto { id, name }; mantenemos el formato que usan las rutas.
+            const nextUser = {
+                ...current.user,
+                ...profileData,
+                role: current.user?.role || profileRole || null,
+            };
+            const nextSession = { ...current, user: nextUser };
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSession));
+            return nextSession;
+        });
+    }, []);
 
     function signOut() {
         localStorage.removeItem(STORAGE_KEY);
@@ -120,7 +143,8 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(session?.token && Date.now() < session.expiresAt),
         signIn,
         signOut,
-    }), [session]);
+        updateUser,
+    }), [session, updateUser]);
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

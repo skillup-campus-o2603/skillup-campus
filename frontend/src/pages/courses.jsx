@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { getCourses } from '../api/courses.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import CourseThumbnail from '../components/courses/CourseThumbnail.jsx';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
@@ -22,15 +23,32 @@ function formatPrice(price) {
 }
 
 export default function Courses() {
+    const location = useLocation();
+    const { token } = useAuth();
     const [courses, setCourses] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
 
     const loadCourses = useCallback(async (signal) => {
         setError('');
-        const result = await getCourses({ signal });
+        const result = await getCourses({ signal, token });
         setCourses(result);
-    }, []);
+    }, [token]);
+
+    const searchTerm = new URLSearchParams(location.search).get('search')?.trim() || '';
+    const filteredCourses = useMemo(() => {
+        if (!searchTerm) return courses;
+        const normalizedTerm = searchTerm.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        return courses.filter((course) => {
+            const searchableText = [
+                getCourseTitle(course),
+                getCourseDescription(course),
+                getCourseLevelLabel(course),
+                course.category?.name,
+            ].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            return searchableText.includes(normalizedTerm);
+        });
+    }, [courses, searchTerm]);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -54,8 +72,8 @@ export default function Courses() {
 
             <div className="courses-toolbar">
                 <div>
-                    <strong className="results-label">Catálogo disponible</strong>
-                    {!isLoading && !error && <span className="results-count">{courses.length} {courses.length === 1 ? 'curso' : 'cursos'}</span>}
+                    <strong className="results-label">{searchTerm ? `Resultados para “${searchTerm}”` : 'Catálogo disponible'}</strong>
+                    {!isLoading && !error && <span className="results-count">{filteredCourses.length} {filteredCourses.length === 1 ? 'curso' : 'cursos'}</span>}
                 </div>
                 <span className="api-status-label">Datos actualizados desde SkillUp</span>
             </div>
@@ -74,21 +92,31 @@ export default function Courses() {
                 </div>
             )}
 
-            {!isLoading && !error && courses.length > 0 && (
+            {!isLoading && !error && courses.length > 0 && filteredCourses.length === 0 && (
+                <div className="api-state courses-no-results">
+                    <h2>No encontramos cursos con esa búsqueda.</h2>
+                    <p>Probá con otro tema, categoría o nivel. También podés explorar todo el catálogo.</p>
+                    <Link className="button button-outline" to="/courses">Ver todos los cursos</Link>
+                </div>
+            )}
+
+            {!isLoading && !error && filteredCourses.length > 0 && (
                 <div className="course-grid">
-                    {courses.map((course) => (
+                    {filteredCourses.map((course) => (
                         <article className="course-card" key={course.id}>
                             <CourseThumbnail course={course} className="course-card-art" />
                             <div className="course-card-body">
-                                <div className="course-meta">
-                                    <span>{getCourseLevelLabel(course)}</span>
-                                    <span>{getCourseDurationLabel(course, formatDuration)}</span>
-                                </div>
                                 <h2>{getCourseTitle(course)}</h2>
+
+                                <div className="course-meta">
+                                    <span>Nivel: {getCourseLevelLabel(course)}</span>
+                                    <span>Duración: {getCourseDurationLabel(course, formatDuration)}</span>
+                                </div>
+
                                 <p>{getCourseDescription(course)}</p>
                                 <div className="course-card-bottom">
                                     <strong>{formatPrice(course.price)}</strong>
-                                    <Link className="text-button" to={`/courses/${course.id}`}>Ver más <span aria-hidden="true">→</span></Link>
+                                    <Link className="button button-primary" to={`/courses/${course.id}`}>Ver más</Link>
                                 </div>
                             </div>
                         </article>

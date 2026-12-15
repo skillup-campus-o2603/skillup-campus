@@ -32,13 +32,13 @@ function normalizeCourseResponse(response) {
     };
 }
 
-export async function getCourses({ signal } = {}) {
-    const response = await apiRequest('/api/courses', { signal });
+export async function getCourses({ signal, token } = {}) {
+    const response = await apiRequest('/api/courses', { signal, token });
     return Array.isArray(response?.data) ? response.data.map(normalizeCourse) : [];
 }
 
-export async function getCourseById(id, { signal } = {}) {
-    const response = await apiRequest(`/api/courses/${encodeURIComponent(id)}`, { signal });
+export async function getCourseById(id, { signal, token } = {}) {
+    const response = await apiRequest(`/api/courses/${encodeURIComponent(id)}`, { signal, token });
     return normalizeCourse(response?.data);
 }
 

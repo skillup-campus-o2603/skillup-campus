@@ -57,16 +57,16 @@ export const benefitCopy = [
 export const marketingCourseCopy = [
     {
         key: 'artificial-intelligence',
-        title: 'Inteligencia Artificial Aplicada: Crea Prompts y Automatizaciones reales',
+        title: 'Inteligencia Artificial Aplicada: Crea Prompts y Automatizaciones reales.',
         match: (text) => text.includes('inteligencia artificial') || text.includes('automatizaciones'),
-        level: 'Principiante / Intermedio',
+        level: 'Intermedio',
         duration: '6 semanas',
         description:
             'Dominá herramientas generativas de IA para automatizar tareas, redactar prompts avanzados y optimizar tus flujos de trabajo diarios sin necesidad de programar.',
     },
     {
         key: 'excel',
-        title: 'Excel Práctico: Construcción de Dashboards y Análisis de Datos',
+        title: 'Construcción de dashboards y análisis de datos.',
         match: (text) => text.includes('excel'),
         level: 'Intermedio',
         duration: '6 semanas',
@@ -75,7 +75,7 @@ export const marketingCourseCopy = [
     },
     {
         key: 'web-development',
-        title: 'Desarrollo Web desde Cero: Construí tu Primer Sitio Web Interactivo',
+        title: 'Construí tu primer sitio web interactivo.',
         match: (text) => text.includes('desarrollo web') || text.includes('sitio web'),
         level: 'Principiante',
         duration: '6 semanas',
@@ -84,12 +84,12 @@ export const marketingCourseCopy = [
     },
     {
         key: 'ux-ui',
-        title: 'Prototipado UX/UI: Diseñá y Testeá tu Primera App en Figma',
+        title: 'Descubrí el mundo del diseño UX/UI, transformá ideas en experiencias digitales.',
         match: (text) => text.includes('ux/ui') || text.includes('prototipado ux') || text.includes('experiencias digitales'),
-        level: 'Principiante / Intermedio',
-        duration: '6 semanas',
+        level: 'Principiante',
+        duration: '13 semanas',
         description:
-            'Diseñá aplicaciones digitales atractivas y funcionales con Figma, desde la investigación de usuarios hasta la creación de prototipos interactivos.',
+            'Aprendé a crear experiencia digitales intuitivas y visualmente atractivas, a tu propio ritmo y con el acompañamiento constante de mentores expertos.',
     },
 ];
 

@@ -42,6 +42,10 @@ const User = sequelize.define('User', {
     type: DataTypes.STRING(25),
     allowNull: true
   },
+  profile_image_url: {
+  type: DataTypes.STRING(500),
+  allowNull: true
+  },
   role_id: {
     type: DataTypes.SMALLINT,
     allowNull: false,
