@@ -57,7 +57,7 @@ export default function Teachers() {
     }
 
     return (
-        <section className="container page-section admin-page">
+        <section className="container page-section admin-page teachers-page">
             <div className="page-heading"><span className="eyebrow">GESTIÓN DE LA PLATAFORMA</span>
                 <h1>Profesores</h1>
                 <p>Creá, consultá, editá y administrá los perfiles de profesores.</p>
@@ -106,7 +106,11 @@ export default function Teachers() {
                                 <td data-label="Acciones">
                                     <div className="admin-table-actions">
                                         <Link className="button button-outline button-small" to={`/editTeacher/${teacher.teacher_id}`}>Editar</Link>
-                                        <button className="button button-danger button-small" type="button" onClick={() => handleDelete(teacher)} disabled={deletingId === teacher.teacher_id}>{deletingId === teacher.teacher_id ? 'Eliminando…' : 'Eliminar'}</button>
+                                        <button
+                                            className="button button-danger button-danger-ghost button-small"
+                                            type="button"
+                                            onClick={() => handleDelete(teacher)} disabled={deletingId === teacher.teacher_id}>{deletingId === teacher.teacher_id ? 'Eliminando…' : 'Eliminar'}
+                                        </button>
                                     </div>
                                 </td>
                             </tr>)}

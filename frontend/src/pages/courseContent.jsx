@@ -303,7 +303,7 @@ export default function CourseContent() {
             {canManage && (
                 <div className="content-toolbar">
                     <div><strong>{modules.length}</strong><span> {modules.length === 1 ? 'módulo' : 'módulos'}</span></div>
-                    <button className="button button-secondary" type="button" onClick={startCreateModule}>Agregar módulo</button>
+                    <button className="button button-secondary button-big" type="button" onClick={startCreateModule}>Agregar módulo</button>
                 </div>
             )}
 
@@ -318,12 +318,12 @@ export default function CourseContent() {
                         <div className="admin-field admin-field-full"><label htmlFor="module-description">Descripción</label><textarea id="module-description" rows={3} value={moduleEditor.values.description} onChange={(event) => updateModuleDraft('description', event.target.value)} /></div>
                         <div className="admin-field"><label htmlFor="module-position">Posición *</label><input id="module-position" type="number" min="1" step="1" value={moduleEditor.values.position} onChange={(event) => updateModuleDraft('position', event.target.value)} required /></div>
                     </div>
-                    <button className="button button-secondary" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar módulo'}</button>
+                    <button className="button button-secondary button-big" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar módulo'}</button>
                 </form>
             )}
 
             {modules.length === 0 && !moduleEditor && (
-                <div className="api-state content-empty-state"><h2>{canManage ? 'Este curso todavía no tiene módulos.' : 'Todavía no hay módulos disponibles.'}</h2><p>{canManage ? 'Agregá el primer módulo para comenzar a organizar el contenido.' : 'El contenido estará disponible cuando se publiquen los módulos del curso.'}</p>{canManage && <button className="button button-secondary" type="button" onClick={startCreateModule}>Crear primer módulo</button>}</div>
+                <div className="api-state content-empty-state"><h2>{canManage ? 'Este curso todavía no tiene módulos.' : 'Todavía no hay módulos disponibles.'}</h2><p>{canManage ? 'Agregá el primer módulo para comenzar a organizar el contenido.' : 'El contenido estará disponible cuando se publiquen los módulos del curso.'}</p>{canManage && <button className="button button-secondary button-big" type="button" onClick={startCreateModule}>Crear primer módulo</button>}</div>
             )}
 
             {modules.length > 0 && (
@@ -347,7 +347,6 @@ export default function CourseContent() {
                                                 type="button"
                                                 onClick={() => handleDeleteModule(module)}
                                                 disabled={saving}
-                                                style={{  }}
                                             >
                                                 Eliminar
                                             </button>
@@ -379,7 +378,7 @@ export default function CourseContent() {
                                             </ol>
                                         )}
 
-                                        {canManage && !lessonEditor && <button className="button button-secondary button-small" type="button" onClick={() => startCreateLesson(module.id)}>Agregar lección</button>}
+                                        {canManage && !lessonEditor && <button className="button button-secondary button-big" type="button" onClick={() => startCreateLesson(module.id)}>Agregar lección</button>}
                                         {canManage && lessonEditor?.moduleId === module.id && (
                                             <form className="content-editor-card content-editor-card-nested" onSubmit={saveLesson}>
                                                 <div className="content-editor-heading">
@@ -408,7 +407,7 @@ export default function CourseContent() {
                                                         <input id={`lesson-media-${module.id}`} type="url" value={lessonEditor.values.media_url} onChange={(event) => updateLessonDraft('media_url', event.target.value)} placeholder="https://…" />
                                                     </div>
                                                 </div>
-                                                <button className="button button-secondary" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar lección'}</button>
+                                                <button className="button button-secondary button-big" type="submit" disabled={saving}>{saving ? 'Guardando…' : 'Guardar lección'}</button>
                                             </form>
                                         )}
                                     </div>
@@ -418,6 +417,9 @@ export default function CourseContent() {
                     })}
                 </div>
             )}
+            <div style={{ textAlign: "right", marginTop: "1rem" }}>
+                <Link className="button button-primary button-big" to="/controlPanelAdmin">Finalizar carga</Link>
+            </div>
         </section>
     );
 }

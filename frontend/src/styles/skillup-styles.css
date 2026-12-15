@@ -280,7 +280,7 @@ a {
 
 .page-heading>p,
 .not-found>p {
-    max-width: 650px;
+    /* max-width: 650px; */
     margin: 0;
     color: var(--color-text-muted);
     font-size: 1rem;
@@ -477,7 +477,7 @@ html {
 }
 
 .button-danger {
-    border-color: var(--error-200);
+    border-color: var(--error-500) !important;
     background: #ffffff;
     color: var(--error-500);
 }
@@ -2925,8 +2925,6 @@ textarea:focus-visible {
 
 .admin-courses-table tbody tr:hover .button-outline {
     color: var(--primary-500);
-    /* background-color: var(--primary-500);
-    color: var(--color-surface); */
 }
 
 .admin-courses-table tbody tr .button-outline:hover {
@@ -3037,7 +3035,7 @@ textarea:focus-visible {
 .admin-table {
     width: 100%;
     border-collapse: collapse;
-    text-align: center;
+    /* text-align: center; */
 }
 
 .admin-table th,
@@ -3045,6 +3043,7 @@ textarea:focus-visible {
     padding: 0.95rem 1rem;
     border-bottom: 1px solid var(--secondary-500);
     vertical-align: middle;
+    text-align: left;
 }
 
 .admin-table th {
@@ -3066,7 +3065,7 @@ textarea:focus-visible {
 }
 
 .admin-table td:first-child strong {
-    max-width: 270px;
+    /* max-width: 270px; */
     margin-inline: auto;
     color: var(--color-text);
 }
@@ -3084,11 +3083,32 @@ textarea:focus-visible {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    justify-content: center;
+}
+
+.admin-table-actions .button-outline:hover {
+    background-color: var(--primary-300);
+    color: var(--color-surface);
+    border: 1px solid var(--primary-300);
+}
+
+.admin-courses-table tbody tr .button-outline:hover {
+    background-color: var(--primary-300);
+    color: var(--color-surface);
+    border: 1px solid var(--primary-300);
 }
 
 .admin-table tbody tr:hover td {
     background: var(--secondary-100);
+}
+
+/* 1. Asegura que ni la tabla, ni la fila, ni las celdas tengan fondo blanco en esta vista */
+.teachers-page .admin-table tbody tr,
+.teachers-page .admin-table tbody tr td {
+    background-color: transparent;
+}
+/* 2. Al hacer hover, aplica tu variable con transparencia (ej. 50% de opacidad) */
+.teachers-page .admin-table tbody tr:hover td {
+    background-color: color-mix(in srgb, var(--secondary-100) 50%, transparent);
 }
 
 .admin-course-form-page>.back-link {
@@ -4650,10 +4670,6 @@ textarea:focus-visible {
     color: var(--color-text-secondary, #5d6078);
     font-size: 0.88rem;
     line-height: 1.55;
-}
-
-.course-content-page {
-    max-width: 980px;
 }
 
 .course-content-page .page-heading {

@@ -64,15 +64,15 @@ export default function ControlPanelAdmin() {
     }
 
     return (
-        <section className="container page-section admin-page" style={{paddingTop: "1.5rem"}}>
-            <div className="page-heading" style={{textAlign: "center", marginBottom: "0.1rem !important"}}>
-                <span className="eyebrow eyebrow-custom">PANEL DE ADMINISTRACIÓN</span>
-                <h1 style={{fontSize: "2.0737rem"}}>Administración de cursos</h1>
+        <section className="container page-section admin-page" style={{ paddingTop: "1.5rem" }}>
+            <div className="page-heading" style={{ textAlign: "center", marginBottom: "0.1rem" }}>
+                {/* <span className="eyebrow eyebrow-custom">PANEL DE ADMINISTRACIÓN</span> */}
+                <h1 style={{ fontSize: "48px", fontWeight:"900" }}>Panel de administración</h1>
             </div>
 
             <AdminSectionNav />
 
-            <p style={{color: "var(--primary-500)"}}>Hola, <span style={{fontWeight:"900"}}>{user?.name || 'administrador'}</span>. Desde acá podés crear, editar y eliminar cursos.</p>
+            <p style={{ color: "var(--primary-500)", marginBottom: "3rem" }}>Hola, <span style={{ fontWeight: "900" }}>{user?.name || 'administrador'}</span>. Desde acá podés crear, editar y eliminar cursos.</p>
 
             <div className="admin-toolbar">
                 <div>
@@ -108,20 +108,28 @@ export default function ControlPanelAdmin() {
                                 <th>Nivel</th>
                                 <th>Duración</th>
                                 <th>Precio</th>
-                                <th>Acciones</th>
+                                <th>Modificar</th>
+                                <th style={{paddingLeft: "0.25rem"}}>Quitar</th>
                             </tr>
                         </thead>
                         <tbody>
                             {courses.map((course) => (
                                 <tr key={course.id}>
-                                    <td data-label="Curso"><strong>{course.title}</strong><small>#{course.id}</small></td>
+                                    <td data-label="Curso">
+                                        <small>#{course.id}</small>
+                                        <strong>{course.title}</strong>
+                                    </td>
                                     <td data-label="Categoría">{course.category?.name || '—'}</td>
                                     <td data-label="Nivel">{course.level || '—'}</td>
                                     <td data-label="Duración">{formatDuration(course.durationMinutes)}</td>
                                     <td data-label="Precio">{formatPrice(course.price)}</td>
-                                    <td data-label="Acciones">
+                                    <td data-label="Modificar">
                                         <div className="admin-table-actions">
                                             <Link className="button button-outline button-small" to={`/editCourse/${course.id}`}>Editar</Link>
+                                        </div>
+                                    </td>
+                                    <td data-label="Quitar" style={{paddingLeft: "0.25rem"}}>
+                                        <div className="admin-table-actions">
                                             <button className="button button-danger button-small" type="button" onClick={() => handleDelete(course)} disabled={deletingId === course.id}>
                                                 {deletingId === course.id ? <><LoadingSpinner label="Eliminando curso" /> Eliminando…</> : 'Eliminar'}
                                             </button>
