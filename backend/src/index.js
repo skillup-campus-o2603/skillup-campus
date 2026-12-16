@@ -7,7 +7,6 @@ const sequelize = require('./config/database');
 const app = express();
 
 const PORT = process.env.PORT || 3001;
-const path = require('path');
 
 const courseRoutes = require('./routes/courseRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -22,7 +21,25 @@ const moduleRoutes = require('./routes/moduleRoutes');
 const lessonRoutes = require('./routes/lessonRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 
-app.use(cors());
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Permitir solicitudes sin origen, como algunas herramientas de prueba.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    const error = new Error('Origen no autorizado por CORS');
+    error.status = 403;
+
+    return callback(error);
+  }
+}));
+
 app.use(express.json());
 
 // Rutas de cursos
@@ -43,11 +60,6 @@ app.use('/api', moduleRoutes);
 app.use('/api', lessonRoutes);
 // Rutas del perfil del usuario
 app.use('/api/profile', profileRoutes);
-
-app.use(
-  '/uploads',
-  express.static(path.join(__dirname, '../uploads'))
-);
 
 // Ruta inicial
 app.get('/', (req, res) => {
