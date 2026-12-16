@@ -1,36 +1,52 @@
-const fs = require('fs/promises');
-const path = require('path');
 const { randomUUID } = require('crypto');
 const bcrypt = require('bcryptjs');
 
+const supabase = require('../config/supabase');
 const User = require('../models/User');
 const Role = require('../models/Role');
 
-const uploadDirectory = path.join(
-  __dirname,
-  '../../uploads/profile-images'
-);
+const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'profile-images';
 
-// Elimina únicamente imágenes administradas por este módulo
-const deleteProfileImage = async (imageUrl) => {
-  if (!imageUrl || typeof imageUrl !== 'string') return;
+// Genera una URL temporal para mostrar una imagen privada
+const getProfileData = async (user) => {
+  const profileData = user.toJSON();
+  const imagePath = profileData.profile_image_url;
 
-  const prefix = '/uploads/profile-images/';
+  if (!imagePath || imagePath.startsWith('/uploads/profile-images/')) {
+    return profileData;
+  }
 
-  if (!imageUrl.startsWith(prefix)) return;
+  const { data, error } = await supabase.storage
+    .from(bucket)
+    .createSignedUrl(imagePath, 60 * 10);
 
-  const filename = path.basename(imageUrl);
+  if (error) {
+    console.error('Error al generar URL de imagen:', error.message);
+    profileData.profile_image_url = null;
+    return profileData;
+  }
 
-  if (filename !== path.basename(imageUrl) || !filename) return;
+  profileData.profile_image_url = data.signedUrl;
 
-  const filePath = path.join(uploadDirectory, filename);
+  return profileData;
+};
 
-  try {
-    await fs.unlink(filePath);
-  } catch (error) {
-    if (error.code !== 'ENOENT') {
-      console.error('Error al eliminar imagen:', error);
-    }
+// Elimina una imagen del bucket privado
+const deleteProfileImage = async (imagePath) => {
+  if (
+    !imagePath ||
+    typeof imagePath !== 'string' ||
+    imagePath.startsWith('/uploads/profile-images/')
+  ) {
+    return;
+  }
+
+  const { error } = await supabase.storage
+    .from(bucket)
+    .remove([imagePath]);
+
+  if (error) {
+    console.error('Error al eliminar imagen:', error.message);
   }
 };
 
@@ -55,10 +71,12 @@ const getProfile = async (req, res) => {
       });
     }
 
+    const profileData = await getProfileData(user);
+
     return res.status(200).json({
       success: true,
       message: 'Perfil obtenido correctamente',
-      data: user
+      data: profileData
     });
 
   } catch (error) {
@@ -214,12 +232,10 @@ const updateProfile = async (req, res) => {
       }
     }
 
-    const oldImageUrl = user.profile_image_url;
+    const oldImagePath = user.profile_image_url;
 
-    // Guardar la nueva imagen si se recibió una
+    // Subir la nueva imagen al bucket privado
     if (req.file) {
-      await fs.mkdir(uploadDirectory, { recursive: true });
-
       const extensionByMimeType = {
         'image/jpeg': '.jpg',
         'image/png': '.png',
@@ -235,15 +251,21 @@ const updateProfile = async (req, res) => {
         });
       }
 
-      const filename = `${randomUUID()}${extension}`;
+      newImagePath = `${req.user.id}/${randomUUID()}${extension}`;
 
-      newImagePath = path.join(uploadDirectory, filename);
+      const { error } = await supabase.storage
+        .from(bucket)
+        .upload(newImagePath, req.file.buffer, {
+          contentType: req.file.mimetype,
+          upsert: false
+        });
 
-      await fs.writeFile(newImagePath, req.file.buffer, {
-        flag: 'wx'
-      });
+      if (error) {
+        throw error;
+      }
 
-      updates.profile_image_url = `/uploads/profile-images/${filename}`;
+      // Guardamos la ruta interna, no la URL temporal
+      updates.profile_image_url = newImagePath;
     }
 
     // Si se solicitó eliminar la foto
@@ -254,10 +276,10 @@ const updateProfile = async (req, res) => {
     await user.update(updates);
     databaseUpdated = true;
 
-    // Después de actualizar la BD, eliminar la imagen anterior
+    // Eliminar la imagen anterior después de actualizar la BD
     if (req.file || removeImage === 'true') {
-      if (oldImageUrl) {
-        await deleteProfileImage(oldImageUrl);
+      if (oldImagePath) {
+        await deleteProfileImage(oldImagePath);
       }
     }
 
@@ -272,24 +294,20 @@ const updateProfile = async (req, res) => {
       ]
     });
 
+    const profileData = await getProfileData(updatedUser);
+
     return res.status(200).json({
       success: true,
       message: 'Perfil actualizado correctamente',
-      data: updatedUser
+      data: profileData
     });
 
   } catch (error) {
     console.error('Error al actualizar perfil:', error);
 
-    // Si falló la operación, eliminar la imagen nueva que se alcanzó a guardar
+    // Si falló la actualización de la BD, limpiar la imagen nueva
     if (newImagePath && !databaseUpdated) {
-      try {
-        await fs.unlink(newImagePath);
-      } catch (cleanupError) {
-        if (cleanupError.code !== 'ENOENT') {
-          console.error('Error al limpiar imagen nueva:', cleanupError);
-        }
-      }
+      await deleteProfileImage(newImagePath);
     }
 
     if (error.name === 'SequelizeUniqueConstraintError') {
