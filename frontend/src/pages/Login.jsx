@@ -15,7 +15,6 @@ export default function Login() {
     const { signIn } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const registered = Boolean(location.state?.registered);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -80,12 +79,6 @@ export default function Login() {
                         <br />
                         <p>Ingresá tus datos para continuar.</p>
                     </div>
-
-                    {registered && (
-                        <FeedbackMessage type="success" title="¡Tu cuenta ya está lista!">
-                            Ahora podés iniciar sesión y seguir aprendiendo.
-                        </FeedbackMessage>
-                    )}
 
                     <form className="auth-form" onSubmit={handleSubmit} noValidate>
                         <label htmlFor="email">Correo electrónico</label>

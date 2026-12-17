@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { registerRequest } from '../api/auth.js';
 import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
@@ -12,12 +12,37 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function Register() {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
+    const [successName, setSuccessName] = useState('');
+    const successButtonRef = useRef(null);
     const navigate = useNavigate();
     const location = useLocation();
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    useEffect(() => {
+        if (!showSuccessModal) return undefined;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        successButtonRef.current?.focus();
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [showSuccessModal]);
+
+    function handleSuccessContinue() {
+        navigate('/login', {
+            replace: true,
+            state: {
+                from: location.state?.from,
+                pendingEnrollment: location.state?.pendingEnrollment,
+            },
+        });
+    }
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -71,14 +96,8 @@ export default function Register() {
         setIsSubmitting(true);
         try {
             await registerRequest(userData);
-            navigate('/login', {
-                replace: true,
-                state: {
-                    registered: true,
-                    from: location.state?.from,
-                    pendingEnrollment: location.state?.pendingEnrollment,
-                },
-            });
+            setSuccessName(userData.name);
+            setShowSuccessModal(true);
         } catch (requestError) {
             setError(getFriendlyApiMessage(requestError, 'register'));
         } finally {
@@ -263,6 +282,39 @@ export default function Register() {
                     <Link className="back-link" to="/">← Volver al inicio</Link>
                 </div>
             </div>
+
+            {showSuccessModal && (
+                <div className="registration-success-backdrop">
+                    <section
+                        className="registration-success-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="registration-success-title"
+                        aria-describedby="registration-success-description"
+                    >
+                        <div className="registration-success-icon" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" focusable="false">
+                                <circle cx="25" cy="23" r="9" fill="currentColor" />
+                                <path d="M8 51c0-10 7.6-17 17-17s17 7 17 17v2H8z" fill="currentColor" />
+                                <path d="M43 10l2.2 4.2L50 16l-4.8 1.8L43 22l-2-4.2L36 16l5-1.8zM53 27l1.5 2.8 3.5 1.2-3.5 1.3L53 35l-1.5-2.7L48 31l3.5-1.2zM49 5v4M57 13l-3 2M35 7l-2-3" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
+                                <path d="M53 42l2 2-2 2-2-2zM40 27l2 2-2 2-2-2z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <h2 id="registration-success-title">¡Éxito total!</h2>
+                        <p id="registration-success-description">
+                            ¡Felicitaciones, {successName}! Ya sos parte de Skillup. Tu cuenta fue creada exitosamente.
+                        </p>
+                        <button
+                            ref={successButtonRef}
+                            className="button button-secondary registration-success-button"
+                            type="button"
+                            onClick={handleSuccessContinue}
+                        >
+                            Iniciar sesión
+                        </button>
+                    </section>
+                </div>
+            )}
         </section>
     );
 }

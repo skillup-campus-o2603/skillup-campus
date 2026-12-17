@@ -7401,3 +7401,109 @@ textarea:focus-visible {
         transition: none;
     }
 }
+
+/* Modal de registro exitoso según la referencia de Diseño (sección R: Alertas). */
+.registration-success-backdrop {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(0 3 45 / 62%);
+    backdrop-filter: blur(3px);
+    animation: account-modal-fade-in 160ms ease-out;
+}
+
+.registration-success-modal {
+    display: flex;
+    width: min(100%, 440px);
+    flex-direction: column;
+    align-items: center;
+    padding: 1.8rem 2rem 1.65rem;
+    border: 1px solid rgb(9 14 149 / 8%);
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 25%);
+    text-align: center;
+    animation: account-modal-rise-in 180ms ease-out;
+}
+
+.registration-success-icon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    place-items: center;
+    margin-bottom: 0.45rem;
+    border-radius: 50%;
+    background: var(--secondary-50);
+    color: var(--secondary-500);
+}
+
+.registration-success-icon svg {
+    display: block;
+    width: 48px;
+    height: 48px;
+}
+
+.registration-success-modal h2 {
+    margin: 0.15rem 0 0.3rem;
+    color: var(--primary-500);
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.registration-success-modal p {
+    max-width: 360px;
+    margin: 0;
+    color: var(--primary-800);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.registration-success-button {
+    width: min(100%, 180px);
+    min-height: 2.15rem;
+    margin-top: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .registration-success-modal {
+        padding: 1.55rem 1.2rem 1.4rem;
+    }
+
+    .registration-success-modal h2 {
+        font-size: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .registration-success-backdrop,
+    .registration-success-modal {
+        animation: none;
+    }
+}
+
+/* Acciones del modal de confirmación de cierre de sesión. Reutiliza la base del modal de registro. */
+.logout-confirmation-actions {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.logout-confirmation-actions .button {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
