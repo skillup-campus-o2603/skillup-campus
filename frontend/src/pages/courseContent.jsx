@@ -292,10 +292,9 @@ export default function CourseContent() {
             </Link>
             <AdminSectionNav />
             <header className="page-heading">
-                <span style={{ fontSize: "1rem" }} className="eyebrow">Contenido del curso</span>
-                <h1 style={{ fontSize: "3rem", fontWeight: "900", color: "var(--secondary-500)" }}>{course?.title || 'Curso'}</h1>
-                <p style={{ color: "var(--primary-500)", marginBottom: "0.5rem" }}>{course?.description || 'Explorá los módulos y las lecciones de este curso.'}</p>
-                <span className="content-access-label">{canManage ? (user?.role === 'Teacher' ? 'Gestión de contenido docente' : 'Gestión de contenido') : 'Contenido de aprendizaje'}</span>
+                <h1 style={{ fontSize: "3rem", fontWeight: "900", color: "var(--secondary-500)", marginBottom: "2.5rem" }}>Gestión del contenido</h1>
+                <h1 style={{ fontSize: "27.65px", fontWeight: "700", color: "var(--secondary-500)", marginBottom: "2.5rem" }}>{course?.title || 'Curso'}</h1>
+                <p style={{ color: "var(--primary-500)", marginBottom: "2rem" }}>{course?.description || 'Explorá los módulos y las lecciones de este curso.'}</p>
             </header>
 
             {feedback && <FeedbackMessage type={feedback.type} title={feedback.type === 'error' ? 'No se pudo completar la operación' : undefined}>{feedback.message}</FeedbackMessage>}
@@ -341,7 +340,7 @@ export default function CourseContent() {
                                     </button>
                                     {canManage &&
                                         <div className="course-module-actions">
-                                            <button className="button button-outline-secondary button-small" type="button" onClick={() => startEditModule(module)}>Editar</button>
+                                            <button className="button button-outline button-small" type="button" onClick={() => startEditModule(module)}>Editar</button>
                                             <button
                                                 className="button button-danger button-danger-ghost button-small"
                                                 type="button"
@@ -372,7 +371,7 @@ export default function CourseContent() {
                                                                     <a style={{ color: "var(--secondary-500)" }} className="text-button" href={lesson.media_url} target="_blank" rel="noreferrer">Abrir material ↗</a>}
                                                             </div>
                                                         </div>
-                                                        {canManage && <div className="course-lesson-actions"><button className="button button-outline-secondary button-small" type="button" onClick={() => startEditLesson(module.id, lesson)}>Editar</button><button className="button button-danger button-small" type="button" onClick={() => handleDeleteLesson(module.id, lesson)} disabled={saving} style={{ background: "transparent" }}>Eliminar</button></div>}
+                                                        {canManage && <div className="course-lesson-actions"><button className="button button-outline button-small" type="button" onClick={() => startEditLesson(module.id, lesson)}>Editar</button><button className="button button-danger button-small" type="button" onClick={() => handleDeleteLesson(module.id, lesson)} disabled={saving} style={{ background: "transparent" }}>Eliminar</button></div>}
                                                     </li>
                                                 ))}
                                             </ol>
