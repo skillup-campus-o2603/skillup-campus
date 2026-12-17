@@ -691,6 +691,24 @@ html {
     font-weight: 700;
 }
 
+.course-module-actions .button-outline:hover:not(:disabled) {
+    background-color: var(--primary-300);
+    color: var(--color-surface);
+    border: 1px solid var(--primary-300);
+}
+
+.course-lesson-actions .button-outline:hover:not(:disabled) {
+    background-color: var(--primary-300);
+    color: var(--color-surface);
+    border: 1px solid var(--primary-300);
+}
+
+.course-lesson-actions .button-danger:hover:not(:disabled) {
+    background: var(--error-500) !important;
+    border-color: var(--error-500);
+    color: var(--color-surface);
+}
+
 .button-outline:active:not(:disabled) {
     border: 1px solid var(--primary-500);
     background: var(--primary-500);
@@ -3206,10 +3224,6 @@ textarea:focus-visible {
 
 .app-shell-admin .site-header {
     background: var(--secondary-500);
-}
-
-.app-shell-admin .container .brand .brand-logo {
-    
 }
 
 .admin-field select {

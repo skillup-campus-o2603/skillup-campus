@@ -2,7 +2,7 @@ import dataCover from '../../assets/courses/data_analytics.svg';
 import webCover from '../../assets/courses/desarrollo_web.svg';
 import designCover from '../../assets/courses/diseno_grafico.svg';
 import excelCover from '../../assets/courses/excel.svg';
-import aiCover from '../../assets/courses/inteligencia_artificial.svg';
+import aiCover from '../../assets/courses/Inteligencia_artificial.svg';
 import uxuiCover from '../../assets/courses/uxui.svg';
 import defaultCoverImg from '../../assets/illustrations/placeholders.svg';
 
