@@ -43,7 +43,7 @@ function profileToForm(profile) {
 }
 
 export default function Profile() {
-    const { token, updateUser } = useAuth();
+    const { token, updateUser, user } = useAuth();
     const fileInputRef = useRef(null);
     const [profile, setProfile] = useState(null);
     const [form, setForm] = useState(EMPTY_FORM);
@@ -67,6 +67,15 @@ export default function Profile() {
         if (!previewUrl) return undefined;
         return () => URL.revokeObjectURL(previewUrl);
     }, [previewUrl]);
+
+    // El enlace firmado de la foto puede renovarse desde Navbar cada 9 minutos.
+    // Sincronizamos solo la URL para no sobrescribir campos que el usuario esté editando.
+    useEffect(() => {
+        if (!user?.profile_image_url) return;
+        setProfile((current) => current
+            ? { ...current, profile_image_url: user.profile_image_url }
+            : current);
+    }, [user?.profile_image_url]);
 
     useEffect(() => {
         const controller = new AbortController();

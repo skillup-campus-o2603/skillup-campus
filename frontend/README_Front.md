@@ -6,25 +6,91 @@ Aplicación web de SkillUp Campus construida con **React, Vite y React Router**.
 
 - Node.js **22.22.0 o superior** (según el campo `engines` del proyecto y las dependencias incluidas).
 - npm.
-- Backend iniciado en `http://localhost:3001` y conectado a PostgreSQL.
+- Acceso a Internet para consumir la API desplegada en Render.
 
-## Instalación y desarrollo
+## Desarrollo local (Frontend local + backend Render)
 
-Desde una terminal, ubicarse en esta carpeta (`frontend/`) y ejecutar:
+Es la modalidad recomendada para el rol frontend. No hace falta iniciar el backend en la computadora: React consume la API publicada en Render.
+
+1. Desde esta carpeta (`frontend/`), crear un archivo `.env.local` copiando el ejemplo `.env.example`.
+2. Verificar que `.env.local` contenga:
+
+```env
+VITE_API_URL=https://skillup-campus.onrender.com
+```
+
+3. Instalar dependencias y ejecutar Vite:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abrir la URL informada por Vite (por defecto, `http://localhost:5173`). Durante el desarrollo, Vite redirige automáticamente las solicitudes `/api` al backend en `http://localhost:3001`.
+Abrir `http://localhost:5173`. El navegador enviará las solicitudes directamente a Render. El backend admite el origen local `http://localhost:5173` según la configuración documentada.
 
-## Compilación
+No es necesario ejecutar `npm run dev` dentro de `backend/`. Si aparece allí el error `Faltan las variables de entorno de Supabase Storage`, significa que el backend local no tiene sus credenciales privadas; no afecta al frontend usando Modalidad A. No copies credenciales de Supabase, PostgreSQL ni JWT al frontend.
+
+## Compilación local
 
 ```bash
 npm run build
 npm run preview
 ```
+
+Vite genera el sitio estático en `dist/`.
+
+## Deploy del frontend en Vercel (Semana 8)
+
+El backend ya está desplegado en Render. El frontend se publica como proyecto Vite independiente desde el mismo repositorio.
+
+### Configuración del proyecto Vercel
+
+Al importar `skillup-campus` desde GitHub, configurar:
+
+| Ajuste | Valor |
+| --- | --- |
+| Framework Preset | Vite |
+| Root Directory | `frontend` |
+| Install Command | `npm install` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+El archivo `vercel.json` incluido configura el fallback SPA a `index.html`, necesario para que React Router permita abrir o recargar directamente rutas como `/login`, `/dashboard`, `/profile` y `/courses/:id/start`.
+
+### Variable de entorno de Vercel
+
+En Project Settings → Environment Variables, agregar para los entornos que correspondan (Production, Preview y Development):
+
+```env
+VITE_API_URL=https://skillup-campus.onrender.com
+```
+
+Esta URL es pública y se incorpora al bundle del navegador. No agregar `SUPABASE_DB_PASSWORD`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, contraseñas PostgreSQL ni el archivo `backend/.env`. El frontend solo se comunica con Express; no se conecta directamente a Supabase ni a PostgreSQL.
+
+Después de crear o cambiar la variable, generar un nuevo deployment para que el build la reciba.
+
+### Coordinación obligatoria con Backend: CORS
+
+Cuando Vercel entregue el dominio definitivo, compartir ese origen exacto con la persona responsable del backend para que configure en Render:
+
+```env
+FRONTEND_URL=https://TU-DOMINIO-REAL.vercel.app
+```
+
+Debe ser solo el origen, sin rutas y sin barra final. Esta variable se configura **en Render**, no en Vercel ni en el código frontend. Si no se actualiza, el navegador puede bloquear las solicitudes por CORS aunque la API esté funcionando.
+
+El backend documenta actualmente un único `FRONTEND_URL`, además de `http://localhost:5173`. Por eso, los Preview Deployments con dominios Vercel diferentes pueden fallar por CORS; coordinar con Backend cómo habilitarlos o probar desde el dominio de producción. No se debe resolver desactivando CORS en el navegador.
+
+### Comprobación después del deploy
+
+1. Abrir `https://skillup-campus.onrender.com/health` y comprobar que responda `{"status":"ok"}` (Render puede tardar en despertar si estuvo inactivo).
+2. Abrir la URL pública de Vercel y probar registro e inicio de sesión.
+3. Verificar catálogo, inscripción, Dashboard y reproductor de lecciones.
+4. Probar perfil, actualización y eliminación de foto.
+5. Probar los paneles por rol (estudiante, docente y administrador).
+6. Revisar Console y Network del navegador si aparece un error. Un error CORS requiere coordinación con Backend; un `401` requiere revisar JWT; un `404` requiere revisar ruta/método.
+
+Los enlaces firmados de fotos de perfil duran 10 minutos. Navbar vuelve a consultar `/api/profile` cada 9 minutos para renovar la URL, con reintento al minuto si hay un error temporal.
 
 ## Endpoints utilizados por estas vistas
 

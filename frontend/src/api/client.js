@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API_BASE_URL = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 export class ApiError extends Error {
     constructor(message, status = 0, payload = null) {
@@ -19,6 +19,12 @@ export function resolveApiUrl(resourcePath) {
 }
 
 export async function apiRequest(path, { method = 'GET', body, token, headers = {}, signal } = {}) {
+    // En producción no se debe intentar llamar a /api en el dominio de Vercel.
+    // La URL pública de Render se configura mediante VITE_API_URL en Vercel.
+    if (import.meta.env.PROD && !API_BASE_URL) {
+        throw new ApiError('Falta configurar VITE_API_URL en el entorno de despliegue de SkillUp.');
+    }
+
     const requestHeaders = {
         Accept: 'application/json',
         ...headers,
@@ -45,7 +51,7 @@ export async function apiRequest(path, { method = 'GET', body, token, headers = 
         });
     } catch (error) {
         if (error.name === 'AbortError') throw error;
-        throw new ApiError('No se pudo conectar con SkillUp. Verificá que el servidor backend esté iniciado.');
+        throw new ApiError('No se pudo conectar con SkillUp. Revisá tu conexión e intentá nuevamente. Si el problema continúa, avisá al equipo.');
     }
 
     const contentType = response.headers.get('content-type') || '';
