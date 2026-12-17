@@ -5,12 +5,12 @@ import GuestOnlyRoute from './components/auth/GuestOnlyRoute.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 
 //Auth and Identity
-import Home from './pages/home.jsx';
-import Login from './pages/login.jsx';
+import Home from './pages/Home.jsx';
+import Login from './pages/Login.jsx';
 import Register from './pages/register.jsx';
 import LostPassword from './pages/lostPassword.jsx';
 import Profile from './pages/profile.jsx';
-import NotFound from './pages/notFound.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 //Student
 import Dashboard from './pages/dashboard.jsx';

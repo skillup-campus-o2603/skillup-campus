@@ -31,21 +31,37 @@ export default function Navbar() {
     const isStudent = isAuthenticated && user?.role === 'Student';
     const isAdministrator = isAuthenticated && user?.role === 'Administrator';
 
-    // Trae los datos actuales del perfil al recuperar una sesión existente.
+    // Supabase Storage devuelve URLs firmadas para las fotos de perfil con
+    // vencimiento de 10 minutos. Las renovamos cada 9 minutos para evitar que
+    // el avatar del Navbar quede apuntando a un enlace vencido.
     useEffect(() => {
         if (!isAuthenticated || !token) return undefined;
 
         let active = true;
-        getProfileRequest(token)
-            .then((profile) => {
+        let refreshTimer;
+
+        async function refreshSignedProfileImage() {
+            let nextRefreshDelay = 9 * 60 * 1000;
+
+            try {
+                const profile = await getProfileRequest(token);
                 if (active && profile) updateUser(profile);
-            })
-            .catch(() => {
-                // Se conserva el avatar predeterminado si el perfil no carga.
-            });
+            } catch {
+                // Ante un fallo temporal, reintentamos pronto. Si el JWT venció,
+                // api/client.js notificará a AuthContext y se cerrará esa sesión.
+                nextRefreshDelay = 60 * 1000;
+            } finally {
+                if (active) {
+                    refreshTimer = window.setTimeout(refreshSignedProfileImage, nextRefreshDelay);
+                }
+            }
+        }
+
+        refreshSignedProfileImage();
 
         return () => {
             active = false;
+            window.clearTimeout(refreshTimer);
         };
     }, [isAuthenticated, token, updateUser]);
 
