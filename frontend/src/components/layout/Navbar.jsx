@@ -26,7 +26,11 @@ export default function Navbar() {
     const navigate = useNavigate();
     const location = useLocation();
     const profileMenuRef = useRef(null);
+    const profileTriggerRef = useRef(null);
+    const cancelSignOutRef = useRef(null);
+    const acceptSignOutRef = useRef(null);
     const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+    const [showSignOutModal, setShowSignOutModal] = useState(false);
     const [courseSearch, setCourseSearch] = useState('');
     const isStudent = isAuthenticated && user?.role === 'Student';
     const isAdministrator = isAuthenticated && user?.role === 'Administrator';
@@ -96,11 +100,51 @@ export default function Navbar() {
         setProfileMenuOpen(false);
     }, [isAuthenticated, location.pathname]);
 
-    function handleSignOut() {
-        const confirmed = window.confirm('¿Seguro que querés cerrar sesión?');
-        if (!confirmed) return;
+    useEffect(() => {
+        if (!showSignOutModal) return undefined;
 
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        cancelSignOutRef.current?.focus();
+
+        function handleModalKeyDown(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setShowSignOutModal(false);
+                profileTriggerRef.current?.focus();
+                return;
+            }
+
+            if (event.key === 'Tab') {
+                if (event.shiftKey && document.activeElement === cancelSignOutRef.current) {
+                    event.preventDefault();
+                    acceptSignOutRef.current?.focus();
+                } else if (!event.shiftKey && document.activeElement === acceptSignOutRef.current) {
+                    event.preventDefault();
+                    cancelSignOutRef.current?.focus();
+                }
+            }
+        }
+
+        document.addEventListener('keydown', handleModalKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', handleModalKeyDown);
+        };
+    }, [showSignOutModal]);
+
+    function handleSignOut() {
         setProfileMenuOpen(false);
+        setShowSignOutModal(true);
+    }
+
+    function cancelSignOut() {
+        setShowSignOutModal(false);
+        profileTriggerRef.current?.focus();
+    }
+
+    function confirmSignOut() {
+        setShowSignOutModal(false);
         signOut();
         navigate('/', { replace: true });
     }
@@ -187,6 +231,7 @@ export default function Navbar() {
 
                             <div className={`nav-profile ${isStudent ? 'nav-profile-student' : ''}`} ref={profileMenuRef}>
                                 <button
+                                    ref={profileTriggerRef}
                                     className="nav-profile-trigger"
                                     type="button"
                                     aria-label="Abrir menú de perfil"
@@ -253,6 +298,52 @@ export default function Navbar() {
                     )}
                 </div>
             </div>
+
+            {showSignOutModal && (
+                <div
+                    className="registration-success-backdrop"
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) cancelSignOut();
+                    }}
+                >
+                    <section
+                        className="registration-success-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="logout-confirmation-title"
+                        aria-describedby="logout-confirmation-description"
+                    >
+                        <div className="registration-success-icon" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" focusable="false">
+                                <path d="M34 10H15a4 4 0 0 0-4 4v36a4 4 0 0 0 4 4h19" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5" />
+                                <path d="M29 21l11 11-11 11M40 32H20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5" />
+                            </svg>
+                        </div>
+                        <h2 id="logout-confirmation-title">¿Cerrar sesión?</h2>
+                        <p id="logout-confirmation-description">
+                            ¿Estás seguro de que querés cerrar tu sesión de SkillUp?
+                        </p>
+                        <div className="logout-confirmation-actions">
+                            <button
+                                ref={cancelSignOutRef}
+                                className="button button-outline button-small"
+                                type="button"
+                                onClick={cancelSignOut}
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                ref={acceptSignOutRef}
+                                className="button button-secondary button-small"
+                                type="button"
+                                onClick={confirmSignOut}
+                            >
+                                Aceptar
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            )}
         </header>
     );
 }
