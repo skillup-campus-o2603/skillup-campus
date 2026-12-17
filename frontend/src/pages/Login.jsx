@@ -5,6 +5,7 @@ import FeedbackMessage from '../components/feedback/FeedbackMessage.jsx';
 import LoadingSpinner from '../components/feedback/LoadingSpinner.jsx';
 import { landingCopy } from '../content/marketingCopy.js';
 import { getFriendlyApiMessage } from '../utils/apiMessages.js';
+import whiteGear from '../assets/brand/engranaje_blanco.svg';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -68,7 +69,7 @@ export default function Login() {
                     <br /> <br /> <br />
                     <p>{landingCopy.loginSubtitle}</p>
                     <br /> <br /> <br />
-                    <img className="auth-aside-kicker" src="../src/assets/brand/engranaje_blanco.svg" alt="Logo SkillUp"></img>
+                    <img className="auth-aside-kicker" src={whiteGear} alt="Logo SkillUp"></img>
                 </aside>
 
                 <div className="auth-card">

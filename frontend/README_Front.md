@@ -278,3 +278,7 @@ El panel docente utiliza el catálogo público como punto de entrada porque la A
 ## Estilos activos
 
 Todo el CSS nuevo y existente que utiliza la aplicación permanece en `src/styles/skillup-styles.css`. No crear ni importar hojas CSS alternativas: ese archivo es la única hoja activa desde `src/main.jsx`.
+
+### Uso de recursos estáticos con Vite
+
+Los archivos dentro de `src/assets/` deben importarse desde JS/JSX y utilizarse con expresiones como `src={landingHeroImage}`. No escribas rutas literales como `../src/assets/...` ni `/src/assets/...` en atributos JSX: Vite no las transforma durante el build y el navegador intentará pedir una ruta que no existe en producción. Los imports sí se copian a `dist/assets/` con nombres optimizados. El favicon del `index.html` es un caso distinto: Vite procesa las referencias locales del HTML.

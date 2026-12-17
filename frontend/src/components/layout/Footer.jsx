@@ -1,4 +1,8 @@
 import { Link } from 'react-router';
+import footerLogo from '../../assets/brand/Logo_blanco-horiz_WEB_FOOTER.svg';
+import linkedinIcon from '../../assets/icons/socials/linkedin.svg';
+import instagramIcon from '../../assets/icons/socials/instagram.svg';
+import githubIcon from '../../assets/icons/socials/github.svg';
 
 export default function Footer() {
     return (
@@ -6,7 +10,7 @@ export default function Footer() {
             <div className="container footer-main">
                 <div className="footer-about">
                     <Link className="footer-brand" to="/" aria-label="SkillUp Campus, ir al inicio">
-                        <img className="footer-brand-logo" src="../src/assets/brand/Logo_blanco-horiz_WEB_FOOTER.svg" alt="SkillUp" />
+                        <img className="footer-brand-logo" src={footerLogo} alt="SkillUp" />
                     </Link>
                     <p>Aprendé hoy. Construí lo que sigue.</p>
                     <span className="footer-about-note">
@@ -54,13 +58,13 @@ export default function Footer() {
                         <span className="footer-socials-title">Canales Oficiales</span>
                         <div className="footer-socials-list">
                             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de SkillUp Campus">
-                                <img src="/src/assets/icons/socials/linkedin.svg" alt="LinkedIn" />
+                                <img src={linkedinIcon} alt="LinkedIn" />
                             </a>
                             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram de SkillUp Campus">
-                                <img src="/src/assets/icons/socials/instagram.svg" alt="Instagram" />
+                                <img src={instagramIcon} alt="Instagram" />
                             </a>
                             <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub de SkillUp Campus">
-                                <img src="/src/assets/icons/socials/github.svg" alt="GitHub" />
+                                <img src={githubIcon} alt="GitHub" />
                             </a>
                         </div>
                     </div>
