@@ -14,6 +14,7 @@ import studentKyoco from '../assets/testimonials/student-kyoco.svg';
 import studentCarlos from '../assets/testimonials/student-carlos.svg';
 import cardLogo from '../assets/testimonials/card-logo-20off.svg';
 import studentValeria from '../assets/testimonials/student-valeria.svg';
+import landingHeroImage from '../assets/banners/Imagen_banner_SVG.svg';
 
 const TESTIMONIALS = [
     {
@@ -108,7 +109,7 @@ export default function Home() {
                         <div className="landing-hero-photo-wrap">
                             <img
                                 className="landing-hero-photo"
-                                src="../src/assets/banners/Imagen_banner_SVG.svg"
+                                src={landingHeroImage}
                                 alt="Estudiantes usando una computadora portátil"
                                 fetchPriority="high"
                             />
