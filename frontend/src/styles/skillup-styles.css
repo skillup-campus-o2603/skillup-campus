@@ -5746,11 +5746,16 @@ textarea:focus-visible {
     line-height: 1.08;
 }
 
+.course-detail-card-v2 .course-detail-content h2 {
+    font-weight: 400;
+    color: var(--primary-500);
+}
+
 .course-detail-card-v2 .course-detail-content>p {
     max-width: 680px;
-    margin-bottom: 1.25rem;
-    color: var(--primary-700);
-    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    color: var(--primary-500);
+    font-size: 1rem;
     line-height: 1.55;
 }
 
@@ -5769,15 +5774,15 @@ textarea:focus-visible {
 }
 
 .course-detail-card-v2 .course-detail-meta dt {
-    color: var(--primary-600);
-    font-size: 0.72rem;
-    font-weight: 700;
+    color: var(--primary-500);
+    font-size: 1rem;
+    font-weight: 400;
 }
 
 .course-detail-card-v2 .course-detail-meta dd {
     margin-top: 0.25rem;
-    color: var(--primary-900);
-    font-size: 0.88rem;
+    color: var(--primary-500);
+    font-size: 1rem;
     font-weight: 700;
 }
 

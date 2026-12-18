@@ -132,8 +132,9 @@ export default function DetailsCourse() {
             <div className="course-detail-card course-detail-card-v2">
                 <div className="course-detail-visual"><CourseThumbnail course={course} /></div>
                 <div className="course-detail-content">
-                    <span className="eyebrow">{course.category?.name || 'CURSO SKILLUP'}</span>
-                    <h1>{getCourseTitle(course)}</h1>
+                    {/* <span className="eyebrow">{course.category?.name || 'CURSO SKILLUP'}</span> */}
+                    <h1>{course.category?.name || 'CURSO SKILLUP'}</h1>
+                    <h2>{getCourseTitle(course)}</h2>
                     <p>{getCourseDescription(course)}</p>
                     <dl className="course-detail-meta">
                         <div><dt>Nivel</dt><dd>{getCourseLevelLabel(course)}</dd></div>
