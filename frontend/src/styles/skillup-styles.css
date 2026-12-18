@@ -3719,6 +3719,10 @@ textarea:focus-visible {
         display: none;
     }
 
+    .landing-navbar .nav-actions .button-outline {
+        display: inline-flex;
+    }
+
     .hero-inner {
         gap: 1rem;
     }

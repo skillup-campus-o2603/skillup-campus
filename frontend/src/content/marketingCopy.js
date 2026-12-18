@@ -16,7 +16,7 @@ export const landingCopy = {
     coursesTitle: 'Catálogo de cursos',
     testimonialsTitle: 'Reseñas de nuestros alumnos',
     loginTitle: '¡Bienvenida/o a Skillup!',
-    loginSubtitle: '¡Qué bueno que ya eres parte de nuestra academia!',
+    loginSubtitle: '¡Qué bueno que ya sos parte de nuestra academia!',
     registerTitle: 'Tu próximo paso comienza con una cuenta',
     registerSubtitle: 'Sumate a la comunidad, descubrí nuevas habilidades y empezá a construir el camino que querés para tu futuro.',
 };
@@ -57,39 +57,39 @@ export const benefitCopy = [
 export const marketingCourseCopy = [
     {
         key: 'artificial-intelligence',
-        title: 'Inteligencia Artificial Aplicada: Crea Prompts y Automatizaciones reales.',
+        title: 'Inteligencia Artificial Aplicada: Creá Prompts y Automatizaciones reales',
         match: (text) => text.includes('inteligencia artificial') || text.includes('automatizaciones'),
         level: 'Intermedio',
         duration: '6 semanas',
         description:
-            'Dominá herramientas generativas de IA para automatizar tareas, redactar prompts avanzados y optimizar tus flujos de trabajo diarios sin necesidad de programar.',
+            'Dominá herramientas generativas de IA para Automatizar tareas, redactar Prompts avanzados y optimizar tus flujos de trabajo diarios sin necesidad de programar.',
     },
     {
         key: 'excel',
-        title: 'Construcción de dashboards y análisis de datos.',
+        title: 'Excel práctico, construcción de Dashboards y Análisis de Datos',
         match: (text) => text.includes('excel'),
         level: 'Intermedio',
         duration: '6 semanas',
         description:
-            'Transformá datos complejos en dashboards e informes ejecutivos mediante tablas dinámicas, funciones avanzadas y automatización de procesos clave.',
+            'Transformá Datos complejos en Dashboards e informes ejecutivos mediante tablas dinámicas, funciones avanzadas y automatización de procesos clave.',
     },
     {
         key: 'web-development',
-        title: 'Construí tu primer sitio web interactivo.',
+        title: 'Desarrollo Web desde Cero, construí tu primer Sitio Web interactivo',
         match: (text) => text.includes('desarrollo web') || text.includes('sitio web'),
         level: 'Principiante',
         duration: '6 semanas',
         description:
-            'Construí sitios y aplicaciones web interactivas desde cero aprendiendo la estructura, el diseño y la lógica detrás del desarrollo de software moderno.',
+            'Construí Sitios y Aplicaciones Web interactivas desde cero aprendiendo la estructura, el diseño y la lógica detrás del desarrollo de software moderno.',
     },
     {
         key: 'ux-ui',
-        title: 'Descubrí el mundo del diseño UX/UI, transformá ideas en experiencias digitales.',
+        title: 'Descubrí el mundo del Diseño UX/UI, transformá ideas en experiencias digitales',
         match: (text) => text.includes('ux/ui') || text.includes('prototipado ux') || text.includes('experiencias digitales'),
         level: 'Principiante',
         duration: '13 semanas',
         description:
-            'Aprendé a crear experiencia digitales intuitivas y visualmente atractivas, a tu propio ritmo y con el acompañamiento constante de mentores expertos.',
+            'Aprendé a crear experiencias digitales intuitivas y visualmente atractivas, a tu propio ritmo y con el acompañamiento constante de mentores expertos.',
     },
 ];
 

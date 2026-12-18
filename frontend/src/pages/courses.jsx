@@ -75,7 +75,6 @@ export default function Courses() {
                     <strong className="results-label">{searchTerm ? `Resultados para “${searchTerm}”` : 'Catálogo disponible'}</strong>
                     {!isLoading && !error && <span className="results-count">{filteredCourses.length} {filteredCourses.length === 1 ? 'curso' : 'cursos'}</span>}
                 </div>
-                <span className="api-status-label">Datos actualizados desde SkillUp</span>
             </div>
 
             {isLoading && <div className="loading-state"><LoadingSpinner label="Cargando catálogo" /> Cargando cursos…</div>}

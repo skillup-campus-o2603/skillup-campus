@@ -132,7 +132,6 @@ export default function DetailsCourse() {
             <div className="course-detail-card course-detail-card-v2">
                 <div className="course-detail-visual"><CourseThumbnail course={course} /></div>
                 <div className="course-detail-content">
-                    {/* <span className="eyebrow">{course.category?.name || 'CURSO SKILLUP'}</span> */}
                     <h1>{course.category?.name || 'CURSO SKILLUP'}</h1>
                     <h2>{getCourseTitle(course)}</h2>
                     <p>{getCourseDescription(course)}</p>
@@ -178,7 +177,6 @@ export default function DetailsCourse() {
                                 </FeedbackMessage>
                                 <div className="course-enrolled-actions">
                                     <Link className="button button-outline" to="/dashboard">Mi aprendizaje</Link>
-                                    {/* <Link className="button button-primary" to={`/courses/${course.id}/content`}>Ver contenido</Link> */}
                                     <Link className="button button-primary" to={`/courses/${course.id}/start`}>Comenzar curso</Link>
                                 </div>
                             </div>

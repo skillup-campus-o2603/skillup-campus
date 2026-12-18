@@ -45,7 +45,6 @@ const TESTIMONIALS = [
         image: studentCarlos,
         quote: 'Construir proyectos interactivos desde las bases me permitió dominar HTML, CSS y JavaScript con total soltura. ¡Una formación súper práctica y enfocada en lo que pide la industria para crear sitios funcionales!'
     },
-    // Este ítem representa el logo central de la segunda fila en desktop
     {
         id: 'brand-mark',
         isBrandLogo: true
@@ -140,7 +139,6 @@ export default function Home() {
             <section className="landing-benefits section-space" id="beneficios" aria-labelledby="benefits-title">
                 <div className="container">
                     <div className="landing-section-heading landing-section-heading-left-aligned">
-                        {/* <span className="eyebrow">NUESTROS DIFERENCIALES</span> */}
                         <h2 id="benefits-title" className="benefits-title">{landingCopy.benefitsTitle}</h2>
                         <p>Recursos y acompañamiento para que avances a tu ritmo.</p>
                     </div>
@@ -174,9 +172,6 @@ export default function Home() {
                         <div>
                             <h2 id="courses-title" className="courses-title">{landingCopy.coursesTitle}</h2>
                         </div>
-                        {/* <Link className="button button-primary landing-course-cta" to="/courses">
-                            Ver catálogo completo <span aria-hidden="true"></span>
-                        </Link> */}
                     </div>
 
                     {coursesLoading && <div className="loading-state"><LoadingSpinner label="Cargando cursos" size="large" /> Cargando cursos…</div>}
@@ -223,7 +218,6 @@ export default function Home() {
             <section className="landing-testimonials section-space" id="testimonios" aria-labelledby="testimonials-title">
                 <div className="container landing-testimonials-container">
                     <div className="testimonials-banner">
-                        {/* El translate es para bajar un poquito la imagen, ya que por defecto el svg definido, tenía más sobrante abajo que arriba*/}
                         <span className="testimonials-banner-mark" aria-hidden="true"></span>
                         <h2 id="testimonials-title">{landingCopy.testimonialsTitle}</h2>
                         <span className="testimonials-banner-mark" aria-hidden="true"></span>
