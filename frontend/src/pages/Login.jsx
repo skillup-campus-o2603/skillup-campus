@@ -73,10 +73,7 @@ export default function Login() {
 
                 <div className="auth-card">
                     <div className="auth-heading">
-                        <span className="eyebrow auth-heading-kicker">¡QUÉ BUENO VERTE DE NUEVO!</span>
-                        <br /><br />
-                        <h2>Iniciá Sesión</h2>
-                        <br />
+                        <h2 style={{fontSize: "2rem", marginBottom: "1rem"}}>Iniciá Sesión</h2>
                         <p>Ingresá tus datos para continuar.</p>
                     </div>
 
@@ -108,20 +105,21 @@ export default function Login() {
                             title="Mínimo 8 caracteres, una mayúscula, una minúscula y un número."
                             required
                         />
-                        <Link className="auth-link-forgot" to="/lostPassword">¿Olvidaste tu contraseña?</Link>
 
                         {error && <FeedbackMessage type="error">{error}</FeedbackMessage>}
 
-                        <button className="button button-primary button-full" type="submit" disabled={isSubmitting}>
+                        <button className="button button-primary button-full" type="submit" disabled={isSubmitting} style={{marginTop: "2rem"}}>
                             {isSubmitting ? <>
                                 <LoadingSpinner
                                     label="Ingresando"
                                 /> Ingresando…</> : 'Ingresar y seguir aprendiendo'}
                         </button>
+
+                        <Link className="auth-link-forgot" to="/lostPassword">¿Olvidaste tu contraseña?</Link>
                     </form>
 
                     <p className="auth-footnote">
-                        ¿Todavía no tenés cuenta? <Link to="/register" state={location.state}>Registrate acá - Estudiante</Link>
+                        ¿Todavía no tenés cuenta? <Link to="/register" state={location.state}>Registrate acá</Link>
                     </p>
                     <Link className="back-link" to="/">← Volver al inicio</Link>
                 </div>

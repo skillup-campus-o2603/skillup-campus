@@ -2620,9 +2620,8 @@ textarea:focus-visible {
     z-index: 1;
     margin: 1.1rem 0 0.7rem;
     font-size: clamp(2rem, 3vw, 2.8rem);
-    font-weight: 500;
+    font-weight: 900;
     line-height: 1.14;
-    letter-spacing: -0.045em;
 }
 
 .auth-aside>p {
@@ -2630,7 +2629,7 @@ textarea:focus-visible {
     z-index: 1;
     max-width: 320px;
     margin: 0;
-    color: rgb(255 255 255 / 76%);
+    color: var(--color-surface);
     font-size: 0.92rem;
     line-height: 1.65;
 }
@@ -2676,8 +2675,8 @@ textarea:focus-visible {
 
 .auth-heading>p {
     margin: 0;
-    color: var(--primary-700);
-    font-size: 0.9rem;
+    color: var(--primary-500);
+    font-size: 1rem;
 }
 
 .auth-form label {
@@ -2818,7 +2817,7 @@ textarea:focus-visible {
     color: var(--color-primary);
     letter-spacing: -0.04em;
     font-size: clamp(1.65rem, 3vw, 2.05rem);
-    font-weight: 700;
+    font-weight: 900;
 }
 
 .auth-form {
@@ -2831,16 +2830,15 @@ textarea:focus-visible {
 .auth-footnote span {
     color: var(--color-primary);
     font-weight: 700;
-    /* color: var(--color-accent-dark); */
 }
 
 .auth-register-terms {
     margin: 0.7rem 0 0;
-    color: var(--color-text-muted);
+    color: var(--color-primary);
     font-size: 0.76rem;
+    font-weight: 700;
     line-height: 1.55;
     padding-top: 0.75rem;
-    /* border-top: 1px solid var(--primary-100); */
 }
 
 .auth-link-forgot {
@@ -2848,7 +2846,7 @@ textarea:focus-visible {
     color: var(--color-primary);
     font-size: 0.78rem;
     font-weight: 700;
-    justify-self: end;
+    justify-self: left;
 }
 
 /* 07. ADMINISTRACIÓN Y FORMULARIOS — Tablas, campos, paneles y acciones de gestión. */

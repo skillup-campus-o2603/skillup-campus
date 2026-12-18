@@ -118,10 +118,9 @@ export default function Register() {
 
                 <div className="auth-card auth-register-card">
                     <div className="auth-heading">
-                        <span className="eyebrow auth-heading-kicker">TU HISTORIA EN SKILLUP</span>
-                        <br /><br />
-                        <h2>Creá tu cuenta</h2>
-                        <p>Completá tus datos para registrarte como estudiante.</p>
+                        <span className="eyebrow auth-heading-kicker" style={{ fontSize: "13.33px", fontWeight: "900", marginBottom: "0.5rem" }}>¡TU FUTURO EN TECNOLOGÍA EMPIEZA HOY!</span>
+                        <h2>Creá tu cuenta y descubrí todo lo que podés aprender</h2>
+                        <p style={{ color: "var(--primary-500)", marginTop: "1.5rem" }}>Completá tus datos para registrarte como estudiante.</p>
                     </div>
 
                     <form className="auth-form auth-register-form" onSubmit={handleSubmit} noValidate>
@@ -271,12 +270,16 @@ export default function Register() {
 
                         {error && <FeedbackMessage type="error">{error}</FeedbackMessage>}
 
-                        <button className="button button-primary button-full" type="submit" disabled={isSubmitting}>
+                        <button className="button button-primary button-full" type="submit" disabled={isSubmitting} style={{marginBottom: "2rem"}}>
                             {isSubmitting ? <><LoadingSpinner label="Creando cuenta" /> Creando cuenta…</> : 'Crear mi cuenta y empezar a aprender'}
                         </button>
                     </form>
 
-                    <p className="auth-register-terms">Al crear tu cuenta, aceptás nuestros términos y condiciones.</p>
+                    <label className="auth-register-terms">
+                        <input type="checkbox" style={{verticalAlign: "bottom"}} />
+                        <span>Al crear tu cuenta, aceptás nuestros términos y condiciones.</span>
+                    </label>
+
                     <p className="auth-footnote">¿Ya tenés cuenta? <Link to="/login" state={location.state}>Iniciá sesión</Link>.</p>
 
                     <Link className="back-link" to="/">← Volver al inicio</Link>

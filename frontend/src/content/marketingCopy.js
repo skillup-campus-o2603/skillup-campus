@@ -15,9 +15,9 @@ export const landingCopy = {
     benefitsTitle: 'Nuestros diferenciales',
     coursesTitle: 'Catálogo de cursos',
     testimonialsTitle: 'Reseñas de nuestros alumnos',
-    loginTitle: 'Tu próximo paso empieza acá.',
-    loginSubtitle: 'Volvé a tu espacio de aprendizaje y seguí construyendo tu camino.',
-    registerTitle: 'Tu próximo paso comienza con una cuenta. ',
+    loginTitle: '¡Bienvenida/o a Skillup!',
+    loginSubtitle: '¡Qué bueno que ya eres parte de nuestra academia!',
+    registerTitle: 'Tu próximo paso comienza con una cuenta',
     registerSubtitle: 'Sumate a la comunidad, descubrí nuevas habilidades y empezá a construir el camino que querés para tu futuro.',
 };
 
