@@ -40,16 +40,15 @@ export default function Users() {
     }, [users, query]);
 
     return (
-        <section className="container page-section admin-page">
-            <div className="page-heading">
-                <span className="eyebrow">GESTIÓN DE LA PLATAFORMA</span>
-                <h1>Todos los usuarios</h1>
-                <p>Consultá las cuentas registradas y el rol asignado a cada una.</p>
-            </div>
+        <section className="container page-section admin-page" style={{ paddingTop: "0.25rem" }}>
+            <Link className="back-link" to="/controlPanelAdmin">← Volver</Link>
             <AdminSectionNav />
-            <div className="admin-toolbar">
+            <div className="admin-toolbar" style={{ marginTop: "3rem" }}>
                 <div><strong>{users.length}</strong><span> cuentas registradas</span></div>
                 <input className="admin-search-input" type="search" placeholder="Buscar usuario…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Buscar usuarios" />
+            </div>
+            <div className="page-heading" style={{ marginBottom: "1rem" }}>
+                <h1 style={{ fontSize: "3rem", fontWeight: "900", color: "var(--secondary-500)" }}>Todos los usuarios</h1>
             </div>
 
             {isLoading &&
@@ -71,23 +70,44 @@ export default function Users() {
             {!isLoading && !error && filteredUsers.length > 0 && (
                 <div className="admin-table-wrap">
                     <table className="admin-table">
-                        <thead><tr><th>Usuario</th><th>Correo</th><th>Nombre de usuario</th><th>País</th><th>Rol</th></tr></thead>
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Nombre de usuario</th>
+                                <th>País</th>
+                                <th>Rol</th>
+                            </tr>
+                        </thead>
                         <tbody>
-                            {filteredUsers.map((person) => (
-                                <tr key={person.id}>
-                                    <td data-label="Usuario"><strong>{[person.name, person.surname].filter(Boolean).join(' ') || '—'}</strong><small>#{person.id}</small></td>
-                                    <td data-label="Correo">{person.email || '—'}</td>
-                                    <td data-label="Nombre de usuario">{person.username || '—'}</td>
-                                    <td data-label="País">{person.country || '—'}</td>
-                                    <td data-label="Rol"><span className="admin-role-badge">{displayRole(person.role)}</span></td>
-                                </tr>
-                            ))}
+                            {filteredUsers.map((person) => {
+                                const fullName = [person.name, person.surname].filter(Boolean).join(' ') || '—';
+
+                                return (
+                                    <tr key={person.id}>
+                                        <td data-label="Usuario">
+                                            <strong style={{ color: 'var(--primary-500)' }}>
+                                                # {person.id} <span style={{fontWeight: "normal", color: "var(--color-text-muted)", marginLeft: "0.5rem"}}>{fullName}</span>
+                                            </strong>
+                                        </td>
+                                        <td data-label="Correo">{person.email || '—'}</td>
+                                        <td data-label="Nombre de usuario">{person.username || '—'}</td>
+                                        <td data-label="País">{person.country || '—'}</td>
+                                        <td
+                                            data-label="Rol"
+                                            style={{ color: 'var(--secondary-500)', fontWeight: 'bolder' }}
+                                        >
+                                            {displayRole(person.role)}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>
             )}
             <p className="admin-form-hint">Este listado es de consulta. La API no ofrece operaciones de edición o eliminación genérica de usuarios.</p>
-            <Link className="back-link" to="/controlPanelAdmin">← Volver a administración</Link>
+            <Link className="button button-secondary button-big" to="/controlPanelAdmin" style={{marginTop: "1.5rem"}}>Volver a administración</Link>
         </section>
     );
 }
